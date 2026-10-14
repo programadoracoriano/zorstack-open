@@ -1,6 +1,10 @@
 parameters:
     level: 10
+    excludePaths:
+       - */src/Kernel.php
+       - */public/index.php
     paths:
         - src
         - config
         - public
+

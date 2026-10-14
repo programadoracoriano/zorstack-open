@@ -21,7 +21,7 @@ if [ "$1" == "make" ]; then
     fi
 
     # shellcheck disable=SC2145
-    docker compose -f composer.dev.yml exec -T "$CONTAINER" php bin/console make:"$@"
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console make:"$@"
 
 elif [ "$1" == "migrate" ]; then
     # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
@@ -29,7 +29,7 @@ elif [ "$1" == "migrate" ]; then
     # Check if a command was actually passed (e.g., "user" or "entity")
     echo -e "${BLUE}Usage: bash make.sh make [maker-command]${NC} (e.g., bash make.sh make user)"
     # shellcheck disable=SC2145
-    docker compose -f composer.dev.yml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate
 
 elif [ "$1" == "test" ]; then
     set -e
@@ -37,15 +37,15 @@ elif [ "$1" == "test" ]; then
 
     # 1. Running PHPStan
     echo -e "\n${BLUE}>> Executing PHPStan (Level 9)...${NC}"
-    docker compose -f composer.dev.yml exec -T "$CONTAINER" vendor/bin/phpstan analyse --memory-limit=256M
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpstan analyse --memory-limit=256M
 
     # 2. Validating Doctrine Schema (avoid blank breaks)
     echo -e "\n${BLUE}>> Validating Doctrine Mapping...${NC}"
-    docker compose -f composer.dev.yml exec -T "$CONTAINER" php bin/console doctrine:schema:validate --skip-sync
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:schema:validate --skip-sync
 
     # 3. Unit Tests
     echo -e "\n${BLUE}>> Executing unit tests...${NC}"
-    docker compose -f composer.dev.yml exec -T "$CONTAINER" vendor/bin/phpunit
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit
 
     echo -e "\n${GREEN}=== All Done! Passed! ===${NC}"
 fi
