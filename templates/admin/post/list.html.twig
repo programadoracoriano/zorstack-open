@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div>
+        {% for post in posts %}
+            <p>{{ post.title }}</p>
+            {% if vich_uploader_asset(post, 'imageFile') %}
+                <img src="{{ vich_uploader_asset(post, 'imageFile') }}" alt="{{ post.title }}" class="w-48 h-auto my-2 rounded">
+            {% endif %}
+            <p>{{ post.author.email }}</p>
+        {% endfor %}
+    </div>
+
+{% endblock %}

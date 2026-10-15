@@ -39,7 +39,6 @@
                     </div>
                 </div>
                 <div class="md:flex md:items-center mb-6">
-                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
                     <button class="shadow bg-blue-500 hover:bg-blue-400 focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 rounded w-full inline-flex items-center justify-center gap-2" type="submit">
                         <twig:ux:icon name="mdi:login" class="w-4 h-4 shrink-0" />
                         <span>Registrar</span>
@@ -51,7 +50,7 @@
                         <span>Já tem conta? Entrar</span>
                     </a>
                 </div>
-
+                {{ form_row(form._token) }}
                 {{ form_end(form) }}
             </div>
         </div>
