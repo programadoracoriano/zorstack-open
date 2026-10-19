@@ -1,14 +1,24 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/BaseAdmin.html.twig' %}
 
-{% block body %}
-    <div>
-        {% for post in posts %}
-            <p>{{ post.title }}</p>
-            {% if vich_uploader_asset(post, 'imageFile') %}
-                <img src="{{ vich_uploader_asset(post, 'imageFile') }}" alt="{{ post.title }}" class="w-48 h-auto my-2 rounded">
-            {% endif %}
-            <p>{{ post.author.email }}</p>
-        {% endfor %}
+{% block content %}
+    <div class="space-y-6">
+        {% include 'components/common/Breadcrumb.html.twig' with {
+            items: [
+                { label: 'Posts', url: path('admin_post_list') },
+                { label: 'Posts Management' }
+            ]
+        } %}
+        <div class="flex flex-row justify-between">
+            <h1 class="text-2xl font-bold font-mono text-blue-950">Posts Management</h1>
+            {% include 'components/ui/StandardButton.html.twig' with {
+                text: 'Create New Post',
+                url: path('admin_create_post'),
+                variant: 'primary'
+            } %}
+        </div>
+        {% include "components/tables/PostTable.html.twig" %}
+        <div class="flex justify-center mt-6">
+            {{ knp_pagination_render(posts, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
+        </div>
     </div>
-
 {% endblock %}

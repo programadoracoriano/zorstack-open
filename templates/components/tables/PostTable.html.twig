@@ -1,0 +1,38 @@
+<div class="overflow-x-auto rounded-lg bg-light shadow">
+    <table class="w-full text-left text-sm text-gray-300">
+        <thead class="bg-blue-100 text-xs uppercase text-gray-400 font-mono">
+        <tr>
+            <th scope="col" class="px-6 py-3">Image</th>
+            <th scope="col" class="px-6 py-3">Title</th>
+            <th scope="col" class="px-6 py-3">Author</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+        {% for post in posts %}
+            <tr class="hover:bg-gray-800/50 transition-colors">
+                <td class="px-6 py-4 whitespace-nowrap">
+                    {% if vich_uploader_asset(post, 'imageFile') %}
+                        <img src="{{ vich_uploader_asset(post, 'imageFile') }}"
+                             alt="{{ post.title }}"
+                             class="w-20 h-14 object-cover rounded border border-gray-700">
+                    {% else %}
+                        <span class="text-xs text-gray-500 italic">No image</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4 font-medium text-white">
+                    {{ post.title }}
+                </td>
+                <td class="px-6 py-4 text-gray-400 font-mono text-xs">
+                    {{ post.author.email }}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3" class="px-6 py-4 text-center text-gray-500">
+                    No posts found.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

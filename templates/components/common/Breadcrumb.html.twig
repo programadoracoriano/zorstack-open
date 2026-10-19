@@ -1,0 +1,27 @@
+{# templates/admin/components/_breadcrumb.html.twig #}
+<nav class="flex text-xs font-mono mb-6" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-2 text-blue-900">
+        {% for item in items %}
+            <li class="inline-flex items-center">
+                {# Add a chevron separator before every item after the first one #}
+                {% if not loop.first %}
+                    <svg class="w-3.5 h-3.5 mx-2 text-gray-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                {% endif %}
+
+                {# If it has a URL and is not the current page, render as a link #}
+                {% if item.url is defined and not loop.last %}
+                    <a href="{{ item.url }}" class="hover:text-white transition-colors">
+                        {{ item.label }}
+                    </a>
+                {% else %}
+                    {# Current page (no link, brighter text) #}
+                    <span class="text-blue-400 font-medium">
+                        {{ item.label }}
+                    </span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>

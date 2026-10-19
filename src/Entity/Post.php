@@ -20,7 +20,7 @@ class Post
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $title = null;
+    private string $title = '';
     #[Vich\UploadableField(mapping: 'post_images', fileNameProperty: 'imageName', size: 'imageSize')]
     private ?File $imageFile = null;
     #[ORM\Column(nullable: true)]
@@ -30,7 +30,10 @@ class Post
     private ?int $imageSize = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    private ?string $body = null;
+    private string $body = '';
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $updatedAt = null;
 
     public function setImageFile(?File $imageFile = null): void
     {
@@ -44,8 +47,11 @@ class Post
     }
 
     #[ORM\ManyToOne(inversedBy: 'posts')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?User $author = null;
+    #[ORM\JoinColumn(nullable: true)]
+    private ?User $author;
+
+    #[ORM\Column(length: 255, unique: true)]
+    private string $slug = '';
 
     public function getId(): ?int
     {
@@ -81,7 +87,17 @@ class Post
     {
         return $this->imageSize;
     }
+    public function getUpdatedAt(): ?\DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
 
+    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
     public function setTitle(string $title): static
     {
         $this->title = $title;
@@ -101,6 +117,7 @@ class Post
         return $this;
     }
 
+
     public function getAuthor(): ?User
     {
         return $this->author;
@@ -109,6 +126,18 @@ class Post
     public function setAuthor(?User $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
