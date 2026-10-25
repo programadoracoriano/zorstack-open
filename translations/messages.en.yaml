@@ -1,0 +1,12 @@
+common:
+  categories: "Categories"
+  category: "Category"
+  createdAt: "Created At"
+  updatedAt: "Updated At"
+admin:
+  common:
+    slug: "Slug"
+  posts:
+    title: "Posts Management"
+    create: "Create New Post"
+    list: "Post List"

@@ -1,0 +1,16 @@
+{% extends 'admin/BaseAdmin.html.twig' %}
+
+{% block content %}
+    <div class="space-y-6">
+        {% include 'components/common/Breadcrumb.html.twig' with {
+            items: [
+                { label: 'common.categories'|trans, url: path('admin_post_categories_list') },
+            ]
+        } %}
+        {% include "components/tables/PostCategoryTable.html.twig" %}
+        <div class="flex justify-center mt-6">
+            {{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
+        </div>
+    </div>
+
+{% endblock %}

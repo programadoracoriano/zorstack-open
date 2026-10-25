@@ -8,7 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class DashboardController extends AbstractController
 {
-    #[Route('/dashboard', name: 'app_dashboard')]
+    #[Route('/dashboard', name: 'admin_dashboard')]
     public function index(): Response
     {
         return $this->render('admin/dashboard.html.twig', [

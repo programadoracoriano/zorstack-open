@@ -1,11 +1,13 @@
 {% extends 'admin/BaseAdmin.html.twig' %}
-
+{% block title %}
+    {{ 'admin.posts.create'|trans }}
+{% endblock %}
 {% block content %}
     <div class="spacing-y-6">
         {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
-                { label: 'Posts', url: path('admin_post_list') },
-                { label: 'Create Posts' }
+                { label: 'admin.posts.title'|trans, url: path('admin_post_list') },
+                { label: 'admin.posts.create'|trans }
             ]
         } %}
         <div class="min-h-screen flex flex-col justify-center items-center px-4">

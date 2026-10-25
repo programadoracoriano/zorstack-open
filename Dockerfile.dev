@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.4.27-fpm-alpine
 
 # Dependencies Installation
 RUN apk add --no-cache \
@@ -22,7 +22,7 @@ WORKDIR /app
 COPY . .
 
 # Install project dependencies
-RUN composer install --no-interaction --optimize-autoloader
+RUN composer install --no-interaction --optimize-autoloader --no-scripts
 
 # Installing Symfony CLI
 RUN wget https://get.symfony.com/cli/installer -O - | bash && \

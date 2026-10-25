@@ -1,17 +1,19 @@
 {% extends 'admin/BaseAdmin.html.twig' %}
-
+{% block title %}
+    {{ 'admin.posts.list'|trans }}
+{% endblock %}
 {% block content %}
     <div class="space-y-6">
         {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
                 { label: 'Posts', url: path('admin_post_list') },
-                { label: 'Posts Management' }
+                { label: 'admin.posts.title'|trans }
             ]
         } %}
         <div class="flex flex-row justify-between">
-            <h1 class="text-2xl font-bold font-mono text-blue-950">Posts Management</h1>
+            <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.posts.title'|trans }}</h1>
             {% include 'components/ui/StandardButton.html.twig' with {
-                text: 'Create New Post',
+                text: 'admin.posts.create'|trans,
                 url: path('admin_create_post'),
                 variant: 'primary'
             } %}

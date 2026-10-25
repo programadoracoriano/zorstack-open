@@ -1,3 +1,4 @@
+{% set isPostsActive = 'posts' in app.request.pathinfo %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +39,15 @@
             </div>
 
             <nav class="space-y-1 font-sans">
-                <a href="#" class="block px-3 py-2 text-sm rounded bg-gray-800 text-white">Posts</a>
+                {% include 'components/ui/NavDropdown.html.twig' with {
+                    title: 'admin.posts.title'|trans,
+                    keyword: 'posts',
+                    links: [
+                        { label: 'admin.posts.list'|trans, route: 'admin_post_list' },
+                        { label: 'admin.posts.create'|trans, route: 'admin_create_post' },
+                        { label: 'common.categories'|trans, route: 'admin_post_categories_list'}
+                    ]
+                } %}
                 <a href="#" class="block px-3 py-2 text-sm rounded text-gray-400 hover:bg-gray-800 hover:text-white">Link 2</a>
                 <a href="#" class="block px-3 py-2 text-sm rounded text-gray-400 hover:bg-gray-800 hover:text-white">Link 3</a>
             </nav>

@@ -2,24 +2,20 @@
 
 namespace App\Service\Admin;
 
-use App\Dto\Admin\Post\PostInput;
-use App\Entity\Post;
-use App\Entity\User;
+use App\Dto\Admin\Post\PostCategoryInput;
+use App\Entity\PostCategory;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 
 class PostCategoryService {
     public function __construct(private readonly EntityManagerInterface $entityManager, private readonly ObjectMapperInterface $mapper) {}
 
-    public function createPostCategory(PostInput $postInput, ?UploadedFile $imageFile,  User $user): Post {
-        $post = $this->mapper->map($postInput, Post::class);
-        $post->setAuthor($user);
-        if ($imageFile) {
-            $post->setImageFile($imageFile);
-        }
-        $this->entityManager->persist($post);
+    public function createPostCategory(PostCategoryInput $postCategoryInput): PostCategory {
+        $postCategory = $this->mapper->map($postCategoryInput, PostCategory::class);
+        $postCategory->setCreatedAt(new \DateTimeImmutable());
+        $postCategory->setUpdatedAt(new \DateTimeImmutable());
+        $this->entityManager->persist($postCategory);
         $this->entityManager->flush();
-        return $post;
+        return $postCategory;
     }
 }
