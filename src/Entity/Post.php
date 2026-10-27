@@ -12,12 +12,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[AllowDynamicProperties]
 #[ORM\Entity(repositoryClass: PostRepository::class)]
 #[Vich\Uploadable]
-class Post
+class Post extends AbstractEntity
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     private string $title = '';
@@ -31,9 +27,6 @@ class Post
 
     #[ORM\Column(type: Types::TEXT)]
     private string $body = '';
-
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $updatedAt = null;
 
     public function setImageFile(?File $imageFile = null): void
     {
@@ -54,13 +47,8 @@ class Post
     private string $slug = '';
 
     #[ORM\ManyToOne(inversedBy: 'posts')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?PostCategory $category = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getTitle(): ?string
     {
@@ -91,17 +79,7 @@ class Post
     {
         return $this->imageSize;
     }
-    public function getUpdatedAt(): ?\DateTimeImmutable
-    {
-        return $this->updatedAt;
-    }
 
-    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): static
-    {
-        $this->updatedAt = $updatedAt;
-
-        return $this;
-    }
     public function setTitle(string $title): static
     {
         $this->title = $title;

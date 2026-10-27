@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Security\Voter;
 
 use App\Entity\User;
@@ -6,6 +7,9 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 
+/**
+ * @extends Voter<string, ?User>
+ */
 class UserAuthVoter extends Voter
 {
     public const CREATE = 'ADMIN_CREATE';
@@ -22,7 +26,7 @@ class UserAuthVoter extends Voter
             return false;
         }
 
-        return in_array('ADMIN', $user->getRoles(), true)
-            || in_array('EDITOR', $user->getRoles(), true);
+        return in_array('ROLE_ADMIN', $user->getRoles(), true)
+            || in_array('ROLE_STAFF', $user->getRoles(), true);
     }
 }

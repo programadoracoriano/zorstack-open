@@ -12,8 +12,6 @@ class PostCategoryService {
 
     public function createPostCategory(PostCategoryInput $postCategoryInput): PostCategory {
         $postCategory = $this->mapper->map($postCategoryInput, PostCategory::class);
-        $postCategory->setCreatedAt(new \DateTimeImmutable());
-        $postCategory->setUpdatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($postCategory);
         $this->entityManager->flush();
         return $postCategory;

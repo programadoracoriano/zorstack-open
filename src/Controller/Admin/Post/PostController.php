@@ -38,7 +38,7 @@ class PostController extends AbstractController
     #[IsGranted(UserAuthVoter::CREATE, message: 'Não tens permissão para ver os artigos.')]
     public function createPost(PostInput $post, Request $request): Response
     {
-        /** @var \App\Entity\User|null $user */
+        /** @var \App\Entity\User $user */
         $user = $this->getUser();
         $form = $this->createForm(PostType::class, $post);
         $form->handleRequest($request);
