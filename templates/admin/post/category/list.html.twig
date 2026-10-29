@@ -7,10 +7,32 @@
                 { label: 'common.categories'|trans, url: path('admin_post_categories_list') },
             ]
         } %}
+        <div class="flex flex-row justify-between">
+            <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.categories.title'|trans }}</h1>
+            {% include 'components/ui/StandardButton.html.twig' with {
+                text: 'admin.categories.create'|trans,
+                url: path('admin_post_categories_create'),
+                variant: 'primary'
+            } %}
+        </div>
         {% include "components/tables/PostCategoryTable.html.twig" %}
         <div class="flex justify-center mt-6">
             {{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
         </div>
     </div>
 
+    <script>
+        function openDeleteModal(actionUrl, categoryName, csrfToken) {
+            const modal = document.getElementById('global-delete-modal');
+            const form = document.getElementById('global-delete-form');
+            const nameEl = document.getElementById('modal-category-name');
+            const tokenInput = document.getElementById('modal-csrf-token');
+
+
+            form.action = actionUrl;
+            nameEl.textContent = categoryName;
+            tokenInput.value = csrfToken;
+            modal.showModal();
+        }
+    </script>
 {% endblock %}

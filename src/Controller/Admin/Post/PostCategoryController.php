@@ -3,21 +3,24 @@
 namespace App\Controller\Admin\Post;
 
 use App\Dto\Admin\Post\PostCategoryInput;
+use App\Entity\PostCategory;
 use App\Form\Admin\PostCategoryType;
 use App\Repository\PostCategoryRepository;
 use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
 use App\Service\Admin\PostCategoryService;
+use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PostCategoryController extends AbstractController {
 
-    public function __construct(readonly PostCategoryService $postCategoryService) {}
+    public function __construct(readonly PostCategoryService $postCategoryService, readonly ObjectMapperInterface $objectMapper) {}
 
     #[Route('/posts/categories', name: 'admin_post_categories_list', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
@@ -35,19 +38,40 @@ class PostCategoryController extends AbstractController {
         ]);
     }
 
-    #[Route('/posts/categories/create', name: 'admin_post_categories_create', methods: ['GET', 'POST'])]
+    #[Route('/posts/category/create', name: 'admin_post_categories_create', methods: ['GET', 'POST'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver as categorias.')]
     public function createPostCategory(Request $request): Response {
         $category = new PostCategoryInput();
-        $form = $this->createForm(PostCategoryType::class, $category);
+
+        $form = $this->createForm(PostCategoryType::class, $category, [
+            'current_category_id' => null,
+        ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->postCategoryService->createPostCategory($category);
             return $this->redirectToRoute('admin_post_categories_list');
         }
         return $this->render('admin/post/category/create.html.twig', [
-            'controller_name' => 'PostController',
-            'form' => $form->createView()
+            'form' => $form->createView(),
+            'isCreate' => true,
+        ]);
+    }
+    #[Route('posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver as categorias.')]
+    public function editPostCategory(Request $request, PostCategory $postCategory, EntityManagerInterface $em): Response {
+        $mappedCategory = $this->objectMapper->map($postCategory, PostCategoryInput::class);
+        $form = $this->createForm(PostCategoryType::class, $mappedCategory, [
+            'current_category_id' => $postCategory->getId(),
+        ]);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->postCategoryService->updatePostCategory($postCategory, $mappedCategory);
+            $this->addFlash('success', 'Categoria atualizada com sucesso!');
+            return $this->redirectToRoute('admin_post_categories_list');
+        }
+        return $this->render('admin/post/category/create.html.twig', [
+            'form' => $form->createView(),
+            'isCreate' => false,
         ]);
     }
 }

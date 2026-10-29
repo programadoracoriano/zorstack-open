@@ -40,7 +40,7 @@ class AuthenticationController extends AbstractController
         $form = $this->createForm(UserSignupType::class, $user);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->userService->createUser($user, 'ADMIN');
+            $this->userService->createUser($user, 'ROLE_ADMIN');
             return $this->redirectToRoute('app_login');
         }
         return $this->render('authentication/signup.html.twig', [

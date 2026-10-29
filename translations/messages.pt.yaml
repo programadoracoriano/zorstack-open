@@ -3,6 +3,9 @@ common:
   category: "Categoria"
   createdAt: "Criado Em"
   updatedAt: "Atualizado em"
+  actions: Ações
+  edit: "Editar"
+  create: "Criar"
 admin:
   common:
     slug: "slug"
@@ -10,3 +13,8 @@ admin:
     title: "Gestão de Posts"
     create: "Criar Novo Post"
     list: "Lista de Posts"
+  categories:
+    title: "Categorias de Posts"
+    create: "Criar Nova Categoria"
+    edit: "Editar uma Categoria"
+    list: "Lista de Categorias de Posts"

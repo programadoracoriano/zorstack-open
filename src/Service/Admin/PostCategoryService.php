@@ -16,4 +16,9 @@ class PostCategoryService {
         $this->entityManager->flush();
         return $postCategory;
     }
+    public function updatePostCategory(PostCategory $postCategory, PostCategoryInput $input): PostCategory {
+        $this->mapper->map($input, $postCategory);
+        $this->entityManager->flush();
+        return $postCategory;
+    }
 }
