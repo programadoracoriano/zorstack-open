@@ -26,4 +26,6 @@ class PostInput {
     public string $slug = '';
     #[Assert\NotBlank(message: 'post.content.empty')]
     public string $body = '';
+    public ?string $metaTitle = null;
+    public ?string $metaDescription = null;
 }

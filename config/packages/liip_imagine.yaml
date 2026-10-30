@@ -1,0 +1,19 @@
+liip_imagine:
+  driver: gd
+  resolvers:
+    default:
+      web_path:
+        web_root: "%kernel.project_dir%/public"
+        cache_prefix: "media/cache"
+  webp:
+    generate: true
+  filter_sets:
+    cache: ~
+    gallery_thumb:
+      quality: 80
+      filters:
+        thumbnail: { size: [200, 200], mode: outbound }
+    web_medium:
+      quality: 85
+      filters:
+        thumbnail: { size: [800, 600], mode: inset }

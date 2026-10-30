@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use AllowDynamicProperties;
+
 use App\Repository\PostRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -49,6 +50,15 @@ class Post extends AbstractEntity
     #[ORM\ManyToOne(inversedBy: 'posts')]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?PostCategory $category = null;
+
+    #[ORM\Column]
+    private ?bool $published = false;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $meta_title = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $meta_description = null;
 
     public function getTitle(): ?string
     {
@@ -132,6 +142,42 @@ class Post extends AbstractEntity
     public function setCategory(?PostCategory $category): static
     {
         $this->category = $category;
+
+        return $this;
+    }
+
+    public function isPublished(): ?bool
+    {
+        return $this->published;
+    }
+
+    public function setPublished(bool $published): static
+    {
+        $this->published = $published;
+
+        return $this;
+    }
+
+    public function getMetaTitle(): ?string
+    {
+        return $this->meta_title;
+    }
+
+    public function setMetaTitle(?string $meta_title): static
+    {
+        $this->meta_title = $meta_title;
+
+        return $this;
+    }
+
+    public function getMetaDescription(): ?string
+    {
+        return $this->meta_description;
+    }
+
+    public function setMetaDescription(?string $meta_description): static
+    {
+        $this->meta_description = $meta_description;
 
         return $this;
     }

@@ -41,6 +41,9 @@
     "knplabs/knp-paginator-bundle": {
         "version": "v6.11.0"
     },
+    "liip/imagine-bundle": {
+        "version": "2.18.1"
+    },
     "phpstan/phpstan": {
         "version": "2.3.1"
     },

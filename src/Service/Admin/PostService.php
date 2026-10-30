@@ -2,6 +2,7 @@
 
 namespace App\Service\Admin;
 
+
 use App\Dto\Admin\Post\PostInput;
 use App\Entity\Post;
 use App\Entity\User;
@@ -19,6 +20,16 @@ class PostService {
             $post->setImageFile($imageFile);
         }
         $this->entityManager->persist($post);
+        $this->entityManager->flush();
+        return $post;
+    }
+
+    public function updatePost(Post $post, PostInput $input, ?UploadedFile $imageFile,  User $user): Post {
+        $this->mapper->map($input, $post);
+        $post->setAuthor($user);
+        if ($imageFile) {
+            $post->setImageFile($imageFile);
+        }
         $this->entityManager->flush();
         return $post;
     }

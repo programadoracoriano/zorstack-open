@@ -37,6 +37,13 @@ class PostType extends AbstractType
                     'class' => 'editor-tinymce',
                 ]
             ])
+            ->add('metaTitle', TextType::class)
+            ->add('metaDescription', TextType::class, [
+                'required' => false,
+                'attr' => [
+                    'rows' => 5,
+                ]
+            ])
             ->add('slug', TextType::class)
         ;
     }

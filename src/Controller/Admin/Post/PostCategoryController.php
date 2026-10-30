@@ -6,7 +6,6 @@ use App\Dto\Admin\Post\PostCategoryInput;
 use App\Entity\PostCategory;
 use App\Form\Admin\PostCategoryType;
 use App\Repository\PostCategoryRepository;
-use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
 use App\Service\Admin\PostCategoryService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -30,7 +29,7 @@ class PostCategoryController extends AbstractController {
             ->getQuery();
         $postCategories = $paginator->paginate(
             $query,
-            $request->query->getInt('page', 1),
+            $request->query->getInt('page', 10),
             1
         );
         return $this->render('admin/post/category/list.html.twig', [

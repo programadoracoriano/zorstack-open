@@ -1,6 +1,7 @@
 common:
   categories: "Categorias"
   category: "Categoria"
+  name: "Nome"
   createdAt: "Criado Em"
   updatedAt: "Atualizado em"
   actions: Ações
@@ -8,7 +9,14 @@ common:
   create: "Criar"
 admin:
   common:
-    slug: "slug"
+    slug: "Slug"
+    title: "Título"
+    content: "Conteúdo"
+    image: "Imagem"
+    parentCategory: "Categoria Pai"
+    seoOptimization: "Optimização SEO"
+    metaTitle: "Meta Título"
+    metaDescription: "Meta Descrição"
   posts:
     title: "Gestão de Posts"
     create: "Criar Novo Post"

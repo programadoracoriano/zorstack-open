@@ -3,55 +3,22 @@
     {{ 'admin.posts.create'|trans }}
 {% endblock %}
 {% block content %}
-    <div class="spacing-y-6">
+    <div class="space-y-6 bg-white py-6 px-6">
         {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
                 { label: 'admin.posts.title'|trans, url: path('admin_post_list') },
                 { label: 'admin.posts.create'|trans }
             ]
         } %}
+        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.posts.create'|trans }}</h1>
         <div class="min-h-screen flex flex-col justify-center items-center px-4">
             {% include "components/forms/PostForm.html.twig" %}
         </div>
+        {% include "components/modals/ImageGalleryModal.html.twig" %}
     </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Inicialização do TinyMCE (mantém a tua configuração atual)
-            tinymce.init({
-                selector: 'textarea.editor-tinymce',
-                height: 500,
-                menubar: false,
-                plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount codesample',
-                toolbar: 'undo redo | styles | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | image link codesample | removeformat',
-                images_upload_url: '',
-                automatic_uploads: true,
-                file_picker_types: 'image',
-                codesample_languages: [
-                    { text: 'HTML/XML', value: 'markup' },
-                    { text: 'JavaScript', value: 'javascript' },
-                    { text: 'CSS', value: 'css' },
-                    { text: 'PHP', value: 'php' },
-                    { text: 'SQL', value: 'sql' },
-                    { text: 'Python', value: 'python' }
-                ]
-            });
-
-            // CORREÇÃO DO FOCO: Sincroniza o TinyMCE com o textarea antes do submit
-            const form = document.querySelector('form');
-            if (form) {
-                form.addEventListener('submit', (e) => {
-                    // Salva o conteúdo do editor no textarea correspondente
-                    tinymce.triggerSave();
-
-                    // Opcional: Validação manual se o campo estiver vazio
-                    const textarea = form.querySelector('textarea.editor-tinymce');
-                    if (textarea && textarea.hasAttribute('required') && !textarea.value.trim()) {
-                        e.preventDefault();
-                        alert('O campo de conteúdo não pode estar vazio.');
-                    }
-                });
-            }
-        });
-    </script>
+    <script src="{{ asset('js/tinymce.js') }}"></script>
 {% endblock %}

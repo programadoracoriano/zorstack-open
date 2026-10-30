@@ -1,12 +1,22 @@
 common:
   categories: "Categories"
   category: "Category"
+  name: "Name"
   createdAt: "Created At"
   updatedAt: "Updated At"
   actions: "Actions"
+  edit: "Edit"
+  create: "Create"
 admin:
   common:
     slug: "Slug"
+    title: "Title"
+    content: "Content"
+    image: "Image"
+    parentCategory: "Parent Category"
+    seoOptimization: "SEO Optimization"
+    metaTitle: "Meta Title"
+    metaDescription: "Meta Description"
   posts:
     title: "Posts Management"
     create: "Create New Post"

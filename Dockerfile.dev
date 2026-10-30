@@ -6,11 +6,16 @@ RUN apk add --no-cache \
     icu-dev \
     libpq-dev \
     libzip-dev \
+    freetype-dev \
+    libjpeg-turbo-dev \
+    libpng-dev \
+    libwebp-dev \
     git \
     unzip \
     wget \
     && docker-php-ext-configure intl \
-    && docker-php-ext-install intl pdo pdo_mysql zip opcache
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install intl pdo pdo_mysql zip opcache gd
 
 # Installing Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -27,7 +32,3 @@ RUN composer install --no-interaction --optimize-autoloader --no-scripts
 # Installing Symfony CLI
 RUN wget https://get.symfony.com/cli/installer -O - | bash && \
     mv /root/.symfony5/bin/symfony /usr/bin/symfony
-
-EXPOSE 8000
-
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]

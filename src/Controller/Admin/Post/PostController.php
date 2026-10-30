@@ -3,6 +3,7 @@
 namespace App\Controller\Admin\Post;
 
 use App\Dto\Admin\Post\PostInput;
+use App\Entity\Post;
 use App\Form\Admin\PostType;
 use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
@@ -11,14 +12,17 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PostController extends AbstractController
 {
-    public function __construct(private readonly PostService $postService) {}
+    public function __construct(private readonly PostService $postService, private readonly ObjectMapperInterface $objectMapper) {}
 
-    #[Route('/posts', name: 'admin_post_list', methods: ['GET'])]
+
+
+    #[Route('admin/posts', name: 'admin_post_list', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
     public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response {
         $query = $post->createQueryBuilder('p')
@@ -27,14 +31,14 @@ class PostController extends AbstractController
         $posts = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1),
-            1
+            10
         );
         return $this->render('admin/post/list.html.twig', [
             'posts' => $posts,
         ]);
     }
 
-    #[Route('/posts/create', name: 'admin_create_post', methods: ['POST', 'GET'])]
+    #[Route('admin/posts/create', name: 'admin_create_post', methods: ['POST', 'GET'])]
     #[IsGranted(UserAuthVoter::CREATE, message: 'Não tens permissão para ver os artigos.')]
     public function createPost(PostInput $post, Request $request): Response
     {
@@ -54,6 +58,34 @@ class PostController extends AbstractController
         ]);
     }
 
+    #[Route('admin/posts/{id}/edit', name: 'admin_post_edit', methods: ['POST', 'GET'])]
+    #[IsGranted(UserAuthVoter::CREATE, message: 'Não tens permissão para ver os artigos.')]
+    public function updatePost(Request $request, Post $post, PostInput $postInput): Response
+    {
+        /** @var \App\Entity\User $user */
+        $user = $this->getUser();
+        $mappedPost = $this->objectMapper->map($post, $postInput);
+        $form = $this->createForm(PostType::class, $mappedPost);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
+            $imageFile = $form->get('imageFile')->getData();
+            $this->postService->updatePost($post, $mappedPost, $imageFile, $user);
+            return $this->redirectToRoute('admin_post_list');
+        }
+        return $this->render('admin/post/create.html.twig', [
+            'controller_name' => 'PostController',
+            'form' => $form->createView()
+        ]);
+    }
+
+    #[Route('admin/posts/{id}', name: 'admin_post_details', methods: ['GET'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
+    public function postDetails(Post $post): Response {
+        return $this->render('admin/post/preview.html.twig', [
+            'post' => $post,
+        ]);
+    }
 
 
 }
