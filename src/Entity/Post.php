@@ -3,7 +3,6 @@
 namespace App\Entity;
 
 use AllowDynamicProperties;
-
 use App\Repository\PostRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -15,7 +14,6 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 class Post extends AbstractEntity
 {
-
     #[ORM\Column(length: 255)]
     private string $title = '';
     #[Vich\UploadableField(mapping: 'post_images', fileNameProperty: 'imageName', size: 'imageSize')]
@@ -52,7 +50,7 @@ class Post extends AbstractEntity
     private ?PostCategory $category = null;
 
     #[ORM\Column]
-    private ?bool $published = false;
+    private bool $published = false;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $meta_title = null;
@@ -146,7 +144,7 @@ class Post extends AbstractEntity
         return $this;
     }
 
-    public function isPublished(): ?bool
+    public function isPublished(): bool
     {
         return $this->published;
     }

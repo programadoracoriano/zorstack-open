@@ -21,4 +21,8 @@ class PostCategoryService {
         $this->entityManager->flush();
         return $postCategory;
     }
+    public function deletePostCategory(PostCategory $postCategory): void {
+        $this->entityManager->remove($postCategory);
+        $this->entityManager->flush();
+    }
 }

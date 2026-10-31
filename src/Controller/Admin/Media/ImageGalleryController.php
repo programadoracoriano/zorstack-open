@@ -34,6 +34,7 @@ class ImageGalleryController extends AbstractController
         EntityManagerInterface $em,
         UploaderHelper $uploaderHelper,
     ): JsonResponse {
+        /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $uploadedFile */
         $uploadedFile = $request->files->get('file');
 
         if (!$uploadedFile) {

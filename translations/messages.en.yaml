@@ -1,28 +1,36 @@
 common:
-  categories: "Categories"
-  category: "Category"
-  name: "Name"
-  createdAt: "Created At"
-  updatedAt: "Updated At"
-  actions: "Actions"
-  edit: "Edit"
-  create: "Create"
+  categories: 'Categories'
+  category: 'Category'
+  name: 'Name'
+  createdAt: 'Created At'
+  updatedAt: 'Updated At'
+  actions: 'Actions'
+  edit: 'Edit'
+  create: 'Create'
 admin:
   common:
-    slug: "Slug"
-    title: "Title"
-    content: "Content"
-    image: "Image"
-    parentCategory: "Parent Category"
-    seoOptimization: "SEO Optimization"
-    metaTitle: "Meta Title"
-    metaDescription: "Meta Description"
+    slug: 'Slug'
+    title: 'Title'
+    content: 'Content'
+    image: 'Image'
+    parentCategory: 'Parent Category'
+    seoOptimization: 'SEO Optimization'
+    metaTitle: 'Meta Title'
+    metaDescription: 'Meta Description'
+    noResults: 'No results found'
+    preview: 'Preview'
   posts:
-    title: "Posts Management"
-    create: "Create New Post"
-    list: "Post List"
+    title: 'Posts Management'
+    create: 'Create New Post'
+    list: 'Post List'
+    delete: 'Delete Post'
+    deleteConfirmation: 'Are you sure you want to delete the post %item%?'
+    noPosts: 'No posts found'
   categories:
-    title: "Post Categories"
-    create: "Create a new category"
-    edit: "Edit a Category"
-    list: "Post Category List"
+    title: 'Post Categories'
+    create: 'Create a new category'
+    edit: 'Edit a Category'
+    list: 'Post Category List'
+    delete: 'Delete Category'
+    deleteConfirmation: 'Are you sure you want to delete the category %item%?'
+    noCategories: 'No categories found'

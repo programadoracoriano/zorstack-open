@@ -10,7 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: PostCategoryRepository::class)]
 class PostCategory extends AbstractEntity
 {
-
     #[ORM\Column(length: 255)]
     private string $name = '';
 
@@ -22,11 +21,16 @@ class PostCategory extends AbstractEntity
      */
     #[ORM\OneToMany(targetEntity: Post::class, mappedBy: 'category')]
     private Collection $posts;
+
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'children')]
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     private ?self $parent = null;
+    /**
+     * @var Collection<int, self>
+     */
     #[ORM\OneToMany(mappedBy: 'parent', targetEntity: self::class)]
     private Collection $children;
+
     public function __construct()
     {
         parent::__construct();

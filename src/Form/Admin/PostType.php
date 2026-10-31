@@ -38,7 +38,7 @@ class PostType extends AbstractType
                 ]
             ])
             ->add('metaTitle', TextType::class)
-            ->add('metaDescription', TextType::class, [
+            ->add('metaDescription', TextAreaType::class, [
                 'required' => false,
                 'attr' => [
                     'rows' => 5,

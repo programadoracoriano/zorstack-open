@@ -24,3 +24,7 @@
         </div>
     </div>
 {% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %}

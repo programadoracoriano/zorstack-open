@@ -18,13 +18,16 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PostController extends AbstractController
 {
-    public function __construct(private readonly PostService $postService, private readonly ObjectMapperInterface $objectMapper) {}
+    public function __construct(private readonly PostService $postService, private readonly ObjectMapperInterface $objectMapper)
+    {
+    }
 
 
 
     #[Route('admin/posts', name: 'admin_post_list', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
-    public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response {
+    public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response
+    {
         $query = $post->createQueryBuilder('p')
             ->orderBy('p.id', 'DESC')
             ->getQuery();
@@ -75,16 +78,29 @@ class PostController extends AbstractController
         }
         return $this->render('admin/post/create.html.twig', [
             'controller_name' => 'PostController',
-            'form' => $form->createView()
+            'form' => $form->createView(),
+            'post' => $post
         ]);
     }
 
     #[Route('admin/posts/{id}', name: 'admin_post_details', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
-    public function postDetails(Post $post): Response {
+    public function postDetails(Post $post): Response
+    {
         return $this->render('admin/post/preview.html.twig', [
             'post' => $post,
         ]);
+    }
+    #[Route('admin/posts/{id}/delete', name: 'admin_post_delete', methods: ['POST'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para eliminar os artigos.')]
+    public function deletePost(Request $request, Post $post): Response
+    {
+        $token = $request->request->get('_token');
+        $tokenString = is_string($token) ? $token : null;
+        if ($this->isCsrfTokenValid('delete' . $post->getId(), $tokenString)) {
+            $this->postService->deletePost($post);
+        }
+        return $this->redirectToRoute('admin_post_list');
     }
 
 

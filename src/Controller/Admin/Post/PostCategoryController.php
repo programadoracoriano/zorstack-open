@@ -17,20 +17,23 @@ use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-class PostCategoryController extends AbstractController {
-
-    public function __construct(readonly PostCategoryService $postCategoryService, readonly ObjectMapperInterface $objectMapper) {}
+class PostCategoryController extends AbstractController
+{
+    public function __construct(public readonly PostCategoryService $postCategoryService, public readonly ObjectMapperInterface $objectMapper)
+    {
+    }
 
     #[Route('/posts/categories', name: 'admin_post_categories_list', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
-    public function listPostCategory(Request $request, PostCategoryRepository $postCategoryRepository, PaginatorInterface $paginator): Response {
+    public function listPostCategory(Request $request, PostCategoryRepository $postCategoryRepository, PaginatorInterface $paginator): Response
+    {
         $query = $postCategoryRepository->createQueryBuilder('p')
             ->orderBy('p.id', 'DESC')
             ->getQuery();
         $postCategories = $paginator->paginate(
             $query,
-            $request->query->getInt('page', 10),
-            1
+            $request->query->getInt('page', 1),
+            10
         );
         return $this->render('admin/post/category/list.html.twig', [
             'categories' => $postCategories,
@@ -39,7 +42,8 @@ class PostCategoryController extends AbstractController {
 
     #[Route('/posts/category/create', name: 'admin_post_categories_create', methods: ['GET', 'POST'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver as categorias.')]
-    public function createPostCategory(Request $request): Response {
+    public function createPostCategory(Request $request): Response
+    {
         $category = new PostCategoryInput();
 
         $form = $this->createForm(PostCategoryType::class, $category, [
@@ -57,7 +61,8 @@ class PostCategoryController extends AbstractController {
     }
     #[Route('posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver as categorias.')]
-    public function editPostCategory(Request $request, PostCategory $postCategory, EntityManagerInterface $em): Response {
+    public function editPostCategory(Request $request, PostCategory $postCategory, EntityManagerInterface $em): Response
+    {
         $mappedCategory = $this->objectMapper->map($postCategory, PostCategoryInput::class);
         $form = $this->createForm(PostCategoryType::class, $mappedCategory, [
             'current_category_id' => $postCategory->getId(),
@@ -72,5 +77,20 @@ class PostCategoryController extends AbstractController {
             'form' => $form->createView(),
             'isCreate' => false,
         ]);
+    }
+
+    #[Route('posts/category/{id}/delete', name: 'admin_post_categories_delete', methods: ['POST'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver as categorias.')]
+    public function deletePostCategory(Request $request, PostCategory $postCategory): Response
+    {
+        $token = $request->request->get('_token');
+        $tokenString = is_string($token) ? $token : null;
+
+        if ($this->isCsrfTokenValid('delete' . $postCategory->getId(), $tokenString)) {
+            $this->postCategoryService->deletePostCategory($postCategory);
+            $this->addFlash('success', 'Categoria eliminada com sucesso!');
+            return $this->redirectToRoute('admin_post_categories_list');
+        }
+        return $this->redirectToRoute('admin_post_categories_list');
     }
 }
