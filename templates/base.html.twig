@@ -10,7 +10,10 @@
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
+            <script src="{{ asset('js/Public.js') }}"></script>
         {% endblock %}
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
@@ -21,6 +24,15 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header>
+            {% include 'Navbar.html.twig' %}
+        </header>
+        <main> 
+            {% block body %}{% endblock %}
+        </main>
+        <footer class="bg-white border-t border-gray-200 mt-auto">
+            {% include 'Footer.html.twig' %}
+        </footer>
+        
     </body>
 </html>

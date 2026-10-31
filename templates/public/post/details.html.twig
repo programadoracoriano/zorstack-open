@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<article>
+  <div class="max-w-3xl mx-auto my-8 p-6 bg-white rounded-xl">
+    <p class="text-sm text-gray-500 mb-2">Created at: {{ post.createdAt | date('d/m/Y H:i') }}</p>
+    <h1 class="text-3xl font-bold font-mono text-blue-950 mb-4">{{ post.title }}</h1>
+    {% if vich_uploader_asset(post, 'imageFile') %}
+            <img src="{{ vich_uploader_asset(post, 'imageFile') | imagine_filter('web_medium') }}" alt="{{ post.title }}" />
+        {% endif %}
+    <div class="prose text-gray-700 leading-relaxed">
+        {{ post.body | HtmlFilter('web_medium') }}
+    </div>
+  </div>
+</article>
+{% endblock %}
