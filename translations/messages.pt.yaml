@@ -1,0 +1,36 @@
+common:
+  categories: 'Categorias'
+  category: 'Categoria'
+  name: 'Nome'
+  createdAt: 'Criado Em'
+  updatedAt: 'Atualizado em'
+  actions: Ações
+  edit: 'Editar'
+  create: 'Criar'
+admin:
+  common:
+    slug: 'Slug'
+    title: 'Título'
+    content: 'Conteúdo'
+    image: 'Imagem'
+    parentCategory: 'Categoria Pai'
+    seoOptimization: 'Optimização SEO'
+    metaTitle: 'Meta Título'
+    metaDescription: 'Meta Descrição'
+    noResults: 'Nenhum resultado encontrado'
+    preview: 'Pré-visualização'
+  posts:
+    title: 'Gestão de Posts'
+    create: 'Criar Novo Post'
+    list: 'Lista de Posts'
+    delete: 'Eliminar Post'
+    deleteConfirmation: 'Tem a certeza que deseja eliminar o post %item%?'
+    noPosts: 'Nenhum post encontrado'
+  categories:
+    title: 'Categorias de Posts'
+    create: 'Criar Nova Categoria'
+    edit: 'Editar uma Categoria'
+    list: 'Lista de Categorias de Posts'
+    delete: 'Eliminar Categoria'
+    deleteConfirmation: 'Tem a certeza que deseja eliminar a categoria %item%?'
+    noCategories: 'Nenhuma categoria encontrada'

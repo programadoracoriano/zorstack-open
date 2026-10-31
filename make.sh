@@ -30,7 +30,13 @@ elif [ "$1" == "migrate" ]; then
     echo -e "${BLUE}Usage: bash make.sh make [maker-command]${NC} (e.g., bash make.sh make user)"
     # shellcheck disable=SC2145
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate
-
+elif [ "$1" == "clear" ]; then
+    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
+    shift
+    # Check if a command was actually passed (e.g., "user" or "entity")
+    echo -e "${BLUE}Usage: bash make.sh clear [clear-cache]${NC} (e.g., bash make.sh clear)"
+    # shellcheck disable=SC2145
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console cache:clear
 elif [ "$1" == "test" ]; then
     set -e
     echo -e "${BLUE}=== Beginning verifications ===${NC}"

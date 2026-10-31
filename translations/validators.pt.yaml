@@ -1,0 +1,9 @@
+post:
+  title:
+    blank: "O título não pode estar em branco."
+    too_short: "O título é demasiado curto (mínimo de {{ limit }} caracteres)."
+  body:
+    empty: "Tem de inserir conteúdo."
+  slug:
+    required: "Precisa inserir um slug."
+    invalid: "O slug precisa ser URL-friendly (Permitido: letras minúsculas, números e hífens)."

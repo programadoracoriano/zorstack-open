@@ -1,0 +1,9 @@
+post:
+  title:
+    blank: "The title can't be blank."
+    too_short: "The title is too short (minimum {{ limit }} characters)."
+  body:
+    empty: "The title can't be empty."
+  slug:
+    required: "Slug is required."
+    invalid: "The slug must be URL-friendly (lowercase letters, numbers, and hyphens only)."
