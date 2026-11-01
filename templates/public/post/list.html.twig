@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Articles</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{{ path('public_article_details', {'slug': post.slug}) }}">{{ post.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
