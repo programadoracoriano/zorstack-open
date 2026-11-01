@@ -1,20 +1,17 @@
 <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     
     <!-- Logotipo -->
-    <a href="#" class="text-xl font-bold text-gray-800">
-      <span class="text-blue-600">Meu</span>Projeto
+    <a href="{{ path('public_home') }}" class="text-xl font-bold text-gray-800">
+      <span class="text-blue-600">Zor</span>Stack
     </a>
 
     <!-- Links Desktop -->
     <ul class="hidden md:flex items-center space-x-8">
       <li>
-        <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Início</a>
+        <a href="{{ path('public_home') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.home'|trans }}</a>
       </li>
       <li>
-        <a href="#sobre" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Sobre</a>
-      </li>
-      <li>
-        <a href="#servicos" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Serviços</a>
+        <a href="{{ path('public_article_list') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.learn'|trans }}</a>
       </li>
       <li>
         <a href="#projetos" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Projetos</a>
@@ -36,8 +33,8 @@
 
   <!-- Menu Drawer Mobile -->
   <div id="nav-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-4 pb-6 space-y-4">
-    <a href="#home" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Início</a>
-    <a href="#sobre" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Sobre</a>
+    <a href="{{ path('public_home') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.home'|trans }}</a>
+    <a href="{{ path('public_article_list') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.learn'|trans }}</a>
     <a href="#servicos" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Serviços</a>
     <a href="#projetos" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Projetos</a>
     <a href="#contato" class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors mobile-link">

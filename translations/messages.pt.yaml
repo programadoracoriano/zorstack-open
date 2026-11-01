@@ -3,10 +3,17 @@ common:
   category: 'Categoria'
   name: 'Nome'
   createdAt: 'Criado Em'
-  updatedAt: 'Atualizado em'
-  actions: Ações
+  updatedAt: 'Atualizado Em'
+  actions: 'Ações'
   edit: 'Editar'
   create: 'Criar'
+  home: 'Início'
+  learn: 'Aprender'
+  contact: 'Contato'
+  copyright: 'Todos os direitos reservados'
+  metaTitle: 'Home - Zorstack'
+  metaDescription: 'Bem-vindo ao Zorstack - Uma plataforma para aprender e compartilhar conhecimento sobre desenvolvimento de software'
+  keywords: 'zorstack, home, software, desenvolvimento, portugal, brasil, palop, azores, madeira, programação'
 admin:
   common:
     slug: 'Slug'

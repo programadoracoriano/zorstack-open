@@ -1694,6 +1694,33 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     ...<string, mixed>
  * }
+ * @psalm-type SeoConfig = array{
+ *     schema?: array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     meta_tags?: array{
+ *         title?: scalar|Param|null,
+ *         description?: scalar|Param|null,
+ *         keywords?: array<mixed>,
+ *     },
+ *     open_graph?: array{
+ *         sitename?: scalar|Param|null, // Default og sitename
+ *         type?: scalar|Param|null, // Default og type
+ *         title?: scalar|Param|null, // Default og title
+ *         description?: scalar|Param|null, // Default og description
+ *         url?: scalar|Param|null, // Default og URL
+ *     },
+ *     sitemap?: array<mixed>,
+ *     google_tag_manager?: array{
+ *         tag_manager_id?: scalar|Param|null, // Default: null
+ *         analytics_id?: scalar|Param|null, // Default: null
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     meta_pixel?: array{
+ *         pixel_id?: scalar|Param|null, // Default: null
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1713,6 +1740,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_component?: TwigComponentConfig,
  *     knp_paginator?: KnpPaginatorConfig,
  *     liip_imagine?: LiipImagineConfig,
+ *     seo?: SeoConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1735,6 +1763,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         liip_imagine?: LiipImagineConfig,
+ *         seo?: SeoConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1755,6 +1784,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         liip_imagine?: LiipImagineConfig,
+ *         seo?: SeoConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1776,6 +1806,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         knp_paginator?: KnpPaginatorConfig,
  *         liip_imagine?: LiipImagineConfig,
+ *         seo?: SeoConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

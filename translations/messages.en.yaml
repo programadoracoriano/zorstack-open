@@ -7,6 +7,13 @@ common:
   actions: 'Actions'
   edit: 'Edit'
   create: 'Create'
+  home: 'Home'
+  learn: 'Learn'
+  contact: 'Contact'
+  copyright: 'All rights reserved'
+  metaTitle: 'Home - Zorstack'
+  metaDescription: 'Welcome to Zorstack - A platform to learn and share knowledge about software development'
+  keywords: 'zorstack, home, software, development, portugal, brazil, palop, azores, madeira, programming'
 admin:
   common:
     slug: 'Slug'

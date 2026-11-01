@@ -3,23 +3,21 @@
             
             <!-- Logo / Nome -->
             <div class="text-center md:text-left">
-                <a href="#" class="text-lg font-bold text-gray-800">
-                    <span class="text-blue-600">Meu</span>Projeto
+                <a href="{{ path('public_home') }}" class="text-lg font-bold text-gray-800">
+                    <span class="text-blue-600">Zor</span>Stack
                 </a>
-                <p class="text-sm text-gray-500 mt-1">Desenvolvido com Symfony e Tailwind CSS.</p>
             </div>
 
             <!-- Links Rápidos -->
             <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
-                <li><a href="#" class="hover:text-blue-600 transition-colors">Início</a></li>
-                <li><a href="#" class="hover:text-blue-600 transition-colors">Sobre</a></li>
-                <li><a href="#" class="hover:text-blue-600 transition-colors">Serviços</a></li>
-                <li><a href="#" class="hover:text-blue-600 transition-colors">Contato</a></li>
+                <li><a href="{{ path('public_home') }}" class="hover:text-blue-600 transition-colors">{{ 'common.home'|trans }}</a></li>
+                <li><a href="#" class="hover:text-blue-600 transition-colors">{{ 'common.learn'|trans }}</a></li>
+                <li><a href="#" class="hover:text-blue-600 transition-colors">{{ 'common.contact'|trans }}</a></li>
             </ul>
 
             <!-- Copyright -->
             <div class="text-sm text-gray-400 text-center md:text-right">
-                &copy; {{ "now"|date("Y") }} Todos os direitos reservados.
+                &copy; {{ "now"|date("Y") }} {{ 'common.copyright'|trans }}.
             </div>
 
         </div>
