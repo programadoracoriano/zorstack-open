@@ -1,0 +1,25 @@
+{% extends 'admin/BaseAdmin.html.twig' %}
+{% block content %}
+    {% include 'components/common/Breadcrumb.html.twig' with {
+            items: [
+                { label: 'admin.courses.title'|trans, url: path('admin_courses_list') },
+                { label: 'admin.courses.detail'|trans }
+            ]
+    } %}
+    <div class="space-y-6 bg-white py-6 px-6">
+        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.courses.detail'|trans }}</h1>
+        <h3 class="text-xl font-semibold text-blue-950">{{ 'admin.courses.posts'|trans }}: {{ course.title }}</h3>
+        <div class="min-h-screen flex flex-col items-start px-4">
+            
+            {% if course.posts is not empty %}
+                {% include 'components/layout/CardStack.html.twig' with { 'cards': course.posts } %}
+            {% else %}
+                <p class="text-blue-950">No posts available for this course.</p>
+                {% include 'components/ui/StandardButton.html.twig' with {
+                    text: 'admin.courses.create'|trans,
+                    url: path('admin_create_post') ~ '?courseId=' ~ course.id
+                } %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

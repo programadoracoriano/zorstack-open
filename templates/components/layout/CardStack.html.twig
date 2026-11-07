@@ -1,0 +1,7 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for card in cards %}
+        <div>
+            {% include 'components/ui/Card.html.twig' with { 'card': card, 'cardUrl': path('admin_post_details', { 'id': card.id }) } %}
+        </div>
+    {% endfor %}
+</div>

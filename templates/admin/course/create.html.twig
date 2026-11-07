@@ -1,0 +1,22 @@
+{% extends 'admin/BaseAdmin.html.twig' %}
+{% set pageTitle = isCreate ? 'admin.courses.create'|trans : 'admin.courses.edit'|trans %}
+{% block title %}
+    {{ pageTitle }}
+{% endblock %}
+{% block content %}
+    {% include 'components/common/Breadcrumb.html.twig' with {
+        items: [
+            { label: 'admin.courses.title'|trans, url: path('admin_courses_list') },
+            { label: pageTitle }
+        ]
+    } %}
+    <div class="space-y-6 bg-white py-6 px-6">
+        
+        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ pageTitle }}</h1>
+        <div class="min-h-screen flex flex-col px-4">
+            {{ form_start(form) }}
+                {% include 'components/forms/CourseForm.html.twig' with {'form': form} %}
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

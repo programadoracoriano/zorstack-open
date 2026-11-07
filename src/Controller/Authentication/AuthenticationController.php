@@ -5,6 +5,7 @@ namespace App\Controller\Authentication;
 use App\Dto\Auth\UserInput;
 use App\Form\UserSignupType;
 use App\Service\User\UserService;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,10 +14,15 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class AuthenticationController extends AbstractController
 {
-    public function __construct(private readonly UserService $userService){}
+    public function __construct(private readonly UserService $userService, private readonly Security $security)
+    {
+    }
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
+        if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
+            return $this->redirectToRoute('public_home'); // Substitui pela tua rota de destino
+        }
         // get the login error if there is one
         $error = $authenticationUtils->getLastAuthenticationError();
 
@@ -36,7 +42,11 @@ class AuthenticationController extends AbstractController
     }
 
     #[Route(path: '/signup', name: 'app_signup', methods: ['GET','POST'])]
-    public function signup(UserInput $user, Request $request): Response {
+    public function signup(UserInput $user, Request $request): Response
+    {
+        if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
+            return $this->redirectToRoute('public_home');
+        }
         $form = $this->createForm(UserSignupType::class, $user);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {

@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use AllowDynamicProperties;
 use App\Repository\PostRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
@@ -52,11 +54,21 @@ class Post extends AbstractEntity
     #[ORM\Column]
     private bool $published = false;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $meta_title = null;
+    #[ORM\Column(name: 'meta_title', length: 255, nullable: true)]
+    private ?string $metaTitle = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $meta_description = null;
+    #[ORM\Column(name: 'meta_description', type: Types::TEXT, nullable: true)]
+    private ?string $metaDescription = null;
+
+    #[ORM\ManyToOne(inversedBy: 'posts')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Course $course = null;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->course = null;
+    }
 
     public function getTitle(): ?string
     {
@@ -158,25 +170,38 @@ class Post extends AbstractEntity
 
     public function getMetaTitle(): ?string
     {
-        return $this->meta_title;
+        return $this->metaTitle;
     }
 
-    public function setMetaTitle(?string $meta_title): static
+    public function setMetaTitle(?string $metaTitle): static
     {
-        $this->meta_title = $meta_title;
+        $this->metaTitle = $metaTitle;
 
         return $this;
     }
 
     public function getMetaDescription(): ?string
     {
-        return $this->meta_description;
+        return $this->metaDescription;
     }
 
-    public function setMetaDescription(?string $meta_description): static
+    public function setMetaDescription(?string $metaDescription): static
     {
-        $this->meta_description = $meta_description;
+        $this->metaDescription = $metaDescription;
 
         return $this;
     }
+
+    public function getCourse(): ?Course
+    {
+        return $this->course;
+    }
+
+    public function setCourse(?Course $course): static
+    {
+        $this->course = $course;
+
+        return $this;
+    }
+
 }

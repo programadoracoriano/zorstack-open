@@ -25,7 +25,7 @@ class PostController extends AbstractController
 
 
     #[Route('admin/posts', name: 'admin_post_list', methods: ['GET'])]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response
     {
         $query = $post->createQueryBuilder('p')
@@ -42,27 +42,32 @@ class PostController extends AbstractController
     }
 
     #[Route('admin/posts/create', name: 'admin_create_post', methods: ['POST', 'GET'])]
-    #[IsGranted(UserAuthVoter::CREATE, message: 'Não tens permissão para ver os artigos.')]
+    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function createPost(PostInput $post, Request $request): Response
     {
         /** @var \App\Entity\User $user */
         $user = $this->getUser();
+        $courseId = $request->query->get('courseId');
         $form = $this->createForm(PostType::class, $post);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
             $imageFile = $form->get('imageFile')->getData();
-            $this->postService->createPost($post, $imageFile, $user);
+            $this->postService->createPost($post, $imageFile, $user, $courseId);
+            if ($courseId) {
+                return $this->redirectToRoute('admin_courses_detail', ['id' => $courseId]);
+            }
             return $this->redirectToRoute('admin_post_list');
         }
         return $this->render('admin/post/create.html.twig', [
             'controller_name' => 'PostController',
-            'form' => $form->createView()
+            'form' => $form->createView(),
+            'isCreate' => true
         ]);
     }
 
     #[Route('admin/posts/{id}/edit', name: 'admin_post_edit', methods: ['POST', 'GET'])]
-    #[IsGranted(UserAuthVoter::CREATE, message: 'Não tens permissão para ver os artigos.')]
+    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function updatePost(Request $request, Post $post, PostInput $postInput): Response
     {
         /** @var \App\Entity\User $user */
@@ -79,12 +84,13 @@ class PostController extends AbstractController
         return $this->render('admin/post/create.html.twig', [
             'controller_name' => 'PostController',
             'form' => $form->createView(),
-            'post' => $post
+            'post' => $post,
+            'isCreate' => false
         ]);
     }
 
     #[Route('admin/posts/{id}', name: 'admin_post_details', methods: ['GET'])]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para ver os artigos.')]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function postDetails(Post $post): Response
     {
         return $this->render('admin/post/preview.html.twig', [
@@ -92,7 +98,7 @@ class PostController extends AbstractController
         ]);
     }
     #[Route('admin/posts/{id}/delete', name: 'admin_post_delete', methods: ['POST'])]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'Não tens permissão para eliminar os artigos.')]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function deletePost(Request $request, Post $post): Response
     {
         $token = $request->request->get('_token');

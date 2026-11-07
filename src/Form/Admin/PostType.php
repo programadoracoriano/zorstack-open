@@ -7,6 +7,7 @@ use App\Entity\PostCategory;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -24,7 +25,7 @@ class PostType extends AbstractType
             ->add('category', EntityType::class, [
                 'class' => PostCategory::class,
                 'choice_label' => 'name',
-                'label' => 'Categoria',
+                'label' => 'common.category',
             ])
             ->add('imageFile', VichImageType::class, [
                 'required' => false,
@@ -37,6 +38,7 @@ class PostType extends AbstractType
                     'class' => 'editor-tinymce',
                 ]
             ])
+            ->add('published', CheckboxType::class)
             ->add('metaTitle', TextType::class)
             ->add('metaDescription', TextAreaType::class, [
                 'required' => false,
