@@ -2,19 +2,19 @@
 
 {% block body %}
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white py-20 sm:py-28 overflow-hidden">
+<section class="relative bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-20 sm:py-28 overflow-hidden">
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
     </div>
 
     <!-- Content -->
     <div class="relative mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div class="text-center mb-12">
             <div class="inline-block mb-6">
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-200 text-sm font-medium">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-medium">
                     {{ ux_icon('tabler:sparkles', { class: 'w-4 h-4' }) }}
                     {{ 'public.home.newContent'|trans({'default': 'Fresh Content Every Week'}) }}
                 </span>
@@ -31,7 +31,7 @@
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="{{ path('public_learn') }}"
-                   class="px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-bold rounded-lg hover:shadow-2xl hover:shadow-purple-600/50 transition-all transform hover:scale-105">
+                   class="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold rounded-lg hover:shadow-2xl hover:shadow-blue-600/50 transition-all transform hover:scale-105">
                     {{ ux_icon('tabler:book', { class: 'w-5 h-5 inline mr-2' }) }}
                     {{ 'public.home.exploreCourses'|trans({'default': 'Explore Courses'}) }}
                 </a>
@@ -46,15 +46,15 @@
         <!-- Stats Bar -->
         <div class="grid grid-cols-3 gap-8 mt-16 pt-12 border-t border-white/10">
             <div class="text-center">
-                <div class="text-4xl font-bold text-purple-400 mb-2">{{ latestCourses|length }}+</div>
+                <div class="text-4xl font-bold text-blue-400 mb-2">{{ latestCourses|length }}+</div>
                 <div class="text-gray-300">{{ 'public.home.courses'|trans({'default': 'Courses'}) }}</div>
             </div>
             <div class="text-center">
-                <div class="text-4xl font-bold text-blue-400 mb-2">{{ latestPosts|length }}+</div>
+                <div class="text-4xl font-bold text-cyan-400 mb-2">{{ latestPosts|length }}+</div>
                 <div class="text-gray-300">{{ 'public.home.articles'|trans({'default': 'Articles'}) }}</div>
             </div>
             <div class="text-center">
-                <div class="text-4xl font-bold text-pink-400 mb-2">∞</div>
+                <div class="text-4xl font-bold text-blue-300 mb-2">∞</div>
                 <div class="text-gray-300">{{ 'public.home.knowledge'|trans({'default': 'Knowledge'}) }}</div>
             </div>
         </div>
@@ -122,7 +122,7 @@
                         <!-- Image -->
                         <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden group-hover:scale-110 transition-transform duration-300">
                             {% if post.imageName %}
-                                <img src="{{ post.imageName|imagine_filter('home_card') }}" 
+                                <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('home_card') }}" 
                                      alt="{{ post.title }}"
                                      class="w-full h-full object-cover">
                             {% else %}
