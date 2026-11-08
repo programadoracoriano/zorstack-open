@@ -1,3 +1,26 @@
+public:
+  home:
+    welcomeTitle: 'Bem-vindo ao Zorstack'
+    welcomeSubtitle: 'Descubra cursos premium, artigos perspicazes e conhecimento especializado para acelerar sua jornada de aprendizado'
+    exploreCourses: 'Explorar Cursos'
+    readArticles: 'Ler Artigos'
+    latestCourses: 'Últimos Cursos'
+    expandYourSkills: 'Expanda suas habilidades com nossos caminhos de aprendizado mais recentes'
+    viewAll: 'Ver Tudo'
+    viewAllCourses: 'Ver Todos os Cursos'
+    latestArticles: 'Últimos Artigos'
+    stayUpdated: 'Mantenha-se atualizado com novos insights e dicas'
+    noCoursesYet: 'Nenhum curso disponível ainda'
+    noArticlesYet: 'Nenhum artigo disponível ainda'
+    noKnowledgeYet: 'Nenhum conhecimento disponível ainda'
+    courses: 'Cursos'
+    articles: 'Artigos'
+    knowledge: 'Conhecimento'
+    newContent: 'Novo Conteúdo'
+  learn:
+    beginner: 'Iniciante'
+    intermediate: 'Intermediário'
+    advanced: 'Avançado'
 common:
   categories: 'Categorias'
   category: 'Categoria'
