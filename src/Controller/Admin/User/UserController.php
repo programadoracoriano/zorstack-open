@@ -19,6 +19,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Security\Voter\UserAuthVoter;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Component\Form\FormError;
+use App\Repository\PostRepository;
 
 class UserController extends AbstractController
 {
@@ -79,6 +80,30 @@ class UserController extends AbstractController
         return $this->render('admin/user/edit.html.twig', [
             'form' => $form->createView(),
             'isCreate' => false,
+        ]);
+    }
+
+    #[Route('/admin/users/{id}/details', name: 'admin_user_details')]
+    #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
+    public function details(UserProfile $userProfile, PostRepository $postRepository): Response
+    {
+        $user = $userProfile->getUser();
+        if (!$user) {
+            throw $this->createNotFoundException('User not found');
+        }
+
+        $lastPosts = $postRepository->findBy(
+            ['author' => $user],
+            ['createdAt' => 'DESC'],
+            3
+        );
+
+        $totalPosts = $postRepository->count(['author' => $user]);
+
+        return $this->render('admin/user/details.html.twig', [
+            'userProfile' => $userProfile,
+            'lastPosts' => $lastPosts,
+            'totalPosts' => $totalPosts,
         ]);
     }
 }
