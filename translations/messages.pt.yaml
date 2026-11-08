@@ -17,6 +17,7 @@ common:
   beginner: 'Iniciante'
   intermediate: 'Intermediário'
   advanced: 'Avançado'
+  email: 'E-mail'
 admin:
   common:
     slug: 'Slug'
@@ -36,6 +37,10 @@ admin:
     moveDown: 'Mover Para Baixo'
     edit: 'Editar'
     delete: 'Eliminar'
+    firstName: 'Primeiro Nome'
+    lastName: 'Último Nome'
+    username: 'Nome de Utilizador'
+    role: 'Função'
   posts:
     title: 'Gestão de Posts'
     create: 'Criar Novo Post'
@@ -64,3 +69,22 @@ admin:
     posts: 'Posts do Curso'
     detail: 'Detalhe do Curso'
     noPosts: 'Nenhum post encontrado para este curso'
+  users:
+    title: 'Gestão de Utilizadores'
+    create: 'Criar Novo Utilizador'
+    edit: 'Editar Utilizador'
+    list: 'Lista de Utilizadores'
+    delete: 'Eliminar Utilizador'
+    deleteConfirmation: 'Tem a certeza que deseja eliminar o utilizador %item%?'
+    noUsers: 'Nenhum utilizador encontrado'
+    emailAlreadyExists: 'Este email já está registado no sistema'
+  role:
+    admin: 'Administrador'
+    user: 'Utilizador'
+    staff: 'Equipa'
+    editor: 'Editor'
+error:
+  noPermission: 'Acesso Negado'
+  noPermissionDescription: 'Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro.'
+  goBack: 'Voltar'
+  contactAdmin: 'Se você acredita que deveria ter acesso, entre em contato com um administrador.'

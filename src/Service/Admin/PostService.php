@@ -71,7 +71,12 @@ class PostService
             throw new \InvalidArgumentException('Cannot move a post without a course.');
         }
 
-        $this->entityManager->wrapInTransaction(function () use ($course, $post, $direction): void {
+        $postId = $post->getId();
+        if (null === $postId) {
+            throw new \InvalidArgumentException('Cannot move a post without an ID.');
+        }
+
+        $this->entityManager->wrapInTransaction(function () use ($course, $postId, $direction): void {
             $this->entityManager->lock($course, LockMode::PESSIMISTIC_WRITE);
             $posts = $this->postRepository->findBy(
                 ['course' => $course],
@@ -79,7 +84,7 @@ class PostService
             );
             $index = null;
             foreach ($posts as $i => $item) {
-                if ($item->getId()->equals($post->getId())) {
+                if ($item->getId() && $item->getId()->equals($postId)) {
                     $index = $i;
                     break;
                 }

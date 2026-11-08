@@ -16,9 +16,13 @@ class PostRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Post::class);
     }
+    /**
+     * @return array<int, Post>
+     */
     public function findBySearchQueryAndCourse(string $query, string $courseId): array
     {
-        return $this->createQueryBuilder('p')
+        /** @var array<int, Post> $result */
+        $result = $this->createQueryBuilder('p')
             ->andWhere('p.course = :courseId')
             ->andWhere('p.title LIKE :query')
             ->setParameter('courseId', $courseId, UuidType::NAME)
@@ -27,6 +31,8 @@ class PostRepository extends ServiceEntityRepository
             ->addOrderBy('p.id', 'ASC')
             ->getQuery()
             ->getResult();
+
+        return $result;
     }
     //    /**
     //     * @return Post[] Returns an array of Post objects

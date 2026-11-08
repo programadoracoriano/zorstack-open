@@ -2,6 +2,7 @@
 
 namespace App\Twig\Components;
 
+use App\Entity\Post;
 use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
 use App\Service\Admin\PostService;
@@ -72,7 +73,10 @@ class PostTable
         $this->postService->movePost($post, $direction);
     }
 
-    public function getPosts(): array|SlidingPagination
+    /**
+     * @return SlidingPagination<int, Post>|array<int, Post>
+     */
+    public function getPosts(): SlidingPagination|array
     {
         if (null === $this->courseId) {
             $builder = $this->postRepository->createQueryBuilder('p')->orderBy('p.id', 'DESC');

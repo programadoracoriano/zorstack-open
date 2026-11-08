@@ -15,6 +15,9 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * @extends AbstractType<CourseInput>
+ */
 class CourseType extends AbstractType
 {
     public function __construct(private readonly TranslatorInterface $translator)
@@ -33,7 +36,7 @@ class CourseType extends AbstractType
                 $this->translator->trans('common.intermediate') => CourseLevelEnum::INTERMEDIATE,
                 $this->translator->trans('common.advanced') => CourseLevelEnum::ADVANCED,
             ],
-        ])
+            ])
             ->add('slug', TextType::class, [
                 'required' => true,
             ])

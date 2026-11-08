@@ -8,6 +8,7 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\ComponentToolsTrait;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 #[AsLiveComponent('SearchInput')]
 #[IsGranted(UserAuthVoter::VIEW)]
@@ -15,6 +16,9 @@ class SearchInput
 {
     use ComponentToolsTrait;
     use DefaultActionTrait;
+
+    #[LiveProp]
+    public string $context = 'default';
 
     #[LiveProp(writable: true, onUpdated: 'searchUpdated', url: true)]
     public string $query = '';
@@ -24,6 +28,11 @@ class SearchInput
 
     public function searchUpdated(): void
     {
-        $this->emit('coursePostSearchUpdated', ['query' => $this->query, 'courseId' => $this->courseId], 'PostTable');
+
+        if ($this->context === 'user') {
+            $this->emit('courseUserSearchUpdated', ['query' => $this->query], 'UserTable');
+        } elseif ($this->context === 'post') {
+            $this->emit('coursePostSearchUpdated', ['query' => $this->query, 'courseId' => $this->courseId], 'PostTable');
+        }
     }
 }

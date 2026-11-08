@@ -43,7 +43,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/create', name: 'admin_courses_create')]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function createCourses(Request $request, CourseInput $courseInput): Response
     {
         $form = $this->createForm(CourseType::class, $courseInput);
@@ -60,7 +60,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/{id}/edit', name: 'admin_courses_edit')]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[IsGranted(UserAuthVoter::EDIT, message: 'admin.common.noPermissions')]
     public function editCourse(Request $request, CourseInput $courseInput, Course $course): Response
     {
         $mappedPost = $this->objectMapper->map($course, $courseInput);
@@ -88,10 +88,11 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/{id}/delete', name: 'admin_courses_delete')]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[IsGranted(UserAuthVoter::DELETE, message: 'admin.common.noPermissions')]
     public function deleteCourse(Request $request, Course $course): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $course->getId(), $request->request->get('_token'))) {
+        $token = $request->request->get('_token');
+        if ($this->isCsrfTokenValid('delete' . $course->getId(), (string) $token)) {
             $this->courseService->deleteCourse($course);
         }
         return $this->redirectToRoute('admin_courses_list');

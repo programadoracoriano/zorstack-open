@@ -1,16 +1,21 @@
 <?php
 
 namespace App\Service\User;
+
 use App\Dto\Auth\UserInput;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class UserService {
-    public function __construct(private readonly EntityManagerInterface $entityManager, private readonly UserPasswordHasherInterface $passwordHasher, private readonly ObjectMapperInterface $mapper) {}
+class AuthService
+{
+    public function __construct(private readonly EntityManagerInterface $entityManager, private readonly UserPasswordHasherInterface $passwordHasher, private readonly ObjectMapperInterface $mapper)
+    {
+    }
 
-    public function createUser(UserInput $userInput, string $role): User {
+    public function createUser(UserInput $userInput, string $role): User
+    {
         $user = $this->mapper->map($userInput, User::class);
         $plainPassword = $user->getPassword();
         $hashedPassword = $this->passwordHasher->hashPassword($user, $plainPassword ?? '');
