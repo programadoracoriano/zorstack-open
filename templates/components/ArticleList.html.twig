@@ -53,7 +53,7 @@
                     <!-- Image -->
                     <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden group-hover:scale-110 transition-transform duration-300">
                         {% if post.imageName %}
-                            <img src="{{ post.imageName|imagine_filter('home_card') }}" 
+                            <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('home_card') }}" 
                                  alt="{{ post.title }}"
                                  class="w-full h-full object-cover">
                         {% else %}

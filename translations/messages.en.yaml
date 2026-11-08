@@ -17,12 +17,27 @@ public:
     articles: 'Articles'
     knowledge: 'Knowledge'
     newContent: 'New Content'
+    ctaTitle: 'Start your learning journey'
+    ctaDescription: 'Explore our courses and articles to expand your knowledge'
+    ctaStartLearning: 'Start Learning'
+    ctaBrowseContent: 'Browse Content'
   learn:
     beginner: 'Beginner'
     intermediate: 'Intermediate'
     advanced: 'Advanced'
     title: 'Learn'
     description: 'Learn new skills and expand your knowledge with our courses and articles'
+  articles:
+    allCategories: 'All Categories'
+    sortBy: 'Sort By'
+    newestFirst: 'Newest First'
+    oldestFirst: 'Oldest First'
+    showing: 'Showing %count% articles'
+    readMore: 'Read Article'
+    noArticles: 'No articles found'
+    noArticlesDescription: 'Try adjusting your filters or check back soon for new content'
+    title: 'Articles'
+    description: 'Read the latest articles and stay informed with our expert content'
 common:
   categories: 'Categories'
   category: 'Category'
@@ -49,6 +64,8 @@ common:
   published: 'Published'
   draft: 'Draft'
   logout: 'Logout'
+  articles: 'Articles'
+  allCategories: 'All Categories'
 admin:
   common:
     slug: 'Slug'
