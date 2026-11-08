@@ -2,6 +2,8 @@
 
 namespace App\Controller\Admin\Media;
 
+use App\Security\Voter\UserAuthVoter;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Entity\ImageGallery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,6 +31,7 @@ class ImageGalleryController extends AbstractController
         return new JsonResponse($data);
     }
     #[Route('/api/gallery/image/upload', name: 'app_image_upload', methods: ['POST'])]
+    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function upload(
         Request $request,
         EntityManagerInterface $em,

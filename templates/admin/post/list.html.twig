@@ -20,10 +20,10 @@
                     url: path('admin_create_post'),
                     variant: 'primary'
                 } %}
-                {{ component('SearchInput') }}
+                {{ component('SearchInput', { context: 'post' }) }}
             </div>
         </div>
-        {{ component('PostTable') }}
+        {{ component('PostTable', { context: 'post' }) }}
     </div>
 {% endblock %}
 {% block javascripts %}

@@ -28,8 +28,8 @@
            class="fixed inset-y-0 left-0 z-40 w-64 bg-gray-50 border-r border-gray-200 flex flex-col justify-between shrink-0 transition-transform duration-300 ease-in-out lg:translate-x-0">
         <div class="p-5">
             <div class="flex items-center justify-between mb-8">
-                <a href="/" class="text-xl font-bold font-mono text-blue-950">
-                    LOGOTIPO
+                <a href="{{ path('admin_dashboard') }}" class="text-xl font-bold font-mono text-blue-950">
+                    <span class="text-blue-600">Zor</span>Stack
                 </a>
                 <!-- Close button for mobile/tablet drawer -->
                 <button @click="sidebarOpen = false" class="lg:hidden text-blue-900 hover:text-blue-700 p-1 rounded hover:bg-blue-100">
@@ -48,13 +48,9 @@
                         { label: 'common.categories'|trans, route: 'admin_post_categories_list'}
                     ]
                 } %}
-                <a href="{{ path('admin_courses_list') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">{{ 'common.courses'|trans }}</a>
-                <a href="#" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">Link 3</a>
+                <a href="{{ path('admin_courses_list') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">{{ 'admin.courses.title'|trans }}</a>
+                <a href="{{ path('admin_user_list') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">{{ 'admin.users.title'|trans }}</a>
             </nav>
-        </div>
-
-        <div class="p-5 text-xs text-gray-500 font-mono">
-            Footer Sidebar
         </div>
     </aside>
 
@@ -64,11 +60,23 @@
         <!-- TOPBAR (LOGOTIPO on the left, Menu Button pushed to the right via justify-between) -->
         <header class="flex items-center justify-between p-4 bg-blue-950 border-b border-blue-900 sticky top-0 z-20 w-full">
             <span class="font-bold font-mono text-white lg:hidden">LOGOTIPO</span>
-            <button @click="sidebarOpen = true" class="p-2 text-white hover:text-white rounded bg-blue-800 hover:bg-blue-700 lg:hidden">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
+            <div class="flex items-center gap-4 ml-auto">
+                <!-- User Info (Desktop only) -->
+                <div class="hidden lg:flex items-center gap-3 px-3 py-2 rounded bg-blue-900">
+                    <span class="text-sm text-white">{{ app.user.email }}</span>
+                    <a href="{{ path('app_logout') }}" class="text-white hover:text-blue-200 transition-colors" title="{{ 'common.logout'|trans }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button @click="sidebarOpen = true" class="p-2 text-white hover:text-white rounded bg-blue-800 hover:bg-blue-700 lg:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
         </header>
 
         <!-- MAIN CONTENT (Removed max-w constraint so tables/content can use full fluid width) -->

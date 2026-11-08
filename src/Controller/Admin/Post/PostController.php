@@ -55,7 +55,7 @@ class PostController extends AbstractController
     }
 
     #[Route('admin/posts/{id}/edit', name: 'admin_post_edit', methods: ['POST', 'GET'])]
-    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
+    #[IsGranted(UserAuthVoter::EDIT, message: 'admin.common.noPermissions')]
     public function updatePost(Request $request, Post $post, PostInput $postInput): Response
     {
         /** @var \App\Entity\User $user */
@@ -87,7 +87,7 @@ class PostController extends AbstractController
     }
 
     #[Route('admin/posts/{id}/delete', name: 'admin_post_delete', methods: ['POST'])]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[IsGranted(UserAuthVoter::DELETE, message: 'admin.common.noPermissions')]
     public function deletePost(Request $request, Post $post): Response
     {
         $courseId = $request->query->get('courseId');
@@ -107,8 +107,13 @@ class PostController extends AbstractController
     public function move(Post $post, string $direction, PostService $postService): Response
     {
         $postService->movePost($post, $direction);
+        
+        $course = $post->getCourse();
+        if (!$course) {
+            return $this->redirectToRoute('admin_courses_list');
+        }
 
-        return $this->redirectToRoute('admin_courses_detail', ['id' => $post->getCourse()->getId()]);
+        return $this->redirectToRoute('admin_courses_detail', ['id' => $course->getId()]);
     }
 
 

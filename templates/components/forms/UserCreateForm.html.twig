@@ -1,0 +1,70 @@
+<div class="w-full">
+    <div class="rounded px-8 pt-6 pb-8 mb-4 w-full max-w-7xl mx-auto">
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data', 'novalidate': 'novalidate'}}) }}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div>
+                    {{ form_label(form.email, 'common.email'|trans, {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0'}}) }}
+                    {{ form_widget(form.email, {'attr': {'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500'}}) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.email) }}
+                    </div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.password.first, 'Palavra Chave', {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0 pr-42'}}) }}
+                    {{ form_widget(form.password.first, {'attr': {'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500'}}) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.password.first) }}
+                    </div>
+                </div>
+                <div>
+                    {{ form_label(form.password.second, 'Repetir Palavra Chave', {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0 pr-42'}}) }}
+                    {{ form_widget(form.password.second, {'attr': {'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500'}}) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.password.second) }}
+                    </div>
+                </div>
+                <div>
+                    {{ form_label(form.firstName, 'admin.common.firstName'|trans, {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0'}}) }}
+                    {{ form_widget(form.firstName, { 'attr': { 'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500' } }) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.firstName) }}
+                    </div>
+                </div>
+                <div>
+                    {{ form_label(form.lastName, 'admin.common.lastName'|trans, {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0'}}) }}
+                    {{ form_widget(form.lastName, { 'attr': { 'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500' } }) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.lastName) }}
+                    </div>
+                </div>
+                <div>
+                    {{ form_label(form.username, 'admin.common.username'|trans, {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0'}}) }}
+                    {{ form_widget(form.username, { 'attr': { 'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500' } }) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.username) }}
+                    </div>
+                </div>
+                
+            </div>
+            <div class="space-y-6 p-6">
+                <div>
+                    {{ form_label(form.role, 'admin.common.role'|trans, {'label_attr': {'class': 'block text-gray-500 font-bold text-left mb-1 md:mb-0'}}) }}
+                    {{ form_widget(form.role, {'attr': {'class': 'bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-blue-500'}}) }}
+                    <div class="text-red-700 text-xs italic mt-1">
+                        {{ form_errors(form.role) }}
+                    </div>
+                </div>
+                <div>
+                    <button type="submit" class="shadow bg-blue-600 hover:bg-blue-700 focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 rounded w-full inline-flex items-center justify-center gap-2">
+                        {{ 'admin.users.create'|trans }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {{ form_row(form._token) }}
+        {{ form_end(form) }}
+    </div>
+</div>

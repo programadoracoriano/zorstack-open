@@ -12,10 +12,10 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: CourseRepository::class)]
 class Course extends AbstractEntity
 {
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = null;
 
-    #[ORM\Column(length: 50, enumType: CourseLevelEnum::class)]
+    #[ORM\Column(length: 50, enumType: CourseLevelEnum::class, nullable: true)]
     private ?CourseLevelEnum $level = null;
 
     #[ORM\ManyToOne(inversedBy: 'courses')]

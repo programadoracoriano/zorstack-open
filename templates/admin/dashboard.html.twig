@@ -1,7 +1,146 @@
 {% extends 'admin/BaseAdmin.html.twig' %}
 
-{% block title %}Hello DashboardController!{% endblock %}
-
-{% block body %}
-
+{% block title %}
+    {{ 'admin.dashboard.title'|trans }}
 {% endblock %}
+
+{% block content %}
+    <div class="space-y-8">
+        <!-- Welcome Section -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg shadow-lg p-8 text-white">
+            <h1 class="text-4xl font-bold mb-2 text-blue-950">{{ 'admin.dashboard.welcome'|trans }}</h1>
+            <p class="text-blue-600">{{ 'admin.dashboard.subtitle'|trans }}</p>
+        </div>
+
+        <!-- Statistics Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Users Card -->
+            <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-semibold uppercase tracking-wide">{{ 'admin.dashboard.totalUsers'|trans }}</p>
+                            <p class="text-5xl font-bold text-blue-950 mt-2">{{ usersCount }}</p>
+                            <p class="text-gray-500 text-xs mt-2">{{ 'admin.dashboard.systemUsers'|trans }}</p>
+                        </div>
+                        <div class="text-6xl text-blue-200">👥</div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <a href="{{ path('admin_user_list') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-semibold text-sm transition-colors">
+                            {{ 'admin.dashboard.viewAll'|trans }}
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts Card -->
+            <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden">
+                <div class="bg-gradient-to-br from-green-500 to-green-600 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-semibold uppercase tracking-wide">{{ 'admin.dashboard.totalPosts'|trans }}</p>
+                            <p class="text-5xl font-bold text-green-950 mt-2">{{ postsCount }}</p>
+                            <p class="text-gray-500 text-xs mt-2">{{ 'admin.dashboard.publishedContent'|trans }}</p>
+                        </div>
+                        <div class="text-6xl text-green-200">📝</div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <a href="{{ path('admin_post_list') }}" class="inline-flex items-center text-green-600 hover:text-green-800 font-semibold text-sm transition-colors">
+                            {{ 'admin.dashboard.viewAll'|trans }}
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Card -->
+            <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden">
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-semibold uppercase tracking-wide">{{ 'admin.dashboard.totalCourses'|trans }}</p>
+                            <p class="text-5xl font-bold text-purple-950 mt-2">{{ coursesCount }}</p>
+                            <p class="text-gray-500 text-xs mt-2">{{ 'admin.dashboard.trainingPrograms'|trans }}</p>
+                        </div>
+                        <div class="text-6xl text-purple-200">🎓</div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <a href="{{ path('admin_courses_list') }}" class="inline-flex items-center text-purple-600 hover:text-purple-800 font-semibold text-sm transition-colors">
+                            {{ 'admin.dashboard.viewAll'|trans }}
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold font-mono text-blue-950 mb-6">{{ 'admin.dashboard.quickActions'|trans }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Create User -->
+                <a href="{{ path('admin_create_user') }}" class="flex items-center p-4 rounded-lg border-2 border-blue-200 hover:border-blue-500 hover:bg-blue-50 transition-all duration-200 group">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4 group-hover:bg-blue-200 transition-colors">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-blue-950">{{ 'admin.users.create'|trans }}</p>
+                        <p class="text-sm text-gray-600">{{ 'admin.dashboard.addNewUser'|trans }}</p>
+                    </div>
+                </a>
+
+                <!-- Create Post -->
+                <a href="{{ path('admin_create_post') }}" class="flex items-center p-4 rounded-lg border-2 border-green-200 hover:border-green-500 hover:bg-green-50 transition-all duration-200 group">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4 group-hover:bg-green-200 transition-colors">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-green-950">{{ 'admin.posts.create'|trans }}</p>
+                        <p class="text-sm text-gray-600">{{ 'admin.dashboard.publishNewPost'|trans }}</p>
+                    </div>
+                </a>
+
+                <!-- Create Course -->
+                <a href="{{ path('admin_courses_create') }}" class="flex items-center p-4 rounded-lg border-2 border-purple-200 hover:border-purple-500 hover:bg-purple-50 transition-all duration-200 group">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4 group-hover:bg-purple-200 transition-colors">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-purple-950">{{ 'admin.courses.create'|trans }}</p>
+                        <p class="text-sm text-gray-600">{{ 'admin.dashboard.startNewCourse'|trans }}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
+            <p class="text-blue-900">
+                <span class="font-semibold">{{ 'admin.dashboard.info'|trans }}</span>
+                {{ 'admin.dashboard.infoDescription'|trans }}
+            </p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %}
+

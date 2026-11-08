@@ -4,7 +4,7 @@ namespace App\Controller\Authentication;
 
 use App\Dto\Auth\UserInput;
 use App\Form\UserSignupType;
-use App\Service\User\UserService;
+use App\Service\User\AuthService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,7 +14,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class AuthenticationController extends AbstractController
 {
-    public function __construct(private readonly UserService $userService, private readonly Security $security)
+    public function __construct(private readonly AuthService $authService, private readonly Security $security)
     {
     }
     #[Route(path: '/login', name: 'app_login')]
@@ -50,7 +50,7 @@ class AuthenticationController extends AbstractController
         $form = $this->createForm(UserSignupType::class, $user);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->userService->createUser($user, 'ROLE_ADMIN');
+            $this->authService->createUser($user, 'ROLE_ADMIN');
             return $this->redirectToRoute('app_login');
         }
         return $this->render('authentication/signup.html.twig', [

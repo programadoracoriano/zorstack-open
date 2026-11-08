@@ -22,7 +22,14 @@ if [ "$1" == "make" ]; then
 
     # shellcheck disable=SC2145
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console make:"$@"
+elif [ "$1" == "createsuperuser" ]; then
+    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
+    shift
 
+    # Check if a command was actually passed (e.g., "user" or "entity")
+
+    # shellcheck disable=SC2145
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console app:create-admin 
 elif [ "$1" == "cleardb" ]; then
     # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
     shift
