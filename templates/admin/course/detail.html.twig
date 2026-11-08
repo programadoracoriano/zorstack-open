@@ -6,20 +6,37 @@
                 { label: 'admin.courses.detail'|trans }
             ]
     } %}
-    <div class="space-y-6 bg-white py-6 px-6">
-        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.courses.detail'|trans }}</h1>
-        <h3 class="text-xl font-semibold text-blue-950">{{ 'admin.courses.posts'|trans }}: {{ course.title }}</h3>
-        <div class="min-h-screen flex flex-col items-start px-4">
+    <div class="space-y-6 py-6 px-6">
+        <div class="flex flex-row justify-between items-center flex-wrap">
+            <div>
+                <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.courses.detail'|trans }}</h1>
+                <h3 class="text-xl font-semibold text-blue-950">{{ course.title }}</h3>
+            </div>
+            <div class="flex flex-col space-y-2">
+            {% include 'components/ui/StandardButton.html.twig' with {
+                text: 'admin.posts.create'|trans,
+                url: path('admin_create_post', { courseId: course.id }),
+                variant: 'primary'
+            } %}
             
-            {% if course.posts is not empty %}
-                {% include 'components/layout/CardStack.html.twig' with { 'cards': course.posts } %}
-            {% else %}
-                <p class="text-blue-950">No posts available for this course.</p>
-                {% include 'components/ui/StandardButton.html.twig' with {
-                    text: 'admin.courses.create'|trans,
-                    url: path('admin_create_post') ~ '?courseId=' ~ course.id
-                } %}
-            {% endif %}
+                {{ component('SearchInput', { courseId: course.id }) }}
+            </div>
         </div>
+            {% if course.posts is not empty %}
+                {{ component('PostTable', { courseId: course.id }) }}
+            {% else %}
+                <div class="flex flex-col justify-center items-center">
+                <p class="text-blue-950">{{ 'admin.courses.noPosts'|trans }}</p>
+                {% include 'components/ui/StandardButton.html.twig' with {
+                    text: 'admin.posts.create'|trans,
+                    url: path('admin_create_post', { courseId: course.id })
+                } %}
+                </div>
+            {% endif %}
+        
     </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/CustomComponents.js') }}"></script>
 {% endblock %}

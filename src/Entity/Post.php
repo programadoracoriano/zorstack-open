@@ -4,8 +4,6 @@ namespace App\Entity;
 
 use AllowDynamicProperties;
 use App\Repository\PostRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
@@ -63,6 +61,9 @@ class Post extends AbstractEntity
     #[ORM\ManyToOne(inversedBy: 'posts')]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Course $course = null;
+
+    #[ORM\Column(type: Types::INTEGER, nullable: true)]
+    private ?int $position = null;
 
     public function __construct()
     {
@@ -203,5 +204,15 @@ class Post extends AbstractEntity
 
         return $this;
     }
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
 
+    public function setPosition(?int $position): static
+    {
+        $this->position = $position;
+
+        return $this;
+    }
 }

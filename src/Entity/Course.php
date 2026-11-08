@@ -36,6 +36,7 @@ class Course extends AbstractEntity
      * @var Collection<int, Post>
      */
     #[ORM\OneToMany(targetEntity: Post::class, mappedBy: 'course')]
+    #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $posts;
 
     public function __construct()

@@ -41,6 +41,7 @@ admin:
     delete: 'Delete Post'
     deleteConfirmation: 'Are you sure you want to delete the post %item%?'
     noPosts: 'No posts found'
+    searchPlaceholder: 'Search posts by title...'
   categories:
     title: 'Post Categories'
     create: 'Create a new category'
@@ -57,3 +58,6 @@ admin:
     delete: 'Delete Course'
     deleteConfirmation: 'Are you sure you want to delete the course %item%?'
     noCourses: 'No courses found'
+    posts: 'Course Posts'
+    detail: 'Course Detail'
+    noPosts: 'No posts found for this course'

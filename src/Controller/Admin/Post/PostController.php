@@ -5,10 +5,8 @@ namespace App\Controller\Admin\Post;
 use App\Dto\Admin\Post\PostInput;
 use App\Entity\Post;
 use App\Form\Admin\PostType;
-use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
 use App\Service\Admin\PostService;
-use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,19 +24,9 @@ class PostController extends AbstractController
 
     #[Route('admin/posts', name: 'admin_post_list', methods: ['GET'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
-    public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response
+    public function listPosts(): Response
     {
-        $query = $post->createQueryBuilder('p')
-            ->orderBy('p.id', 'DESC')
-            ->getQuery();
-        $posts = $paginator->paginate(
-            $query,
-            $request->query->getInt('page', 1),
-            10
-        );
-        return $this->render('admin/post/list.html.twig', [
-            'posts' => $posts,
-        ]);
+        return $this->render('admin/post/list.html.twig');
     }
 
     #[Route('admin/posts/create', name: 'admin_create_post', methods: ['POST', 'GET'])]
@@ -97,16 +85,30 @@ class PostController extends AbstractController
             'post' => $post,
         ]);
     }
+
     #[Route('admin/posts/{id}/delete', name: 'admin_post_delete', methods: ['POST'])]
     #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function deletePost(Request $request, Post $post): Response
     {
+        $courseId = $request->query->get('courseId');
         $token = $request->request->get('_token');
         $tokenString = is_string($token) ? $token : null;
         if ($this->isCsrfTokenValid('delete' . $post->getId(), $tokenString)) {
             $this->postService->deletePost($post);
         }
+        if ($courseId) {
+            return $this->redirectToRoute('admin_courses_detail', ['id' => $courseId]);
+        }
         return $this->redirectToRoute('admin_post_list');
+    }
+
+    #[Route('/admin/post/{id}/move/{direction}', name: 'admin_post_move', methods: ['POST'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    public function move(Post $post, string $direction, PostService $postService): Response
+    {
+        $postService->movePost($post, $direction);
+
+        return $this->redirectToRoute('admin_courses_detail', ['id' => $post->getCourse()->getId()]);
     }
 
 

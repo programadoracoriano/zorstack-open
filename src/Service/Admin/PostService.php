@@ -6,6 +6,8 @@ use App\Dto\Admin\Post\PostInput;
 use App\Entity\Post;
 use App\Entity\User;
 use App\Repository\CourseRepository;
+use App\Repository\PostRepository;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
@@ -16,6 +18,7 @@ class PostService
         private readonly EntityManagerInterface $entityManager,
         private readonly ObjectMapperInterface $mapper,
         private readonly CourseRepository $courseRepository,
+        private readonly PostRepository $postRepository,
     ) {
     }
 
@@ -55,5 +58,45 @@ class PostService
     {
         $this->entityManager->remove($post);
         $this->entityManager->flush();
+    }
+
+    public function movePost(Post $post, string $direction): void
+    {
+        if (!in_array($direction, ['up', 'down'], true)) {
+            throw new \InvalidArgumentException('Invalid post move direction.');
+        }
+
+        $course = $post->getCourse();
+        if (null === $course) {
+            throw new \InvalidArgumentException('Cannot move a post without a course.');
+        }
+
+        $this->entityManager->wrapInTransaction(function () use ($course, $post, $direction): void {
+            $this->entityManager->lock($course, LockMode::PESSIMISTIC_WRITE);
+            $posts = $this->postRepository->findBy(
+                ['course' => $course],
+                ['position' => 'ASC', 'id' => 'ASC']
+            );
+            $index = null;
+            foreach ($posts as $i => $item) {
+                if ($item->getId()->equals($post->getId())) {
+                    $index = $i;
+                    break;
+                }
+            }
+
+            if (null === $index) {
+                throw new \LogicException('Post not found in its course.');
+            }
+
+            $neighbor = $index + ('up' === $direction ? -1 : 1);
+            if (isset($posts[$neighbor])) {
+                [$posts[$index], $posts[$neighbor]] = [$posts[$neighbor], $posts[$index]];
+            }
+
+            foreach ($posts as $position => $item) {
+                $item->setPosition($position);
+            }
+        });
     }
 }

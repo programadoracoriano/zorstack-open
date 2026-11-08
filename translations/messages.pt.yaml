@@ -40,6 +40,7 @@ admin:
     delete: 'Eliminar Post'
     deleteConfirmation: 'Tem a certeza que deseja eliminar o post %item%?'
     noPosts: 'Nenhum post encontrado'
+    searchPlaceholder: 'Pesquisar posts por título...'
   categories:
     title: 'Categorias de Posts'
     create: 'Criar Nova Categoria'
@@ -56,3 +57,6 @@ admin:
     delete: 'Eliminar Curso'
     deleteConfirmation: 'Tem a certeza que deseja eliminar o curso %item%?'
     noCourses: 'Nenhum curso encontrado'
+    posts: 'Posts do Curso'
+    detail: 'Detalhe do Curso'
+    noPosts: 'Nenhum post encontrado para este curso'

@@ -12,12 +12,12 @@
 
                 {# If it has a URL and is not the current page, render as a link #}
                 {% if item.url is defined and not loop.last %}
-                    <a href="{{ item.url }}" class="hover:text-white transition-colors">
+                    <a href="{{ item.url }}" class="hover:text-blue-700 transition-colors">
                         {{ item.label }}
                     </a>
                 {% else %}
                     {# Current page (no link, brighter text) #}
-                    <span class="text-blue-400 font-medium">
+                    <span class="text-blue-700 font-medium">
                         {{ item.label }}
                     </span>
                 {% endif %}
