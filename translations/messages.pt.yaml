@@ -21,6 +21,8 @@ public:
     beginner: 'Iniciante'
     intermediate: 'Intermediário'
     advanced: 'Avançado'
+    title: 'Aprender'
+    description: 'Aprenda novas habilidades e expanda seu conhecimento com nossos cursos e artigos'
 common:
   categories: 'Categorias'
   category: 'Categoria'
