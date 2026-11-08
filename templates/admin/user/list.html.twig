@@ -6,7 +6,7 @@
     <div class="space-y-6">
         {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
-                { label: 'Users', url: path('admin_user_list') },
+                { label: 'admin.common.users'|trans, url: path('admin_user_list') },
                 { label: 'admin.users.title'|trans }
             ]
         } %}

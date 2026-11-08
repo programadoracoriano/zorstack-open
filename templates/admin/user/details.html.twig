@@ -6,7 +6,7 @@
     <div class="space-y-6">
         {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
-                { label: 'Users', url: path('admin_user_list') },
+                { label: 'admin.users.title'|trans, url: path('admin_user_list') },
                 { label: 'admin.users.details'|trans }
             ]
         } %}
@@ -28,7 +28,7 @@
                     </p>
                     {% if userProfile.user.roles %}
                         <p class="text-gray-600">
-                            <span class="font-semibold">{{ 'admin.role'|trans }}:</span>
+                            <span class="font-semibold">{{ 'admin.common.role'|trans }}:</span>
                             {% set role = userProfile.user.roles|filter(r => r != 'ROLE_USER')|first|default('ROLE_USER') %}
                             <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold
                                 {% if role == 'ROLE_ADMIN' %}
@@ -41,7 +41,7 @@
                                     bg-gray-100 text-gray-800
                                 {% endif %}
                             ">
-                                {{ ('admin.role.' ~ (role|lower|replace({'ROLE_': ''})))|trans }}
+                                {{ ('admin.role.' ~ (role|replace({'ROLE_': ''})|lower))|trans }}
                             </span>
                         </p>
                     {% endif %}
@@ -133,7 +133,7 @@
                                 </div>
                             </div>
                             <div class="mt-3 flex gap-2">
-                                <a href="{{ path('admin_edit_post', { id: post.id }) }}" class="text-blue-600 hover:text-blue-800 text-sm font-semibold">
+                                <a href="{{ path('admin_post_edit', { id: post.id }) }}" class="text-blue-600 hover:text-blue-800 text-sm font-semibold">
                                     {{ 'common.edit'|trans }}
                                 </a>
                             </div>

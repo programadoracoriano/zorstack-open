@@ -22,6 +22,7 @@ common:
   course: 'Curso'
   published: 'Publicado'
   draft: 'Rascunho'
+  logout: 'Terminar Sessão'
 admin:
   common:
     slug: 'Slug'
@@ -45,6 +46,7 @@ admin:
     lastName: 'Último Nome'
     username: 'Nome de Utilizador'
     role: 'Função'
+    users: 'Utilizadores'
   posts:
     title: 'Gestão de Posts'
     create: 'Criar Novo Post'
