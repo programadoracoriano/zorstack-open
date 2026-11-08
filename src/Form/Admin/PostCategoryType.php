@@ -20,8 +20,12 @@ class PostCategoryType extends AbstractType
     {
         $currentCategoryId = $options['current_category_id'] ?? null;
         $builder
-            ->add('name', TextType::class)
-            ->add('slug', TextType::class)
+            ->add('name', TextType::class, [
+                'required' => true,
+            ])
+            ->add('slug', TextType::class, [
+                'required' => true,
+            ])
             ->add('parent', EntityType::class, [
                 'class' => PostCategory::class,
                 'choice_label' => 'name',

@@ -7,12 +7,7 @@ use App\Dto\Admin\Post\PostInput;
 use App\Entity\Post;
 use App\Entity\User;
 use App\Form\Admin\PostType;
-use App\Repository\PostRepository;
 use App\Service\Admin\PostService;
-use Doctrine\ORM\Query;
-use Doctrine\ORM\QueryBuilder;
-use Knp\Component\Pager\Pagination\PaginationInterface;
-use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
@@ -27,24 +22,15 @@ class PostControllerTest extends ControllerUnitTestCase
 {
     public function testListPostsRendersPaginatedPosts(): void
     {
-        $query = $this->createStub(Query::class);
-        $queryBuilder = $this->createMock(QueryBuilder::class);
-        $queryBuilder->expects(self::once())->method('orderBy')->with('p.id', 'DESC')->willReturnSelf();
-        $queryBuilder->expects(self::once())->method('getQuery')->willReturn($query);
-        $repository = $this->createMock(PostRepository::class);
-        $repository->expects(self::once())->method('createQueryBuilder')->with('p')->willReturn($queryBuilder);
-        $posts = $this->createStub(PaginationInterface::class);
-        $paginator = $this->createMock(PaginatorInterface::class);
-        $paginator->expects(self::once())->method('paginate')->with($query, 3, 10)->willReturn($posts);
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())->method('render')
-            ->with('admin/post/list.html.twig', ['posts' => $posts])
+            ->with('admin/post/list.html.twig', [])
             ->willReturn('<h1>Posts</h1>');
 
         $controller = $this->createController();
         $this->setControllerServices($controller, ['twig' => $twig]);
 
-        $response = $controller->listPosts(Request::create('/admin/posts?page=3'), $repository, $paginator);
+        $response = $controller->listPosts();
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('<h1>Posts</h1>', $response->getContent());

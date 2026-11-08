@@ -1,0 +1,42 @@
+{% extends 'admin/BaseAdmin.html.twig' %}
+{% block content %}
+    {% include 'components/common/Breadcrumb.html.twig' with {
+            items: [
+                { label: 'admin.courses.title'|trans, url: path('admin_courses_list') },
+                { label: 'admin.courses.detail'|trans }
+            ]
+    } %}
+    <div class="space-y-6 py-6 px-6">
+        <div class="flex flex-row justify-between items-center flex-wrap">
+            <div>
+                <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.courses.detail'|trans }}</h1>
+                <h3 class="text-xl font-semibold text-blue-950">{{ course.title }}</h3>
+            </div>
+            <div class="flex flex-col space-y-2">
+            {% include 'components/ui/StandardButton.html.twig' with {
+                text: 'admin.posts.create'|trans,
+                url: path('admin_create_post', { courseId: course.id }),
+                variant: 'primary'
+            } %}
+            
+                {{ component('SearchInput', { courseId: course.id }) }}
+            </div>
+        </div>
+            {% if course.posts is not empty %}
+                {{ component('PostTable', { courseId: course.id }) }}
+            {% else %}
+                <div class="flex flex-col justify-center items-center">
+                <p class="text-blue-950">{{ 'admin.courses.noPosts'|trans }}</p>
+                {% include 'components/ui/StandardButton.html.twig' with {
+                    text: 'admin.posts.create'|trans,
+                    url: path('admin_create_post', { courseId: course.id })
+                } %}
+                </div>
+            {% endif %}
+        
+    </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %}

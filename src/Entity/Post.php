@@ -52,11 +52,24 @@ class Post extends AbstractEntity
     #[ORM\Column]
     private bool $published = false;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $meta_title = null;
+    #[ORM\Column(name: 'meta_title', length: 255, nullable: true)]
+    private ?string $metaTitle = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $meta_description = null;
+    #[ORM\Column(name: 'meta_description', type: Types::TEXT, nullable: true)]
+    private ?string $metaDescription = null;
+
+    #[ORM\ManyToOne(inversedBy: 'posts')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Course $course = null;
+
+    #[ORM\Column(type: Types::INTEGER, nullable: true)]
+    private ?int $position = null;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->course = null;
+    }
 
     public function getTitle(): ?string
     {
@@ -158,24 +171,47 @@ class Post extends AbstractEntity
 
     public function getMetaTitle(): ?string
     {
-        return $this->meta_title;
+        return $this->metaTitle;
     }
 
-    public function setMetaTitle(?string $meta_title): static
+    public function setMetaTitle(?string $metaTitle): static
     {
-        $this->meta_title = $meta_title;
+        $this->metaTitle = $metaTitle;
 
         return $this;
     }
 
     public function getMetaDescription(): ?string
     {
-        return $this->meta_description;
+        return $this->metaDescription;
     }
 
-    public function setMetaDescription(?string $meta_description): static
+    public function setMetaDescription(?string $metaDescription): static
     {
-        $this->meta_description = $meta_description;
+        $this->metaDescription = $metaDescription;
+
+        return $this;
+    }
+
+    public function getCourse(): ?Course
+    {
+        return $this->course;
+    }
+
+    public function setCourse(?Course $course): static
+    {
+        $this->course = $course;
+
+        return $this;
+    }
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+
+    public function setPosition(?int $position): static
+    {
+        $this->position = $position;
 
         return $this;
     }

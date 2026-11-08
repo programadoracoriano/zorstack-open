@@ -8,7 +8,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Vich\Uploadable]
-class PostInput {
+class PostInput
+{
     #[Assert\NotBlank(message: 'post.title.blank')]
     #[Assert\Length(
         min: 3,
@@ -26,6 +27,7 @@ class PostInput {
     public string $slug = '';
     #[Assert\NotBlank(message: 'post.content.empty')]
     public string $body = '';
+    public bool $published = false;
     public ?string $metaTitle = null;
     public ?string $metaDescription = null;
 }
