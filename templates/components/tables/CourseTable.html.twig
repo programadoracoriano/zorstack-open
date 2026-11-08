@@ -1,40 +1,43 @@
-<div class="overflow-x-auto rounded-lg bg-white shadow">
+<div class="overflow-x-auto rounded-lg bg-white shadow-lg border border-gray-200">
     <table class="w-full text-left text-sm text-gray-700">
-        <thead class="bg-blue-100 text-xs uppercase text-blue-900 font-mono">
-        <tr>
-            <th scope="col" class="px-6 py-3">{{ 'admin.common.title'|trans }}</th>
-            <th scope="col" class="px-6 py-3">{{ 'common.createdAt'|trans }}</th>
-            <th scope="col" class="px-6 py-3">{{ 'common.actions'|trans }}</th>
-        </tr>
-        </thead>
-        <tbody class="divide-y">
-        {% for course in courses %}
-            <tr class="hover:bg-blue-100 transition-colors even:bg-blue-100">
-                <td class="px-6 py-4 text-blue-900 font-medium">
-                    {{ course.title }}
-                </td>
-                <td class="px-6 py-4 text-blue-900 font-medium">
-                    {{ course.createdAt|date('d/m/Y H:i') }}
-                </td>
-                <td class="px-6 py-4 font-mono text-xs">
-                    <a href="{{ path('admin_courses_detail', { id: course.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-colors">
-                        {{ ux_icon('tabler:eye', { class: 'w-4 h-4' }) }}
-                    </a>
-                    <a href="{{ path('admin_courses_edit', { id: course.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-colors">
-                        {{ ux_icon('tabler:edit', { class: 'w-4 h-4' }) }}
-                    </a>
-                    <a onclick="openDeleteModal('{{ path('admin_courses_delete', { id: course.id }) }}', '{{ course.title|e('js') }}', '{{ csrf_token('delete' ~ course.id) }}')" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 shadow-sm transition-colors">
-                        {{ ux_icon('tabler:trash', { class: 'w-4 h-4' }) }}
-                    </a>
-                </td>
-            </tr>
-        {% else %}
+        <!-- Header with Purple theme -->
+        <thead class="bg-gradient-to-r from-purple-600 to-purple-700 text-xs uppercase tracking-wider text-white font-semibold">
             <tr>
-                <td colspan="3" class="px-6 py-4 text-center text-gray-500">
-                    {{ 'admin.courses.noCourses'|trans }}
-                </td>
+                <th scope="col" class="px-6 py-4">{{ 'admin.common.title'|trans }}</th>
+                <th scope="col" class="px-6 py-4">{{ 'common.createdAt'|trans }}</th>
+                <th scope="col" class="px-6 py-4 text-right">{{ 'common.actions'|trans }}</th>
             </tr>
-        {% endfor %}
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+            {% for course in courses %}
+                <tr class="hover:bg-purple-50/50 transition-colors even:bg-purple-50/30">
+                    <td class="px-6 py-4 font-semibold text-gray-900">
+                        {{ course.title }}
+                    </td>
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ course.createdAt|date('d/m/Y H:i') }}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="inline-flex flex-row space-x-2 items-center justify-end">
+                            <a href="{{ path('admin_courses_detail', { id: course.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-purple-600 rounded-md hover:bg-purple-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1">
+                                {{ ux_icon('tabler:eye', { class: 'w-4 h-4' }) }}
+                            </a>
+                            <a href="{{ path('admin_courses_edit', { id: course.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-purple-600 rounded-md hover:bg-purple-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1">
+                                {{ ux_icon('tabler:edit', { class: 'w-4 h-4' }) }}
+                            </a>
+                            <a onclick="openDeleteModal('{{ path('admin_courses_delete', { id: course.id }) }}', '{{ course.title|e('js') }}', '{{ csrf_token('delete' ~ course.id) }}')" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1">
+                                {{ ux_icon('tabler:trash', { class: 'w-4 h-4' }) }}
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="px-6 py-8 text-center text-gray-500 font-medium">
+                        {{ 'admin.courses.noCourses'|trans }}
+                    </td>
+                </tr>
+            {% endfor %}
         </tbody>
     </table>
 </div>

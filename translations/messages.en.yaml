@@ -72,6 +72,8 @@ admin:
     deleteConfirmation: 'Are you sure you want to delete the post %item%?'
     noPosts: 'No posts found'
     searchPlaceholder: 'Search posts by title...'
+    createDescription: 'Begin creating a new post'
+    editDescription: 'Edit the details of the post'
   categories:
     title: 'Post Categories'
     create: 'Create a new category'

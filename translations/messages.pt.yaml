@@ -73,6 +73,8 @@ admin:
     deleteConfirmation: 'Tem a certeza que deseja eliminar o post %item%?'
     noPosts: 'Nenhum post encontrado'
     searchPlaceholder: 'Pesquisar posts por título...'
+    createDescription: 'Comece a criar um novo post'
+    editDescription: 'Editar os detalhes do post'
   categories:
     title: 'Categorias de Posts'
     create: 'Criar Nova Categoria'
@@ -111,6 +113,15 @@ admin:
     user: 'Utilizador'
     staff: 'Equipa'
     editor: 'Editor'
+  form:
+    placeholder:
+      postTitle: 'Digite o título do post'
+      postSlug: 'nome-do-post-slug'
+      category: 'Selecione uma categoria'
+      image: 'Selecione uma imagem'
+      postContent: 'Digite o conteúdo do post'
+      seoPostTitle: 'Digite o título SEO do post'
+      seoPostDescription: 'Digite a descrição SEO do post'
 error:
   noPermission: 'Acesso Negado'
   noPermissionDescription: 'Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro.'
