@@ -112,6 +112,16 @@ admin:
     user: 'User'
     staff: 'Staff'
     editor: 'Editor'
+  form:
+    placeholder:
+      postTitle: 'Enter the post title'
+      postSlug: 'name-post-slug'
+      category: 'Select a category'
+      image: 'Select an image'
+      postContent: 'Enter the post content'
+      seoPostTitle: 'Enter the SEO title of the post'
+      seoPostDescription: 'Enter the SEO description of the post'
+      search: 'Search here...'
 error:
   noPermission: 'Access Denied'
   noPermissionDescription: 'Sorry, you do not have permission to access this page. Please contact an administrator if you believe this is an error.'

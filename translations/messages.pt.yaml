@@ -122,6 +122,7 @@ admin:
       postContent: 'Digite o conteúdo do post'
       seoPostTitle: 'Digite o título SEO do post'
       seoPostDescription: 'Digite a descrição SEO do post'
+      search: 'Pesquisar aqui...'
 error:
   noPermission: 'Acesso Negado'
   noPermissionDescription: 'Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro.'
