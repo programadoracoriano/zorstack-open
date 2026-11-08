@@ -119,11 +119,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {% for post in latestPosts %}
                     <article class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-200 overflow-hidden group">
-                        <!-- Header -->
-                        <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-6 h-24 flex items-end">
-                            <h3 class="text-lg font-bold text-white line-clamp-2">
-                                {{ post.title }}
-                            </h3>
+                        <!-- Image -->
+                        <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                            {% if post.imageName %}
+                                <img src="{{ post.imageName|imagine_filter('home_card') }}" 
+                                     alt="{{ post.title }}"
+                                     class="w-full h-full object-cover">
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center">
+                                    {{ ux_icon('tabler:image-off', { class: 'w-12 h-12 text-blue-300' }) }}
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
 
                         <!-- Body -->
@@ -135,8 +144,12 @@
                                 </span>
                             {% endif %}
 
+                            <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+                                {{ post.title }}
+                            </h3>
+
                             {% if post.metaDescription %}
-                                <p class="text-sm text-gray-600 line-clamp-3 mb-4 flex-grow">
+                                <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-grow">
                                     {{ post.metaDescription }}
                                 </p>
                             {% endif %}
