@@ -32,6 +32,10 @@ admin:
     noPermissions: 'Não possui as permissões necessárias para realizar esta ação'
     submit: 'Submeter'
     published: 'Publicado'
+    moveUp: 'Mover Para Cima'
+    moveDown: 'Mover Para Baixo'
+    edit: 'Editar'
+    delete: 'Eliminar'
   posts:
     title: 'Gestão de Posts'
     create: 'Criar Novo Post'

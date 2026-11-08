@@ -33,6 +33,10 @@ admin:
     noPermissions: 'You do not have the necessary permissions to perform this action'
     submit: 'Submit'
     published: 'Published'
+    moveUp: 'Move Up'
+    moveDown: 'Move Down'
+    edit: 'Edit'
+    delete: 'Delete'
   posts:
     title: 'Posts Management'
     create: 'Create New Post'
