@@ -21,12 +21,10 @@ class AuthenticationController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
-            return $this->redirectToRoute('public_home'); // Substitui pela tua rota de destino
+            return $this->redirectToRoute('public_home');
         }
-        // get the login error if there is one
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        // last username entered by the user
         $lastUsername = $authenticationUtils->getLastUsername();
 
         return $this->render('authentication/login.html.twig', [
