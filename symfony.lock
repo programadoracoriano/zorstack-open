@@ -77,6 +77,19 @@
     "rami/seo-bundle": {
         "version": "v1.2.1"
     },
+    "scheb/2fa-bundle": {
+        "version": "8.7",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "6.0",
+            "ref": "1e6f68089146853a790b5da9946fc5974f6fcd49"
+        },
+        "files": [
+            "config/packages/scheb_2fa.yaml",
+            "config/routes/scheb_2fa.yaml"
+        ]
+    },
     "symfony/asset-mapper": {
         "version": "8.1",
         "recipe": {
@@ -419,5 +432,17 @@
     },
     "vich/uploader-bundle": {
         "version": "v3.0.0"
+    },
+    "vuillaume-agency/symfony-turnstile": {
+        "version": "1.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "1.2",
+            "ref": "6cd21092d1825822c16bc0f8f8a1a6716c0c23a8"
+        },
+        "files": [
+            "config/packages/vuillaume_agency_turnstile.yaml"
+        ]
     }
 }

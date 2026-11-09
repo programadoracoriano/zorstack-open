@@ -49,13 +49,13 @@
     {% if this.getPosts()|length > 0 %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for post in this.getPosts() %}
-                <article class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-200 overflow-hidden group">
+                <article class="flex flex-col h-full bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-200 overflow-hidden group">
                     <!-- Image -->
-                    <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                    <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden shrink-0">
                         {% if post.imageName %}
                             <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('home_card') }}" 
                                  alt="{{ post.title }}"
-                                 class="w-full h-full object-cover">
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
                         {% else %}
                             <div class="w-full h-full flex items-center justify-center">
                                 {{ ux_icon('tabler:image-off', { class: 'w-12 h-12 text-blue-300' }) }}
@@ -67,7 +67,7 @@
                     </div>
 
                     <!-- Body -->
-                    <div class="p-6 flex flex-col h-full">
+                    <div class="p-6 flex flex-col flex-1">
                         <!-- Category -->
                         {% if post.category %}
                             <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full mb-3 w-fit">
@@ -88,7 +88,7 @@
                         {% endif %}
 
                         <!-- Date -->
-                        <div class="flex items-center text-xs text-gray-500 mb-4 pt-4 border-t border-gray-200">
+                        <div class="flex items-center text-xs text-gray-500 mb-4 pt-4 mt-auto border-t border-gray-200">
                             {{ ux_icon('tabler:calendar', { class: 'w-4 h-4 mr-2' }) }}
                             {{ post.createdAt|date('M d, Y') }}
                         </div>

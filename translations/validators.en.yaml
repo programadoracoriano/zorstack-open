@@ -2,8 +2,10 @@ post:
   title:
     blank: "The title can't be blank."
     too_short: 'The title is too short (minimum {{ limit }} characters).'
+  content:
+    empty: 'Content cannot be empty.'
   body:
-    empty: "The title can't be empty."
+    empty: 'Content cannot be empty.'
   slug:
     required: 'Slug is required.'
     invalid: 'The slug must be URL-friendly (lowercase letters, numbers, and hyphens only).'
@@ -11,3 +13,11 @@ post:
 course:
   level:
     invalid: 'Invalid course level.'
+
+public:
+  contact:
+    nameRequired: 'Please provide your name.'
+    emailRequired: 'Please provide your email.'
+    emailInvalid: 'Please provide a valid email address.'
+    subjectRequired: 'Please provide a subject.'
+    messageRequired: 'Please write a message.'

@@ -1,16 +1,87 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}{{ post.metaTitle ?? post.title }} - {{ parent() }}{% endblock %}
+
 {% block body %}
-<article>
-  <div class="max-w-3xl mx-auto my-8 p-6 bg-white rounded-xl">
-    <p class="text-sm text-gray-500 mb-2">Created at: {{ post.createdAt | date('d/m/Y H:i') }}</p>
-    <h1 class="text-3xl font-bold font-mono text-blue-950 mb-4">{{ post.title }}</h1>
-    {% if vich_uploader_asset(post, 'imageFile') %}
-            <img src="{{ vich_uploader_asset(post, 'imageFile') | imagine_filter('web_medium') }}" alt="{{ post.title }}" />
+{% set readingTime = max(1, ((post.body|striptags|split(' ')|length) / 200)|round(0, 'ceil')) %}
+{% set profile = post.author ? post.author.userProfile : null %}
+{% set authorName = profile ? (((profile.firstName ~ ' ' ~ profile.lastName)|trim) ?: profile.username) : null %}
+
+<article class="min-h-screen bg-gray-50 pb-16">
+    <!-- Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-800 text-white">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 py-12 sm:py-16">
+            <nav class="flex flex-wrap items-center gap-2 text-sm text-blue-200 mb-6">
+                {% if course %}
+                    <a href="{{ path('public_course_details', { slug: course.slug }) }}" class="inline-flex items-center hover:text-white">
+                        {{ ux_icon('tabler:arrow-left', { class: 'w-4 h-4 mr-1' }) }}
+                        {{ course.title }}
+                    </a>
+                {% else %}
+                    <a href="{{ path('public_article_list') }}" class="inline-flex items-center hover:text-white">
+                        {{ ux_icon('tabler:arrow-left', { class: 'w-4 h-4 mr-1' }) }}
+                        {{ 'public.post.backToArticles'|trans({'default': 'All Articles'}) }}
+                    </a>
+                {% endif %}
+            </nav>
+
+            {% if post.category %}
+                <span class="inline-block px-3 py-1 mb-4 rounded-full text-xs font-semibold bg-white/15">{{ post.category.name }}</span>
+            {% endif %}
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5">{{ post.title }}</h1>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-blue-100">
+                {% if authorName %}
+                    <span class="inline-flex items-center">{{ ux_icon('tabler:user', { class: 'w-4 h-4 mr-2' }) }}{{ authorName }}</span>
+                {% endif %}
+                <span class="inline-flex items-center">{{ ux_icon('tabler:calendar', { class: 'w-4 h-4 mr-2' }) }}{{ post.createdAt|date('M d, Y') }}</span>
+                <span class="inline-flex items-center">{{ ux_icon('tabler:clock', { class: 'w-4 h-4 mr-2' }) }}{{ 'public.post.minRead'|trans({'%count%': readingTime, 'default': '%count% min read'}) }}</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 -mt-6">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-10">
+            {% if post.imageName %}
+                <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('web_medium') }}"
+                     alt="{{ post.title }}"
+                     class="w-full rounded-xl mb-8">
+            {% endif %}
+
+            <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                {{ post.body|HtmlFilter('web_medium') }}
+            </div>
+        </div>
+
+        {% if previous or next %}
+            <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                {% if previous %}
+                    <a href="{{ path('public_article_details', { slug: previous.slug }) }}"
+                       class="group bg-white rounded-xl border border-gray-200 p-5 hover:shadow-lg hover:border-indigo-300 transition-all">
+                        <span class="text-xs uppercase tracking-wide text-gray-500">{{ 'public.post.previousLesson'|trans({'default': 'Previous lesson'}) }}</span>
+                        <span class="block font-semibold text-gray-900 group-hover:text-indigo-700 mt-1">{{ previous.title }}</span>
+                    </a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                {% if next %}
+                    <a href="{{ path('public_article_details', { slug: next.slug }) }}"
+                       class="group bg-gradient-to-r from-indigo-600 to-blue-600 rounded-xl p-5 text-white hover:shadow-lg transition-all sm:text-right">
+                        <span class="text-xs uppercase tracking-wide text-blue-100">{{ 'public.post.nextLesson'|trans({'default': 'Next lesson'}) }}</span>
+                        <span class="block font-semibold mt-1">{{ next.title }}</span>
+                    </a>
+                {% endif %}
+            </nav>
         {% endif %}
-    <div class="prose text-gray-700 leading-relaxed">
-        {{ post.body | HtmlFilter('web_medium') }}
+
+        <div class="mt-8 text-center">
+            <a href="{{ course ? path('public_course_details', { slug: course.slug }) : path('public_article_list') }}"
+               class="inline-flex items-center text-indigo-700 font-semibold hover:underline">
+                {{ ux_icon('tabler:arrow-left', { class: 'w-4 h-4 mr-2' }) }}
+                {% if course %}{{ 'public.post.backToCourse'|trans({'default': 'Back to course'}) }}{% else %}{{ 'public.post.backToArticles'|trans({'default': 'All Articles'}) }}{% endif %}
+            </a>
+        </div>
     </div>
-  </div>
 </article>
 {% endblock %}

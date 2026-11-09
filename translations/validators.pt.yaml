@@ -2,6 +2,8 @@ post:
   title:
     blank: 'O título não pode estar em branco.'
     too_short: 'O título é demasiado curto (mínimo de {{ limit }} caracteres).'
+  content:
+    empty: 'Tem de inserir conteúdo.'
   body:
     empty: 'Tem de inserir conteúdo.'
   slug:
@@ -11,3 +13,11 @@ post:
 course:
   level:
     invalid: 'Nível de curso inválido.'
+
+public:
+  contact:
+    nameRequired: 'Por favor, indique o seu nome.'
+    emailRequired: 'Por favor, indique o seu e-mail.'
+    emailInvalid: 'Por favor, indique um endereço de e-mail válido.'
+    subjectRequired: 'Por favor, indique o assunto.'
+    messageRequired: 'Por favor, escreva a sua mensagem.'
