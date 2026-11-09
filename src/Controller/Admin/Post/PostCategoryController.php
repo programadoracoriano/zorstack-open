@@ -51,6 +51,7 @@ class PostCategoryController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->postCategoryService->createPostCategory($category);
+            $this->addFlash('success', 'Categoria adicionada com sucesso!');
             return $this->redirectToRoute('admin_post_categories_list');
         }
         return $this->render('admin/post/category/create.html.twig', [
@@ -58,6 +59,7 @@ class PostCategoryController extends AbstractController
             'isCreate' => true,
         ]);
     }
+
     #[Route('/admin/posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
     #[IsGranted(UserAuthVoter::EDIT, message: 'admin.common.noPermissions')]
     public function editPostCategory(Request $request, PostCategory $postCategory): Response
