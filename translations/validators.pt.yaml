@@ -9,11 +9,41 @@ post:
   slug:
     required: 'Precisa inserir um slug.'
     invalid: 'O slug precisa ser URL-friendly (Permitido: letras minúsculas, números e hífens).'
-
+    unique: 'O slug deve ser único.'
 course:
   level:
     invalid: 'Nível de curso inválido.'
-
+  slug:
+    required: 'O slug do curso é obrigatório.'
+    invalid: 'O slug do curso é inválido.'
+    unique: 'O slug do curso deve ser único.'
+category:
+  name:
+    blank: 'O nome da categoria não pode estar em branco.'
+    unique: 'O nome da categoria deve ser único.'
+    too_short: 'O nome da categoria é demasiado curto (mínimo de {{ limit }} caracteres).'
+  slug:
+    blank: 'O slug da categoria não pode estar em branco.'
+    unique: 'O slug da categoria deve ser único.'
+    invalid: 'O slug da categoria é inválido.'
+user:
+  email:
+    not_blank: 'O e-mail não pode estar em branco.'
+    invalid: 'Endereço de e-mail inválido.'
+    unique: 'Este e-mail já está em uso.'
+  password:
+    not_blank: 'A palavra-passe não pode estar em branco.'
+    min_length: 'A palavra-passe deve ter pelo menos {{ limit }} caracteres.'
+    max_length: 'A palavra-passe não pode ter mais de {{ limit }} caracteres.'
+  role:
+    not_blank: 'O papel não pode estar em branco.'
+    invalid: 'Papel inválido.'
+  first_name:
+    not_blank: 'O nome não pode estar em branco.'
+  last_name:
+    not_blank: 'O apelido não pode estar em branco.'
+  username:
+    not_blank: 'O nome de utilizador não pode estar em branco.'
 public:
   contact:
     nameRequired: 'Por favor, indique o seu nome.'

@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'public.contact.title'|trans({'default': 'Contact Us'}) }} - {{ parent() }}{% endblock %}
+{% block meta  %}
+    {{ meta_tags(title: 'public.contact.title'|trans, description: 'public.contact.description'|trans) }}
+{% endblock %}
 
 {% block body %}
 <div class="min-h-screen bg-gray-50 pb-20">

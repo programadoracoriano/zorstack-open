@@ -15,7 +15,7 @@ use Symfony\UX\LiveComponent\DefaultActionTrait;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Extension\AbstractExtension;
 
-#[AsLiveComponent('UserTable')]
+#[AsLiveComponent('Tables:UserTable', template: 'components/tables/user_table.html.twig')]
 #[IsGranted(UserAuthVoter::VIEW)]
 class UserTable extends AbstractExtension
 {

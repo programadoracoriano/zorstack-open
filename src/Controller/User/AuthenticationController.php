@@ -3,7 +3,7 @@
 namespace App\Controller\User;
 
 use App\Dto\User\UserAuthInput;
-use App\Form\UserSignupType;
+use App\Form\User\UserSignupType;
 use App\Service\User\AuthService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

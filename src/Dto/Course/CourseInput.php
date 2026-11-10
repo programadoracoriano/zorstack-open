@@ -3,9 +3,17 @@
 namespace App\Dto\Course;
 
 use App\Entity\PostCategory;
+use App\Entity\Course;
 use App\Enum\CourseLevelEnum;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
+#[UniqueEntity(
+    entityClass: Course::class,
+    fields: ['slug'],
+    errorPath: 'slug',
+    message: 'course.slug.unique'
+)]
 class CourseInput
 {
     #[Assert\NotBlank(message: 'post.title.blank')]
@@ -15,13 +23,12 @@ class CourseInput
     )]
     public string $title = '';
     public ?PostCategory $category = null;
-    #[Assert\NotBlank(message: 'post.slug.required')]
+    #[Assert\NotBlank(message: 'course.slug.required')]
     #[Assert\Regex(
         pattern: '/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-        message: 'post.slug.invalid'
+        message: 'course.slug.invalid'
     )]
     public string $slug = '';
-    #[Assert\NotBlank(message: 'post.content.empty')]
     #[Assert\Choice(
         choices: [CourseLevelEnum::BEGINNER, CourseLevelEnum::INTERMEDIATE, CourseLevelEnum::ADVANCED],
         message: 'course.level.invalid'

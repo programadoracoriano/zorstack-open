@@ -10,7 +10,7 @@ use Symfony\UX\LiveComponent\ComponentToolsTrait;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-#[AsLiveComponent('SearchInput')]
+#[AsLiveComponent('Inputs:SearchInput', template: 'components/inputs/search_input.html.twig')]
 #[IsGranted(UserAuthVoter::VIEW)]
 class SearchInput
 {

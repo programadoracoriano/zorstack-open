@@ -1,4 +1,4 @@
-{% extends 'admin/BaseAdmin.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 {% block title %}
     {{ 'admin.users.details'|trans }}
 {% endblock %}
@@ -47,7 +47,7 @@
                     {% endif %}
                 </div>
                 <div class="flex flex-col gap-2">
-                    {% include 'components/ui/StandardButton.html.twig' with {
+                    {% include 'components/ui/standard_button.html.twig' with {
                         text: 'admin.users.edit'|trans,
                         url: path('admin_edit_user', { id: userProfile.id }),
                         variant: 'primary'

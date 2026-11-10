@@ -2,11 +2,11 @@
 
 namespace App\Controller\Admin;
 
-use App\Service\Admin\UserService;
-use App\Dto\Admin\User\UserEditInput;
-use App\Dto\Admin\User\UserCreateInput;
-use App\Form\Admin\UserCreateType;
-use App\Form\Admin\UserEditType;
+use App\Service\User\UserService;
+use App\Dto\User\UserEditInput;
+use App\Dto\User\UserCreateInput;
+use App\Form\User\UserCreateType;
+use App\Form\User\UserEditType;
 use App\Entity\UserProfile;
 use App\Entity\User;
 use App\Enum\UserRoleEnum;
@@ -51,11 +51,13 @@ class UserController extends AbstractController
                 $form->get('email')->addError(new FormError('admin.users.emailAlreadyExists'));
             }
         }
-
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
         return $this->render('admin/user/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'isCreate' => true,
-        ]);
+        ], new Response($status));
     }
 
     #[Route('/admin/users/{id}/edit', name: 'admin_edit_user')]
@@ -77,10 +79,13 @@ class UserController extends AbstractController
             $this->addFlash('success', 'User updated successfully!');
             return $this->redirectToRoute('admin_user_list');
         }
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
         return $this->render('admin/user/edit.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'isCreate' => false,
-        ]);
+        ], new Response($status));
     }
 
     #[Route('/admin/users/{id}/details', name: 'admin_user_details')]

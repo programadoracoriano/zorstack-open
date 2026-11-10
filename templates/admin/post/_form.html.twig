@@ -162,26 +162,3 @@
         </div>
     </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const imageInput = document.getElementById('image-input');
-    if (imageInput) {
-        imageInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const container = document.getElementById('image-preview-container');
-                    const preview = document.getElementById('image-preview');
-                    if (container && preview) {
-                        preview.src = event.target.result;
-                        container.classList.remove('hidden');
-                    }
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-    }
-});
-</script>

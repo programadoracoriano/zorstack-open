@@ -9,11 +9,41 @@ post:
   slug:
     required: 'Slug is required.'
     invalid: 'The slug must be URL-friendly (lowercase letters, numbers, and hyphens only).'
-
+    unique: 'The slug must be unique.'
 course:
   level:
     invalid: 'Invalid course level.'
-
+  slug:
+    required: 'Course slug is required.'
+    invalid: 'The course slug is invalid.'
+    unique: 'The course slug must be unique.'
+category:
+  name:
+    blank: "The category name can't be blank."
+    unique: 'The category name must be unique.'
+    too_short: 'The category name is too short (minimum {{ limit }} characters).'
+  slug:
+    blank: "The category slug can't be blank."
+    unique: 'The category slug must be unique.'
+    invalid: 'The category slug is invalid.'
+user:
+  email:
+    not_blank: 'Email cannot be blank.'
+    invalid: 'Invalid email address.'
+    unique: 'This email is already in use.'
+  password:
+    not_blank: 'Password cannot be blank.'
+    min_length: 'Password must be at least {{ limit }} characters long.'
+    max_length: 'Password cannot be longer than {{ limit }} characters.'
+  role:
+    not_blank: 'Role cannot be blank.'
+    invalid: 'Invalid role.'
+  first_name:
+    not_blank: 'First name cannot be blank.'
+  last_name:
+    not_blank: 'Last name cannot be blank.'
+  username:
+    not_blank: 'Username cannot be blank.'
 public:
   contact:
     nameRequired: 'Please provide your name.'

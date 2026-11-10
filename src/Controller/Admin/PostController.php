@@ -47,7 +47,7 @@ class PostController extends AbstractController
             }
             return $this->redirectToRoute('admin_post_list');
         }
-        return $this->render('admin/post/create.html.twig', [
+        return $this->render('admin/post/create_edit.html.twig', [
             'controller_name' => 'PostController',
             'form' => $form->createView(),
             'isCreate' => true
@@ -69,7 +69,7 @@ class PostController extends AbstractController
             $this->postService->updatePost($post, $mappedPost, $imageFile, $user);
             return $this->redirectToRoute('admin_post_list');
         }
-        return $this->render('admin/post/create.html.twig', [
+        return $this->render('admin/post/create_edit.html.twig', [
             'controller_name' => 'PostController',
             'form' => $form->createView(),
             'post' => $post,

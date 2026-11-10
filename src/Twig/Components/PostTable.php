@@ -19,7 +19,7 @@ use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsLiveComponent('PostTable')]
+#[AsLiveComponent('Tables:PostTable', template: 'components/tables/post_table.html.twig')]
 #[IsGranted(UserAuthVoter::VIEW)]
 class PostTable
 {

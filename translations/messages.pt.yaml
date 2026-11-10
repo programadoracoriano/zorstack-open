@@ -121,6 +121,10 @@ common:
   logout: 'Terminar Sessão'
   articles: 'Artigos'
   allCategories: 'Todas as Categorias'
+  personalInformation: 'Informação Pessoal'
+  security: 'Segurança'
+  password: 'Palavra Chave'
+  repeatPassword: 'Repetir Palavra Chave'
 feedback:
   messages:
     errorOcurred: 'Ocorreu um erro. Tente novamente mais tarde.'
@@ -200,6 +204,7 @@ admin:
     delete: 'Eliminar Categoria'
     deleteConfirmation: 'Tem a certeza que deseja eliminar a categoria %item%?'
     noCategories: 'Nenhuma categoria encontrada'
+    description: 'Organize seu conteúdo com categorias'
   courses:
     title: 'Gestão de Cursos'
     create: 'Criar Novo Curso'
@@ -225,6 +230,7 @@ admin:
     recentPosts: 'Posts Recentes'
     memberSince: 'Membro Desde'
     noPosts: 'Ainda sem posts'
+    createDescription: 'Comece a criar um novo utilizador'
   role:
     admin: 'Administrador'
     user: 'Utilizador'
@@ -232,14 +238,18 @@ admin:
     editor: 'Editor'
   form:
     placeholder:
-      postTitle: 'Digite o título do post'
-      postSlug: 'nome-do-post-slug'
+      title: 'Introduza um título'
+      name: 'Introduza um nome'
+      slug: 'Introduza um slug, ex: nome-do-post-slug'
       category: 'Selecione uma categoria'
       image: 'Selecione uma imagem'
-      postContent: 'Digite o conteúdo do post'
-      seoPostTitle: 'Digite o título SEO do post'
-      seoPostDescription: 'Digite a descrição SEO do post'
+      content: 'Introduza o conteúdo aqui...'
+      seoPostTitle: 'Introduza um ótimo título SEO'
+      seoPostDescription: 'Introduza uma ótima descrição SEO'
       search: 'Pesquisar aqui...'
+      email: 'Introduza o e-mail'
+      password: 'Introduza a palavra chave'
+      repeatPassword: 'Repita a palavra chave'
 error:
   noPermission: 'Acesso Negado'
   noPermissionDescription: 'Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro.'

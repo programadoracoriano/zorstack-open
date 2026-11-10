@@ -1,7 +1,7 @@
-{% extends 'admin/BaseAdmin.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 {% set pageTitle = isCreate ? 'admin.categories.create'|trans : 'admin.categories.edit'|trans %}
 {% block title %}
-    {{ 'admin.posts.create'|trans }}
+    {{ pageTitle }}
 {% endblock %}
 {% block content %}
     {% include 'components/common/Breadcrumb.html.twig' with {
@@ -15,7 +15,7 @@
             {{ pageTitle }}
         </h1>
         <div class="flex flex-col px-4">
-            {% include "components/forms/PostCategoryForm.html.twig" %}
+            {% include "admin/post-category/_form.html.twig" %}
         </div>
     </div>
 {% endblock %}

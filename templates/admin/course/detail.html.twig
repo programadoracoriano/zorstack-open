@@ -1,4 +1,4 @@
-{% extends 'admin/BaseAdmin.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 {% block content %}
     {% include 'components/common/Breadcrumb.html.twig' with {
             items: [
@@ -13,7 +13,7 @@
                 <h3 class="text-xl font-semibold text-blue-950">{{ course.title }}</h3>
             </div>
             <div class="flex flex-col space-y-2">
-            {% include 'components/ui/StandardButton.html.twig' with {
+            {% include 'components/ui/standard_button.html.twig' with {
                 text: 'admin.posts.create'|trans,
                 url: path('admin_create_post', { courseId: course.id }),
                 variant: 'primary'
@@ -27,7 +27,7 @@
             {% else %}
                 <div class="flex flex-col justify-center items-center">
                 <p class="text-blue-950">{{ 'admin.courses.noPosts'|trans }}</p>
-                {% include 'components/ui/StandardButton.html.twig' with {
+                {% include 'components/ui/standard_button.html.twig' with {
                     text: 'admin.posts.create'|trans,
                     url: path('admin_create_post', { courseId: course.id })
                 } %}

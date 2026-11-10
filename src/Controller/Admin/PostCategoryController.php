@@ -34,7 +34,7 @@ class PostCategoryController extends AbstractController
             $request->query->getInt('page', 1),
             10
         );
-        return $this->render('admin/post/category/list.html.twig', [
+        return $this->render('admin/post-category/list.html.twig', [
             'categories' => $postCategories,
         ]);
     }
@@ -54,10 +54,13 @@ class PostCategoryController extends AbstractController
             $this->addFlash('success', 'Categoria adicionada com sucesso!');
             return $this->redirectToRoute('admin_post_categories_list');
         }
-        return $this->render('admin/post/category/create.html.twig', [
-            'form' => $form->createView(),
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
+        return $this->render('admin/post-category/create_edit.html.twig', [
+            'form' => $form,
             'isCreate' => true,
-        ]);
+        ], new Response($status));
     }
 
     #[Route('/admin/posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
@@ -74,10 +77,13 @@ class PostCategoryController extends AbstractController
             $this->addFlash('success', 'Categoria atualizada com sucesso!');
             return $this->redirectToRoute('admin_post_categories_list');
         }
-        return $this->render('admin/post/category/create.html.twig', [
-            'form' => $form->createView(),
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
+        return $this->render('admin/post-category/create_edit.html.twig', [
+            'form' => $form,
             'isCreate' => false,
-        ]);
+        ], new Response($status));
     }
 
     #[Route('/admin/posts/category/{id}/delete', name: 'admin_post_categories_delete', methods: ['POST'])]

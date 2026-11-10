@@ -1,4 +1,4 @@
-{% extends 'admin/BaseAdmin.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 {% block title %}
     {{ 'admin.users.list'|trans }}
 {% endblock %}
@@ -15,7 +15,7 @@
                 <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.users.title'|trans }}</h1>
             </div>
             <div class="flex flex-col space-y-2">
-                {% include 'components/ui/StandardButton.html.twig' with {
+                {% include 'components/ui/standard_button.html.twig' with {
                     text: 'admin.users.create'|trans,
                     url: path('admin_create_user'),
                     variant: 'primary'

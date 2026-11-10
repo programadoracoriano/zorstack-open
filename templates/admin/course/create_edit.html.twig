@@ -1,4 +1,4 @@
-{% extends 'admin/BaseAdmin.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 {% set pageTitle = isCreate ? 'admin.courses.create'|trans : 'admin.courses.edit'|trans %}
 {% block title %}
     {{ pageTitle }}
@@ -15,7 +15,7 @@
         <h1 class="text-2xl font-bold font-mono text-blue-950">{{ pageTitle }}</h1>
         <div class="min-h-screen flex flex-col px-4">
             {{ form_start(form) }}
-                {% include 'components/forms/CourseForm.html.twig' with {'form': form} %}
+                {% include 'admin/course/_form.html.twig' with {'form': form} %}
             {{ form_end(form) }}
         </div>
     </div>
