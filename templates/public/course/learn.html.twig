@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <!-- Header Section -->
+        <div class="mb-12">
+            <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                {{ 'public.learn.title'|trans({'default': 'Learn & Grow'}) }}
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl">
+                {{ 'public.learn.description'|trans({'default': 'Explore our comprehensive courses and enhance your skills'}) }}
+            </p>
+        </div>
+
+        <twig:CourseList />
+    </div>
+</div>
+{% endblock %}

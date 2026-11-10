@@ -1,21 +1,39 @@
-FROM php:8.4.27-fpm-alpine
+FROM php:8.5-fpm-alpine
 
 # Dependencies Installation
 RUN apk add --no-cache \
-    bash \
-    icu-dev \
-    libpq-dev \
-    libzip-dev \
-    freetype-dev \
-    libjpeg-turbo-dev \
-    libpng-dev \
-    libwebp-dev \
-    git \
-    unzip \
-    wget \
+        bash \
+        git \
+        unzip \
+        wget \
+        icu-libs \
+        libpq \
+        libzip \
+        freetype \
+        libjpeg-turbo \
+        libpng \
+        libwebp \
+    && apk add --no-cache --virtual .build-deps \
+        $PHPIZE_DEPS \
+        icu-dev \
+        libpq-dev \
+        libzip-dev \
+        freetype-dev \
+        libjpeg-turbo-dev \
+        libpng-dev \
+        libwebp-dev \
     && docker-php-ext-configure intl \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install intl pdo pdo_mysql zip opcache gd
+    && docker-php-ext-configure gd \
+        --with-freetype \
+        --with-jpeg \
+        --with-webp \
+    && docker-php-ext-install -j$(nproc) \
+        intl \
+        pdo \
+        pdo_mysql \
+        zip \
+        gd \
+    && apk del .build-deps
 
 # Installing Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

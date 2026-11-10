@@ -13,7 +13,6 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User extends AbstractEntity implements UserInterface, PasswordAuthenticatedUserInterface
 {
-
     #[ORM\Column(length: 180)]
     private string $email = '';
 
@@ -37,6 +36,41 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
 
     #[ORM\OneToOne(mappedBy: 'user', cascade: ['persist', 'remove'])]
     private ?UserProfile $userProfile = null;
+
+    #[ORM\Column(name: 'totp_enabled', type: 'boolean', options: ['default' => false])]
+    private bool $totpEnabled = false;
+
+    #[ORM\Column(name: 'totp_secret', type: 'string', length: 64, nullable: true)]
+    private ?string $totpSecret = null;
+
+    public function isTotpEnabled(): bool
+    {
+        return $this->totpEnabled;
+    }
+
+    public function setTotpEnabled(bool $enabled): self
+    {
+        $this->totpEnabled = $enabled;
+
+        return $this;
+    }
+
+    public function getTotpSecret(): ?string
+    {
+        return $this->totpSecret;
+    }
+
+    public function setTotpSecret(?string $secret): self
+    {
+        $this->totpSecret = $secret ? trim($secret) : null;
+
+        return $this;
+    }
+
+    public function isAdmin(): bool
+    {
+        return \in_array('ROLE_ADMIN', $this->getRoles(), true);
+    }
 
     public function __construct()
     {
@@ -66,7 +100,8 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
      */
     public function getUserIdentifier(): string
     {
-        assert($this->email !== '');
+        assert('' !== $this->email);
+
         return $this->email;
     }
 
@@ -113,8 +148,8 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
     public function __serialize(): array
     {
         $data = (array) $this;
-        $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
-        
+        $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+
         return $data;
     }
 

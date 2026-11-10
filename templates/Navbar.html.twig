@@ -11,14 +11,19 @@
         <a href="{{ path('public_home') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.home'|trans }}</a>
       </li>
       <li>
-        <a href="{{ path('public_article_list') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.learn'|trans }}</a>
+        <a href="{{ path('public_article_list') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.articles'|trans }}</a>
       </li>
       <li>
-        <a href="#projetos" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Projetos</a>
+        <a href="{{ path('public_learn') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">{{ 'common.learn'|trans }}</a>
       </li>
+      {% if app.user %}
       <li>
-        <a href="#contato" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
-          Contato
+        <a href="{{ path('user_settings') }}" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">2FA</a>
+      </li>
+      {% endif %}
+      <li>
+        <a href="{{ path('public_contact') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+          {{ 'common.contact'|trans }}
         </a>
       </li>
     </ul>
@@ -34,10 +39,9 @@
   <!-- Menu Drawer Mobile -->
   <div id="nav-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-4 pb-6 space-y-4">
     <a href="{{ path('public_home') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.home'|trans }}</a>
-    <a href="{{ path('public_article_list') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.learn'|trans }}</a>
-    <a href="#servicos" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Serviços</a>
-    <a href="#projetos" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">Projetos</a>
-    <a href="#contato" class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors mobile-link">
-      Contato
+    <a href="{{ path('public_article_list') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.articles'|trans }}</a>
+    <a href="{{ path('public_learn') }}" class="block text-gray-700 hover:text-blue-600 font-medium transition-colors mobile-link">{{ 'common.learn'|trans }}</a>
+    <a href="{{ path('public_contact') }}" class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors mobile-link">
+      {{ 'common.contact'|trans }}
     </a>
   </div>

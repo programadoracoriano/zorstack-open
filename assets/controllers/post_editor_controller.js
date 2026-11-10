@@ -80,10 +80,12 @@ export default class extends Controller {
             setup: (editor) => {
                 this.editor = editor;
             },
-            height: 500,
+            height: 700,
+            min_height: 600,
+            max_height: 900,
             menubar: false,
             plugins: 'code advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount codesample',
-            toolbar: 'code undo redo | styles | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | image link codesample | removeformat',
+            toolbar: 'code undo redo | styles | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | image link codesample | removeformat | fullscreen',
             images_upload_url: '/api/gallery/image/upload',
             document_base_url:  window.location.origin,
             automatic_uploads: true,

@@ -3,38 +3,46 @@
 namespace App\Controller\Public;
 
 use App\Entity\Post;
-use App\Repository\PostRepository;
-use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 
 class PublicPostController extends AbstractController
 {
     #[Route('/articles', name: 'public_article_list', methods: ['GET'])]
-    public function listPosts(Request $request, PostRepository $post, PaginatorInterface $paginator): Response
+    public function listPosts(): Response
     {
-        $query = $post->createQueryBuilder('p')
-            ->orderBy('p.id', 'DESC')
-            ->getQuery();
-        $posts = $paginator->paginate(
-            $query,
-            $request->query->getInt('page', 1),
-            10
-        );
-        return $this->render('public/post/list.html.twig', [
-            'posts' => $posts,
-        ]);
+        return $this->render('public/post/list.html.twig');
     }
 
     #[Route('/article/{slug}', name: 'public_article_details', methods: ['GET'])]
     public function postDetails(#[MapEntity(mapping: ['slug' => 'slug'])] Post $post): Response
     {
+        if (!$post->isPublished()) {
+            throw $this->createNotFoundException('This article is not available.');
+        }
+
+        $course = $post->getCourse();
+        $previous = null;
+        $next = null;
+
+        if ($course) {
+            $lessons = $course->getPosts()->filter(static fn (Post $p) => $p->isPublished())->getValues();
+            foreach ($lessons as $index => $lesson) {
+                if ($lesson === $post) {
+                    $previous = $lessons[$index - 1] ?? null;
+                    $next = $lessons[$index + 1] ?? null;
+                    break;
+                }
+            }
+        }
+
         return $this->render('public/post/details.html.twig', [
             'post' => $post,
+            'course' => $course,
+            'previous' => $previous,
+            'next' => $next,
         ]);
     }
-
 }

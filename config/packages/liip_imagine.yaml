@@ -17,3 +17,8 @@ liip_imagine:
       quality: 85
       filters:
         thumbnail: { size: [800, 600], mode: inset }
+    home_card:
+      quality: 85
+      filters:
+        thumbnail: { size: [400, 250], mode: outbound }
+
