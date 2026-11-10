@@ -2,7 +2,7 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\Media\ImageGalleryController;
+use App\Controller\Admin\ImageGalleryController;
 use App\Entity\ImageGallery;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;

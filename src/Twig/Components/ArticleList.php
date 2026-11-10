@@ -2,13 +2,14 @@
 
 namespace App\Twig\Components;
 
+use App\Entity\Post;
 use App\Repository\PostCategoryRepository;
 use App\Repository\PostRepository;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsLiveComponent]
+#[AsLiveComponent('Lists:ArticleList', template: 'components/lists/article_list.html.twig')]
 class ArticleList
 {
     use DefaultActionTrait;
@@ -24,7 +25,9 @@ class ArticleList
         private PostCategoryRepository $categoryRepository,
     ) {
     }
-
+    /**
+    * @return list<Post>
+    */
     public function getPosts(): array
     {
         $queryBuilder = $this->postRepository->createQueryBuilder('p')
@@ -39,9 +42,13 @@ class ArticleList
 
         $queryBuilder->orderBy('p.createdAt', $this->sortOrder);
 
-        return $queryBuilder->getQuery()->getResult();
+        /** @var list<Post> $posts */
+        $posts = $queryBuilder->getQuery()->getResult();
+        return $posts;
     }
-
+    /**
+     * @return array<int, object>
+     */
     public function getCategories(): array
     {
         return $this->categoryRepository->findAll();

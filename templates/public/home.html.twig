@@ -1,5 +1,9 @@
 {% extends 'base.html.twig' %}
 
+{% block meta  %}
+    {{ meta_tags(title: 'public.home.welcomeTitle'|trans, description: 'public.home.welcomeDescription'|trans) }}
+{% endblock %}
+
 {% block body %}
 <!-- Hero Section -->
 <section class="relative bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-20 sm:py-28 overflow-hidden">

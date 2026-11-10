@@ -92,6 +92,24 @@ public:
     noArticlesDescription: 'Try adjusting your filters or check back soon for new content'
     title: 'Articles'
     description: 'Read the latest articles and stay informed with our expert content'
+feedback:
+  messages:
+    errorOcurred: 'A error ocurred. Try again later.'
+    categorySuccessCreated: 'Category successfully created.'
+    categorySuccessUpdated: 'Category successfully updated.'
+    categorySuccessDeleted: 'Category successfully deleted.'
+    postSuccessCreated: 'Post successfully created.'
+    postSuccessUpdated: 'Post successfully updated.'
+    postSuccessDeleted: 'Post successfully deleted.'
+    commentSuccessCreated: 'Comment successfully created.'
+    commentSuccessUpdated: 'Comment successfully updated.'
+    commentSuccessDeleted: 'Comment successfully deleted.'
+    userSuccessCreated: 'User successfully created.'
+    userSuccessUpdated: 'User successfully updated.'
+    userSuccessDeleted: 'User successfully deleted.'
+    courseSuccessCreated: 'Course successfully created.'
+    courseSuccessUpdated: 'Course successfully updated.'
+    courseSuccessDeleted: 'Course successfully deleted.'
 common:
   categories: 'Categories'
   category: 'Category'
@@ -121,6 +139,9 @@ common:
   logout: 'Logout'
   articles: 'Articles'
   allCategories: 'All Categories'
+  security: 'Security'
+  password: 'Password'
+  repeatPassword: 'Repeat Password'
 admin:
   common:
     slug: 'Slug'
@@ -182,6 +203,7 @@ admin:
     delete: 'Delete Category'
     deleteConfirmation: 'Are you sure you want to delete the category %item%?'
     noCategories: 'No categories found'
+    description: 'Organize your content with categories'
   courses:
     title: 'Courses Management'
     create: 'Create New Course'
@@ -193,6 +215,7 @@ admin:
     posts: 'Course Posts'
     detail: 'Course Detail'
     noPosts: 'No posts found for this course'
+    courseDescription: 'Course Configuration'
   users:
     title: 'Users Management'
     create: 'Create New User'
@@ -207,6 +230,7 @@ admin:
     recentPosts: 'Recent Posts'
     memberSince: 'Member Since'
     noPosts: 'No posts yet'
+    createDescription: 'Begin creating a new user'
   role:
     admin: 'Administrator'
     user: 'User'
@@ -214,14 +238,18 @@ admin:
     editor: 'Editor'
   form:
     placeholder:
-      postTitle: 'Enter the post title'
-      postSlug: 'name-post-slug'
+      title: 'Enter a title'
+      name: 'Enter a name'
+      slug: 'Enter a slug, e.g., post-name-slug'
       category: 'Select a category'
       image: 'Select an image'
-      postContent: 'Enter the post content'
-      seoPostTitle: 'Enter the SEO title of the post'
-      seoPostDescription: 'Enter the SEO description of the post'
+      content: 'Enter the content here...'
+      seoPostTitle: 'Enter a great SEO title'
+      seoPostDescription: 'Enter a great SEO description'
       search: 'Search here...'
+      email: 'Enter the email'
+      password: 'Enter the password'
+      repeatPassword: 'Repeat the password'
 error:
   noPermission: 'Access Denied'
   noPermissionDescription: 'Sorry, you do not have permission to access this page. Please contact an administrator if you believe this is an error.'

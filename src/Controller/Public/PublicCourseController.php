@@ -13,7 +13,7 @@ class PublicCourseController extends AbstractController
     #[Route('/learn', name: 'public_learn', methods: ['GET'])]
     public function learnPage(): Response
     {
-        return $this->render('public/course/learn.html.twig');
+        return $this->render('public/course/list.html.twig');
     }
 
     #[Route('/course/{slug}', name: 'public_course_details', methods: ['GET'])]

@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: PostCategoryRepository::class)]
 class PostCategory extends AbstractEntity
 {
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private string $name = '';
 
     #[ORM\Column(length: 255, unique: true)]

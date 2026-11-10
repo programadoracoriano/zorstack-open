@@ -6,7 +6,7 @@ use App\Entity\Course;
 use App\Entity\Post;
 use App\Entity\User;
 use App\Repository\PostRepository;
-use App\Service\Admin\PostService;
+use App\Service\Post\PostService;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Request;

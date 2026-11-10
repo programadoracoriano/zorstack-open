@@ -5,7 +5,7 @@ namespace App\Twig\Components;
 use App\Entity\Post;
 use App\Repository\PostRepository;
 use App\Security\Voter\UserAuthVoter;
-use App\Service\Admin\PostService;
+use App\Service\Post\PostService;
 use Knp\Bundle\PaginatorBundle\Pagination\SlidingPagination;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -19,7 +19,7 @@ use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsLiveComponent('PostTable')]
+#[AsLiveComponent('Tables:PostTable', template: 'components/tables/post_table.html.twig')]
 #[IsGranted(UserAuthVoter::VIEW)]
 class PostTable
 {

@@ -3,7 +3,7 @@
 namespace App\Controller\Public;
 
 use App\Dto\Contact\ContactInput;
-use App\Form\ContactType;
+use App\Form\Public\ContactType;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

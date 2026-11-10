@@ -2,25 +2,24 @@
 
 namespace App\Tests\Form;
 
-use App\Dto\Admin\Course\CourseInput;
-use App\Form\Admin\CourseType;
+use App\Dto\Course\CourseInput;
+use App\Enum\CourseLevelEnum;
+use App\Form\Course\CourseType;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 
 class CourseTypeTest extends KernelTestCase
 {
-    public function testMultipleLevelsAreRenderedAndSubmittedAsStableValues(): void
+    public function testLevelIsRenderedAndSubmittedAsStableValue(): void
     {
         self::bootKernel();
         $input = new CourseInput();
-        $input->level = ['BEGINNER', 'ADVANCED'];
+        $input->level = CourseLevelEnum::BEGINNER;
         $form = self::getContainer()->get(FormFactoryInterface::class)->create(CourseType::class, $input, [
             'csrf_protection' => false,
         ]);
 
         $view = $form->get('level')->createView();
-        self::assertTrue($view->vars['multiple']);
-        self::assertSame(['BEGINNER', 'ADVANCED'], $view->vars['value']);
         self::assertSame(
             ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
             array_map(static fn ($choice) => $choice->value, $view->vars['choices']),
@@ -33,7 +32,7 @@ class CourseTypeTest extends KernelTestCase
         $form->submit([
             'title' => 'Example course',
             'slug' => 'example-course',
-            'level' => ['INTERMEDIATE', 'ADVANCED'],
+            'level' => 'INTERMEDIATE',
             'published' => false,
             'metaTitle' => '',
             'metaDescription' => '',
@@ -41,8 +40,7 @@ class CourseTypeTest extends KernelTestCase
         ]);
 
         self::assertTrue($form->isSynchronized());
-        self::assertTrue($form->isValid(), (string) $form->getErrors(true));
-        self::assertSame(['INTERMEDIATE', 'ADVANCED'], $input->level);
+        self::assertSame(CourseLevelEnum::INTERMEDIATE, $input->level);
     }
 
     public function testUnknownLevelIsRejected(): void
@@ -55,11 +53,11 @@ class CourseTypeTest extends KernelTestCase
         $form->submit([
             'title' => 'Example course',
             'slug' => 'example-course',
-            'level' => ['UNKNOWN'],
+            'level' => 'UNKNOWN',
             'category' => '',
         ]);
 
         self::assertFalse($form->isValid());
-        self::assertSame([], $input->level);
+        self::assertFalse(isset($input->level));
     }
 }

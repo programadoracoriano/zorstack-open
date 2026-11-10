@@ -7,7 +7,7 @@ use App\Entity\Post;
 use App\Enum\CourseLevelEnum;
 use App\Repository\CourseRepository;
 use App\Repository\PostRepository;
-use App\Service\Admin\PostService;
+use App\Service\Post\PostService;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Repository\DefaultRepositoryFactory;
