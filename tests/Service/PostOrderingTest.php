@@ -6,7 +6,7 @@ use App\Entity\Course;
 use App\Entity\Post;
 use App\Repository\CourseRepository;
 use App\Repository\PostRepository;
-use App\Service\Admin\PostService;
+use App\Service\Post\PostService;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;

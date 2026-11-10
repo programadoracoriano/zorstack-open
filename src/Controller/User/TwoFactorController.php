@@ -60,7 +60,7 @@ class TwoFactorController extends AbstractController
         }
 
         return $this->render('user/2fa_verify.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 }

@@ -10,6 +10,7 @@ use App\Security\Voter\UserAuthVoter;
 use App\Service\Post\PostCategoryService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
@@ -18,8 +19,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PostCategoryController extends AbstractController
 {
-    public function __construct(public readonly PostCategoryService $postCategoryService, public readonly ObjectMapperInterface $objectMapper)
-    {
+    public function __construct(
+        public readonly PostCategoryService $postCategoryService,
+        public readonly ObjectMapperInterface $objectMapper,
+        public readonly TranslatorInterface $translator
+    ) {
     }
 
     #[Route('/admin/posts/categories', name: 'admin_post_categories_list', methods: ['GET'])]
@@ -50,9 +54,13 @@ class PostCategoryController extends AbstractController
         ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->postCategoryService->createPostCategory($category);
-            $this->addFlash('success', 'Categoria adicionada com sucesso!');
-            return $this->redirectToRoute('admin_post_categories_list');
+            try {
+                $this->postCategoryService->createPostCategory($category);
+                $this->addFlash('success', $this->translator->trans('feedback.messages.categorySuccessCreated'));
+                return $this->redirectToRoute('admin_post_categories_list');
+            } catch (\Exception $e) {
+                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            }
         }
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
@@ -60,7 +68,7 @@ class PostCategoryController extends AbstractController
         return $this->render('admin/post-category/create_edit.html.twig', [
             'form' => $form,
             'isCreate' => true,
-        ], new Response($status));
+        ], new Response(status:$status));
     }
 
     #[Route('/admin/posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
@@ -73,9 +81,13 @@ class PostCategoryController extends AbstractController
         ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->postCategoryService->updatePostCategory($postCategory, $mappedCategory);
-            $this->addFlash('success', 'Categoria atualizada com sucesso!');
-            return $this->redirectToRoute('admin_post_categories_list');
+            try {
+                $this->postCategoryService->updatePostCategory($postCategory, $mappedCategory);
+                $this->addFlash('success', $this->translator->trans('feedback.messages.categorySuccessUpdated'));
+                return $this->redirectToRoute('admin_post_categories_list');
+            } catch (\Exception $e) {
+                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            }
         }
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
@@ -83,7 +95,7 @@ class PostCategoryController extends AbstractController
         return $this->render('admin/post-category/create_edit.html.twig', [
             'form' => $form,
             'isCreate' => false,
-        ], new Response($status));
+        ], new Response(status: $status));
     }
 
     #[Route('/admin/posts/category/{id}/delete', name: 'admin_post_categories_delete', methods: ['POST'])]
@@ -94,9 +106,12 @@ class PostCategoryController extends AbstractController
         $tokenString = is_string($token) ? $token : null;
 
         if ($this->isCsrfTokenValid('delete' . $postCategory->getId(), $tokenString)) {
-            $this->postCategoryService->deletePostCategory($postCategory);
-            $this->addFlash('success', 'Categoria eliminada com sucesso!');
-            return $this->redirectToRoute('admin_post_categories_list');
+            try {
+                $this->postCategoryService->deletePostCategory($postCategory);
+                $this->addFlash('success', $this->translator->trans('feedback.messages.categorySuccessDeleted'));
+            } catch (\Exception $e) {
+                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            }
         }
         return $this->redirectToRoute('admin_post_categories_list');
     }

@@ -2,12 +2,12 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\Post\PostController;
-use App\Dto\Admin\Post\PostInput;
+use App\Controller\Admin\PostController;
+use App\Dto\Post\PostInput;
 use App\Entity\Post;
 use App\Entity\User;
-use App\Form\Admin\PostType;
-use App\Service\Admin\PostService;
+use App\Form\Post\PostType;
+use App\Service\Post\PostService;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
@@ -42,13 +42,13 @@ class PostControllerTest extends ControllerUnitTestCase
         $formView = new FormView();
         $form = $this->createMock(FormInterface::class);
         $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::once())->method('isSubmitted')->willReturn(false);
+        $form->expects(self::atLeastOnce())->method("isSubmitted")->willReturn(false);
         $form->expects(self::once())->method('createView')->willReturn($formView);
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())->method('create')->with(PostType::class, $postInput)->willReturn($form);
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())->method('render')
-            ->with('admin/post/create.html.twig', ['controller_name' => 'PostController', 'form' => $formView])
+            ->with('admin/post/create_edit.html.twig', ['controller_name' => 'PostController', 'form' => $formView, 'isCreate' => true])
             ->willReturn('<form></form>');
 
         $controller = $this->createController();
@@ -104,10 +104,11 @@ class PostControllerTest extends ControllerUnitTestCase
         $formFactory->expects(self::once())->method('create')->with(PostType::class, $postInput)->willReturn($form);
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())->method('render')
-            ->with('admin/post/create.html.twig', [
+            ->with('admin/post/create_edit.html.twig', [
                 'controller_name' => 'PostController',
                 'form' => $formView,
                 'post' => $post,
+                'isCreate' => false,
             ])
             ->willReturn('<form></form>');
 
@@ -209,6 +210,14 @@ class PostControllerTest extends ControllerUnitTestCase
         self::assertSame('/admin/posts', $response->headers->get('Location'));
     }
 
+    private function translator(): \Symfony\Contracts\Translation\TranslatorInterface
+    {
+        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+
+        return $translator;
+    }
+
     private function createController(
         ?PostService $service = null,
         ?ObjectMapperInterface $mapper = null,
@@ -216,6 +225,7 @@ class PostControllerTest extends ControllerUnitTestCase
         return new PostController(
             $service ?? $this->createStub(PostService::class),
             $mapper ?? $this->createStub(ObjectMapperInterface::class),
+            $this->translator(),
         );
     }
 

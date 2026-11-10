@@ -2,11 +2,12 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\Post\PostCategoryController;
-use App\Dto\Admin\Post\PostCategoryInput;
+use App\Controller\Admin\PostCategoryController;
+use App\Dto\Post\PostCategoryInput;
 use App\Entity\PostCategory;
 use App\Repository\PostCategoryRepository;
-use App\Service\Admin\PostCategoryService;
+use App\Service\Post\PostCategoryService;
+use App\Form\Post\PostCategoryType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -42,7 +43,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())
             ->method('render')
-            ->with('admin/post/category/list.html.twig', ['categories' => $categories])
+            ->with('admin/post-category/list.html.twig', ['categories' => $categories])
             ->willReturn('<h1>Categories</h1>');
 
         $controller = $this->createController();
@@ -59,13 +60,13 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         $formView = new FormView();
         $form = $this->createMock(FormInterface::class);
         $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::once())->method('isSubmitted')->willReturn(false);
+        $form->expects(self::atLeastOnce())->method("isSubmitted")->willReturn(false);
         $form->expects(self::once())->method('createView')->willReturn($formView);
 
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())
             ->method('create')
-            ->with(\App\Form\Admin\PostCategoryType::class, self::isInstanceOf(PostCategoryInput::class), [
+            ->with(PostCategoryType::class, self::isInstanceOf(PostCategoryInput::class), [
                 'current_category_id' => null,
             ])
             ->willReturn($form);
@@ -73,7 +74,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())
             ->method('render')
-            ->with('admin/post/category/create.html.twig', ['form' => $formView, 'isCreate' => true])
+            ->with('admin/post-category/create_edit.html.twig', ['form' => $formView, 'isCreate' => true])
             ->willReturn('<form></form>');
 
         $controller = $this->createController();
@@ -123,13 +124,13 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())
             ->method('create')
-            ->with(\App\Form\Admin\PostCategoryType::class, $input, ['current_category_id' => $category->getId()])
+            ->with(PostCategoryType::class, $input, ['current_category_id' => $category->getId()])
             ->willReturn($form);
 
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())
             ->method('render')
-            ->with('admin/post/category/create.html.twig', ['form' => $formView, 'isCreate' => false])
+            ->with('admin/post-category/create_edit.html.twig', ['form' => $formView, 'isCreate' => false])
             ->willReturn('<form></form>');
 
         $controller = $this->createController(mapper: $mapper);
@@ -175,7 +176,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
 
         self::assertSame(302, $response->getStatusCode());
         self::assertSame('/posts/categories', $response->headers->get('Location'));
-        self::assertSame(['Categoria atualizada com sucesso!'], $request->getSession()->getFlashBag()->get('success'));
+        self::assertSame(['feedback.messages.categorySuccessUpdated'], $request->getSession()->getFlashBag()->get('success'));
     }
 
     public function testDeleteOnlyRemovesCategoryWithValidCsrfToken(): void
@@ -206,7 +207,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
 
         self::assertSame(302, $response->getStatusCode());
         self::assertSame('/posts/categories', $response->headers->get('Location'));
-        self::assertSame(['Categoria eliminada com sucesso!'], $request->getSession()->getFlashBag()->get('success'));
+        self::assertSame(['feedback.messages.categorySuccessDeleted'], $request->getSession()->getFlashBag()->get('success'));
     }
 
     public function testDeleteDoesNotRemoveCategoryWithInvalidCsrfToken(): void
@@ -231,6 +232,14 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         self::assertSame('/posts/categories', $response->headers->get('Location'));
     }
 
+    private function translator(): \Symfony\Contracts\Translation\TranslatorInterface
+    {
+        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+
+        return $translator;
+    }
+
     private function createController(
         ?PostCategoryService $service = null,
         ?ObjectMapperInterface $mapper = null,
@@ -238,6 +247,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         return new PostCategoryController(
             $service ?? $this->createStub(PostCategoryService::class),
             $mapper ?? $this->createStub(ObjectMapperInterface::class),
+            $this->translator(),
         );
     }
 }

@@ -61,6 +61,7 @@ elif [ "$1" == "clear" ]; then
     echo -e "${BLUE}Usage: bash make.sh clear [clear-cache]${NC} (e.g., bash make.sh clear)"
     # shellcheck disable=SC2145
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console cache:clear
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console cache:clear --env=test
 elif [ "$1" == "test" ]; then
     set -e
     echo -e "${BLUE}=== Beginning verifications ===${NC}"

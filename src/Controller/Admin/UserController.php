@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Service\User\UserService;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Dto\User\UserEditInput;
 use App\Dto\User\UserCreateInput;
 use App\Form\User\UserCreateType;
@@ -23,8 +24,11 @@ use App\Repository\PostRepository;
 
 class UserController extends AbstractController
 {
-    public function __construct(private readonly ObjectMapperInterface $objectMapper)
-    {
+    public function __construct(
+        private readonly ObjectMapperInterface $objectMapper,
+        private readonly UserService $userService,
+        private readonly TranslatorInterface $translator,
+    ) {
     }
 
     #[Route('/admin/users', name: 'admin_user_list')]
@@ -36,7 +40,7 @@ class UserController extends AbstractController
 
     #[Route('/admin/users/create', name: 'admin_create_user')]
     #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
-    public function create(Request $request, UserService $userService): Response
+    public function create(Request $request): Response
     {
         $user = new User();
         $userInput = new UserCreateInput();
@@ -45,7 +49,8 @@ class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                $userService->createUser($userInput, $user);
+                $this->userService->createUser($userInput, $user);
+                $this->addFlash('success', $this->translator->trans('feedback.messages.userSuccessCreated'));
                 return $this->redirectToRoute('admin_user_list');
             } catch (UniqueConstraintViolationException $e) {
                 $form->get('email')->addError(new FormError('admin.users.emailAlreadyExists'));
@@ -57,12 +62,12 @@ class UserController extends AbstractController
         return $this->render('admin/user/create.html.twig', [
             'form' => $form,
             'isCreate' => true,
-        ], new Response($status));
+        ], new Response(status: $status));
     }
 
     #[Route('/admin/users/{id}/edit', name: 'admin_edit_user')]
     #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
-    public function edit(Request $request, UserService $userService, UserProfile $userProfile): Response
+    public function edit(Request $request, UserProfile $userProfile): Response
     {
         $mappedUser = $this->objectMapper->map($userProfile, UserEditInput::class);
 
@@ -75,8 +80,8 @@ class UserController extends AbstractController
         $form = $this->createForm(UserEditType::class, $mappedUser);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $userService->updateUser($userProfile, $mappedUser);
-            $this->addFlash('success', 'User updated successfully!');
+            $this->userService->updateUser($userProfile, $mappedUser);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.userSuccessUpdated'));
             return $this->redirectToRoute('admin_user_list');
         }
         $status = $form->isSubmitted() && !$form->isValid()
@@ -85,7 +90,7 @@ class UserController extends AbstractController
         return $this->render('admin/user/edit.html.twig', [
             'form' => $form,
             'isCreate' => false,
-        ], new Response($status));
+        ], new Response(status: $status));
     }
 
     #[Route('/admin/users/{id}/details', name: 'admin_user_details')]

@@ -52,7 +52,7 @@ class AuthenticationController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
         return $this->render('authentication/signup.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 }

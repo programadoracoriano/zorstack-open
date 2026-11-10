@@ -6,7 +6,10 @@ use App\Entity\Course;
 use App\Entity\Post;
 use App\Entity\User;
 use App\Repository\PostRepository;
-use App\Service\Admin\PostService;
+use App\Service\Post\PostService;
+use App\Service\Course\CourseService;
+use App\Dto\Post\PostInput;
+use App\Dto\Course\CourseInput;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Query;
@@ -31,9 +34,17 @@ class PostListTableTest extends WebTestCase
 {
     use InteractsWithLiveComponents;
 
+    public function setUp(): void
+    {
+        self::bootKernel(['environment' => 'test']);
+
+    }
+
     public function testPostsPageKeepsPaginationAndContextSpecificActions(): void
     {
-        self::bootKernel();
+        $client = static::createClient();
+
+
         $post = (new Post())->setTitle('Post with course')->setCourse(new Course());
         $post->setCreatedAt();
         $otherPost = (new Post())->setTitle('Post without course');

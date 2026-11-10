@@ -103,7 +103,7 @@ class SettingsController extends AbstractController
         $isForcedAdminSetup = $user->isAdmin() && (!$user->isTotpEnabled() || !$user->getTotpSecret());
 
         return $this->render('user/modals/2fa_setup.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'qrSvg' => $qrSvg,
             'secret' => $pendingSecret,
             'error' => $error,
@@ -171,7 +171,7 @@ class SettingsController extends AbstractController
         }
 
         return $this->render('user/modals/2fa_disable.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'error' => $error,
         ]);
     }

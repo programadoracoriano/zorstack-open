@@ -15,11 +15,15 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class CoursesController extends AbstractController
 {
-    public function __construct(private readonly CourseService $courseService, private readonly ObjectMapperInterface $objectMapper)
-    {
+    public function __construct(
+        private readonly CourseService $courseService,
+        private readonly ObjectMapperInterface $objectMapper,
+        private readonly TranslatorInterface $translator
+    ) {
     }
 
     #[Route('/admin/courses', name: 'admin_courses_list')]
@@ -48,11 +52,15 @@ final class CoursesController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->courseService->createCourse($courseInput);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.courseSuccessCreated', [], 'messages'));
             return $this->redirectToRoute('admin_courses_list');
         }
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
         return $this->render('admin/course/create.html.twig', [
             'controller_name' => 'CoursesController',
-            'form' => $form->createView(),
+            'form' => $form,
             'isCreate' => true
         ]);
     }
@@ -66,13 +74,17 @@ final class CoursesController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->courseService->updateCourse($course, $mappedPost);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.courseSuccessUpdated', [], 'messages'));
             return $this->redirectToRoute('admin_courses_list');
         }
+        $status = $form->isSubmitted() && !$form->isValid()
+        ? Response::HTTP_UNPROCESSABLE_ENTITY
+        : Response::HTTP_OK;
         return $this->render('admin/course/create.html.twig', [
             'controller_name' => 'CoursesController',
-            'form' => $form->createView(),
+            'form' => $form,
             'isCreate' => false
-        ]);
+        ], new Response(status:$status));
     }
 
     #[Route('/admin/courses/{id}/detail', name: 'admin_courses_detail', methods: ['POST', 'GET'])]
@@ -91,7 +103,12 @@ final class CoursesController extends AbstractController
     {
         $token = $request->request->get('_token');
         if ($this->isCsrfTokenValid('delete' . $course->getId(), (string) $token)) {
-            $this->courseService->deleteCourse($course);
+            try {
+                $this->courseService->deleteCourse($course);
+                $this->addFlash('success', $this->translator->trans('feedback.messages.courseSuccessDeleted'));
+            } catch (\Exception $e) {
+                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            }
         }
         return $this->redirectToRoute('admin_courses_list');
     }
