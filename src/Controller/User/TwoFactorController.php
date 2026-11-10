@@ -16,7 +16,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 class TwoFactorController extends AbstractController
 {
-    #[Route('/panel/2fa', name: 'user_2fa', methods: ['GET', 'POST'])]
+    #[Route('/user/2fa', name: 'user_2fa', methods: ['GET', 'POST'])]
     public function verify(
         Request $request,
         TotpService $totpService,

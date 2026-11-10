@@ -2,7 +2,7 @@
 
 namespace App\Service\User;
 
-use App\Dto\Auth\UserInput;
+use App\Dto\User\UserAuthInput;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
@@ -14,7 +14,7 @@ class AuthService
     {
     }
 
-    public function createUser(UserInput $userInput, string $role): User
+    public function createUser(UserAuthInput $userInput, string $role): User
     {
         $user = $this->mapper->map($userInput, User::class);
         $plainPassword = $user->getPassword();

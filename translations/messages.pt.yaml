@@ -121,6 +121,24 @@ common:
   logout: 'Terminar Sessão'
   articles: 'Artigos'
   allCategories: 'Todas as Categorias'
+feedback:
+  messages:
+    errorOcurred: 'Ocorreu um erro. Tente novamente mais tarde.'
+    categorySuccessCreated: 'Categoria criada com sucesso.'
+    categorySuccessUpdated: 'Categoria atualizada com sucesso.'
+    categorySuccessDeleted: 'Categoria eliminada com sucesso.'
+    postSuccessCreated: 'Post criado com sucesso.'
+    postSuccessUpdated: 'Post atualizado com sucesso.'
+    postSuccessDeleted: 'Post eliminado com sucesso.'
+    commentSuccessCreated: 'Comentário criado com sucesso.'
+    commentSuccessUpdated: 'Comentário atualizado com sucesso.'
+    commentSuccessDeleted: 'Comentário eliminado com sucesso.'
+    userSuccessCreated: 'Utilizador criado com sucesso.'
+    userSuccessUpdated: 'Utilizador atualizado com sucesso.'
+    userSuccessDeleted: 'Utilizador eliminado com sucesso.'
+    courseSuccessCreated: 'Curso criado com sucesso.'
+    courseSuccessUpdated: 'Curso atualizado com sucesso.'
+    courseSuccessDeleted: 'Curso eliminado com sucesso.'
 admin:
   common:
     slug: 'Slug'

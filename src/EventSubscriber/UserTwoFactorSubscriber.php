@@ -3,6 +3,7 @@
 namespace App\EventSubscriber;
 
 use App\Entity\User;
+use App\Service\Security\TotpService;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,17 +14,22 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
+use Symfony\Component\Security\Http\Authenticator\AbstractLoginFormAuthenticator;
+use Symfony\Component\Security\Http\Event\CheckPassportEvent;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
 class UserTwoFactorSubscriber
 {
     public const SESSION_KEY = '2fa_verified';
     public const TARGET_PATH_KEY = '2fa_target_path';
+    public const LOGIN_TOTP_FIELD = '_totp_code';
 
     public function __construct(
         private RequestStack $requestStack,
         private TokenStorageInterface $tokenStorage,
         private UrlGeneratorInterface $urlGenerator,
+        private TotpService $totpService,
     ) {
     }
 
@@ -61,7 +67,7 @@ class UserTwoFactorSubscriber
                 return;
             }
 
-            if ('user_2fa' === $route || '/panel/2fa' === $path) {
+            if ('user_2fa' === $route || '/user/2fa' === $path) {
                 return;
             }
 
@@ -92,7 +98,44 @@ class UserTwoFactorSubscriber
     }
 
     /**
-     * Reset 2FA verification on new login.
+     * Validate optional 2FA code directly on the login form when 2FA is enabled for the user.
+     */
+    #[AsEventListener(event: CheckPassportEvent::class, priority: -10)]
+    public function onCheckPassport(CheckPassportEvent $event): void
+    {
+        if (!$event->getAuthenticator() instanceof AbstractLoginFormAuthenticator) {
+            return;
+        }
+
+        $user = $event->getPassport()->getUser();
+        if (!$user instanceof User) {
+            return;
+        }
+
+        $hasTotpConfigured = $user->isTotpEnabled() && null !== $user->getTotpSecret() && '' !== $user->getTotpSecret();
+        if (!$hasTotpConfigured) {
+            return;
+        }
+
+        $request = $this->requestStack->getCurrentRequest();
+        if (!$request instanceof Request) {
+            return;
+        }
+
+        $rawCode = $request->request->get(self::LOGIN_TOTP_FIELD, '');
+        $code = \is_string($rawCode) ? trim($rawCode) : '';
+
+        if ('' === $code) {
+            throw new CustomUserMessageAuthenticationException('Two-factor authentication code is required.');
+        }
+
+        if (!$this->totpService->verifyCode((string) $user->getTotpSecret(), $code)) {
+            throw new CustomUserMessageAuthenticationException('Invalid two-factor authentication code.');
+        }
+    }
+
+    /**
+     * Mark 2FA verification on new login if user authenticated with their 2FA code.
      */
     #[AsEventListener(event: LoginSuccessEvent::class)]
     public function onUserLogin(LoginSuccessEvent $event): void
@@ -103,9 +146,18 @@ class UserTwoFactorSubscriber
         }
 
         $session = $this->getSession($event->getRequest());
-        if ($session) {
-            $session->remove(self::SESSION_KEY);
+        if (!$session) {
+            return;
         }
+
+        $hasTotpConfigured = $user->isTotpEnabled() && null !== $user->getTotpSecret() && '' !== $user->getTotpSecret();
+        if ($hasTotpConfigured && $event->getAuthenticator() instanceof AbstractLoginFormAuthenticator) {
+            $session->set(self::SESSION_KEY, true);
+
+            return;
+        }
+
+        $session->remove(self::SESSION_KEY);
     }
 
     private function isExemptRequest(Request $request): bool
