@@ -7,7 +7,7 @@ use App\Dto\Course\CourseInput;
 use App\Entity\Course;
 use App\Form\Course\CourseType;
 use App\Repository\CourseRepository;
-use App\Security\Voter\UserAuthVoter;
+use App\Security\Voter\AdminAuthVoter;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +27,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses', name: 'admin_courses_list')]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function listCourses(CourseRepository $courseRepository, PaginatorInterface $paginator, Request $request): Response
     {
         $query = $courseRepository->createQueryBuilder('p')
@@ -45,7 +45,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/create', name: 'admin_courses_create')]
-    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function createCourses(Request $request, CourseInput $courseInput): Response
     {
         $form = $this->createForm(CourseType::class, $courseInput);
@@ -66,7 +66,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/{id}/edit', name: 'admin_courses_edit')]
-    #[IsGranted(UserAuthVoter::EDIT, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::EDIT, message: 'admin.common.noPermissions')]
     public function editCourse(Request $request, CourseInput $courseInput, Course $course): Response
     {
         $mappedPost = $this->objectMapper->map($course, $courseInput);
@@ -87,8 +87,8 @@ final class CoursesController extends AbstractController
         ], new Response(status:$status));
     }
 
-    #[Route('/admin/courses/{id}/detail', name: 'admin_courses_detail', methods: ['POST', 'GET'])]
-    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
+    #[Route('/admin/course/{id}/details', name: 'admin_course_details', methods: ['POST', 'GET'])]
+    #[IsGranted(AdminAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function postCourseDetails(Request $request, Course $course): Response
     {
         return $this->render('admin/course/detail.html.twig', [
@@ -98,7 +98,7 @@ final class CoursesController extends AbstractController
     }
 
     #[Route('/admin/courses/{id}/delete', name: 'admin_courses_delete')]
-    #[IsGranted(UserAuthVoter::DELETE, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::DELETE, message: 'admin.common.noPermissions')]
     public function deleteCourse(Request $request, Course $course): Response
     {
         $token = $request->request->get('_token');

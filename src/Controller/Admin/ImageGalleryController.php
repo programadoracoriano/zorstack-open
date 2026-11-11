@@ -2,16 +2,16 @@
 
 namespace App\Controller\Admin;
 
-use App\Security\Voter\UserAuthVoter;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
+use App\Security\Voter\AdminAuthVoter;
 use App\Entity\ImageGallery;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
-use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 use Symfony\Component\HttpFoundation\Response;
+use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 
 class ImageGalleryController extends AbstractController
 {
@@ -31,7 +31,7 @@ class ImageGalleryController extends AbstractController
         return new JsonResponse($data);
     }
     #[Route('/api/gallery/image/upload', name: 'app_image_upload', methods: ['POST'])]
-    #[IsGranted(UserAuthVoter::CREATE, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function upload(
         Request $request,
         EntityManagerInterface $em,

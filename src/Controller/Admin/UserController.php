@@ -11,13 +11,13 @@ use App\Form\User\UserEditType;
 use App\Entity\UserProfile;
 use App\Entity\User;
 use App\Enum\UserRoleEnum;
+use App\Security\Voter\AdminAuthVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Security\Voter\UserAuthVoter;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Component\Form\FormError;
 use App\Repository\PostRepository;
@@ -32,14 +32,14 @@ class UserController extends AbstractController
     }
 
     #[Route('/admin/users', name: 'admin_user_list')]
-    #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function index(): Response
     {
         return $this->render('admin/user/list.html.twig');
     }
 
     #[Route('/admin/users/create', name: 'admin_create_user')]
-    #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function create(Request $request): Response
     {
         $user = new User();
@@ -66,7 +66,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/admin/users/{id}/edit', name: 'admin_edit_user')]
-    #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function edit(Request $request, UserProfile $userProfile): Response
     {
         $mappedUser = $this->objectMapper->map($userProfile, UserEditInput::class);
@@ -94,7 +94,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/admin/users/{id}/details', name: 'admin_user_details')]
-    #[IsGranted(UserAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
+    #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function details(UserProfile $userProfile, PostRepository $postRepository): Response
     {
         $user = $userProfile->getUser();

@@ -18,6 +18,7 @@ use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationExc
 use Symfony\Component\Security\Http\Authenticator\AbstractLoginFormAuthenticator;
 use Symfony\Component\Security\Http\Event\CheckPassportEvent;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class UserTwoFactorSubscriber
 {
@@ -26,6 +27,8 @@ class UserTwoFactorSubscriber
     public const LOGIN_TOTP_FIELD = '_totp_code';
 
     public function __construct(
+        #[Autowire(env: 'bool:ADMIN_TOTP_MANDATORY')]
+        private bool $adminTotpMandatory,
         private RequestStack $requestStack,
         private TokenStorageInterface $tokenStorage,
         private UrlGeneratorInterface $urlGenerator,
@@ -81,7 +84,7 @@ class UserTwoFactorSubscriber
         }
 
         // 2. User does NOT have 2FA enabled -> mandatory for admins, optional for normal users
-        if ($user->isAdmin()) {
+        if ($this->adminTotpMandatory && $user->isAdmin()) {
             if (\in_array($route, ['user_settings_2fa_setup', 'user_settings_2fa_setup_cancel'], true)
                 || str_starts_with($path, '/user/settings/2fa/setup')
             ) {

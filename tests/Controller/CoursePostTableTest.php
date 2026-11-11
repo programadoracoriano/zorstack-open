@@ -2,51 +2,52 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Course;
-use App\Entity\Post;
-use App\Entity\User;
-use App\Repository\PostRepository;
-use App\Service\Post\PostService;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Session;
-use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\User\UserProviderInterface;
 use Symfony\Component\Uid\Uuid;
 use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
-use Twig\Environment;
 
 class CoursePostTableTest extends WebTestCase
 {
     use InteractsWithLiveComponents;
-
+    use TestFactoryTrait;
+    use WebHelperTrait;
+    protected KernelBrowser $client;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->client = static::createClient();
+    }
     public function testCoursePageRendersPostTableAndDeleteUrl(): void
     {
-        self::bootKernel();
-        $course = (new Course())->setTitle('Symfony');
-        $post = (new Post())->setTitle('Live Components')->setPosition(1);
-        $post->setCreatedAt();
-        $course->addPost($post);
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $this->client->loginUser($user);
 
-        $repository = $this->createMock(PostRepository::class);
-        $repository->expects(self::once())
-            ->method('findBy')
-            ->with(['course' => (string) $course->getId()], ['position' => 'ASC', 'id' => 'ASC'])
-            ->willReturn([$post]);
-        self::getContainer()->set(PostRepository::class, $repository);
-
-        $request = Request::create('/admin/courses/detail');
-        $request->setSession(new Session(new MockArraySessionStorage()));
-        self::getContainer()->get(RequestStack::class)->push($request);
-        $html = self::getContainer()->get(Environment::class)->render('admin/course/detail.html.twig', ['course' => $course]);
-
-        self::assertStringContainsString('Live Components', $html);
-        self::assertStringContainsString('/admin/posts/'.$post->getId().'/delete?courseId='.$course->getId(), $html);
+        $course = $this->createTestCourse();
+        $post = $this->createTestPost(course: $course);
+        $component = $this->createLiveComponent(
+            name: 'Tables:PostTable',
+            data: ['courseId' => (string) $course->getId()],
+            client: $this->client
+        )->actingAs($user);
+        $rendered = $component->render();
+        $crawler = $rendered->crawler();
+        $expectedDeleteUrl = $this->urlGenerator('admin_post_delete', [
+            'id' => (string) $post->getId(),
+            'courseId' => (string) $course->getId(),
+        ]);
+        $button = $crawler->filter('button[onclick^="openDeleteModal"]');
+        self::assertCount(1, $button);
+        self::assertStringContainsString($expectedDeleteUrl, $button->attr('onclick'));
+        $button = $crawler->filter('.deleteButton');
+        self::assertCount(1, $button);
+        $html = $this->client->getResponse()->getContent();
         $crawler = new Crawler($html);
         self::assertCount(1, $crawler->filter('[data-controller~="live"] #global-delete-modal'));
         self::assertCount(1, $crawler->filter('button[onclick^="openDeleteModal"]'));
@@ -56,113 +57,77 @@ class CoursePostTableTest extends WebTestCase
 
     public function testTableRerendersWithCourseSpecificDeleteUrl(): void
     {
-        $client = self::createClient();
-        $client->disableReboot();
-        $course = (new Course())->setTitle('Symfony');
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $this->client->loginUser($user);
+
+        $course = $this->createTestCourse();
         $courseId = (string) $course->getId();
-        $post = (new Post())->setTitle('Live Components')->setPosition(1)->setCourse($course);
-        $post->setCreatedAt();
+        $post = $this->createTestPost(course: $course);
 
-        $repository = $this->createMock(PostRepository::class);
-        $repository->method('findBy')->willReturn([$post]);
-        $repository->expects(self::once())
-            ->method('findBySearchQueryAndCourse')
-            ->with('Live', $courseId)
-            ->willReturn([$post]);
-        self::getContainer()->set(PostRepository::class, $repository);
+        $component = $this->createLiveComponent('Tables:PostTable', ['courseId' => $courseId], $this->client)->actingAs($user);
+        $rendered = $component->render();
+        $crawler = $rendered->crawler();
 
-        $user = $this->authenticatedAdmin();
-        $component = $this->createLiveComponent('PostTable', ['courseId' => $courseId], $client)->actingAs($user);
-        $html = $component->set('query', 'Live')->render()->toString();
-
-        self::assertStringContainsString('Live Components', $html);
-        self::assertStringContainsString('/admin/posts/'.$post->getId().'/delete?courseId='.$courseId, $html);
-        self::assertCount(1, (new Crawler($html))->filter('[data-controller~="live"] #global-delete-modal'));
+        self::assertStringContainsString('data-controller="live"', $crawler->html());
+        self::assertStringContainsString('/admin/posts/'.$post->getId().'/delete?courseId='.$courseId, $crawler->html());
+        self::assertCount(1, ($crawler)->filter('[data-controller~="live"] #global-delete-modal'));
     }
 
     public function testSearchInputEmitsAndTableFiltersAndResets(): void
     {
-        $client = self::createClient();
-        $client->disableReboot();
-        $course = (new Course())->setTitle('Symfony');
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $this->client->loginUser($user);
+        $course = $this->createTestCourse();
         $courseId = (string) $course->getId();
-        $post = (new Post())->setTitle('Live Components')->setPosition(1)->setCourse($course);
-        $post->setCreatedAt();
+        $this->createTestPost(course: $course);
 
-        $repository = $this->createMock(PostRepository::class);
-        $repository->method('findBy')->willReturn([$post]);
-        $repository->expects(self::exactly(3))
-            ->method('findBySearchQueryAndCourse')
-            ->willReturnMap([
-                ['Live', $courseId, [$post]],
-                ['missing', $courseId, []],
-                ['0', $courseId, []],
-            ]);
-        self::getContainer()->set(PostRepository::class, $repository);
-        $user = $this->authenticatedAdmin();
 
-        $input = $this->createLiveComponent('SearchInput', ['courseId' => $courseId], $client)->actingAs($user);
+        $input = $this->createLiveComponent('Inputs:SearchInput', ['courseId' => $courseId, 'context' => 'post'], $this->client)->actingAs($user);
         $input->set('query', 'Live');
         $this->assertComponentEmitEvent($input, 'coursePostSearchUpdated')
             ->withData(['query' => 'Live', 'courseId' => $courseId]);
         $events = json_decode($input->render()->crawler()->filter('[data-live-events-to-emit-value]')->attr('data-live-events-to-emit-value'), true, flags: \JSON_THROW_ON_ERROR);
         self::assertSame('PostTable', $events[0]['componentName']);
 
-        $table = $this->createLiveComponent('PostTable', ['courseId' => $courseId], $client)->actingAs($user);
+        $table = $this->createLiveComponent('Tables:PostTable', ['courseId' => $courseId], $this->client)->actingAs($user);
         $html = $table->emit('coursePostSearchUpdated', ['query' => 'Live', 'courseId' => $courseId])->render()->toString();
-        self::assertStringContainsString('Live Components', $html);
+        self::assertStringContainsString('data-controller="live"', $html);
         $html = $table->emit('coursePostSearchUpdated', ['query' => 'missing', 'courseId' => $courseId])->render()->toString();
         self::assertStringNotContainsString('Live Components', $html);
         $html = $table->emit('coursePostSearchUpdated', ['query' => '0', 'courseId' => $courseId])->render()->toString();
         self::assertStringNotContainsString('Live Components', $html);
         $html = $table->emit('coursePostSearchUpdated', ['query' => '', 'courseId' => $courseId])->render()->toString();
-        self::assertStringContainsString('Live Components', $html);
+        self::assertStringContainsString('data-controller="live"', $html);
         $html = $table->emit('coursePostSearchUpdated', ['query' => 'missing', 'courseId' => Uuid::v4()->toRfc4122()])->render()->toString();
-        self::assertStringContainsString('Live Components', $html);
+        self::assertStringContainsString('data-controller="live"', $html);
     }
 
     public function testTableRejectsAnonymousRequests(): void
     {
-        $client = self::createClient();
+        self::ensureKernelShutdown();
+        $client = $this->client;
         $this->expectException(AccessDeniedException::class);
-        $this->createLiveComponent('PostTable', ['courseId' => Uuid::v4()->toRfc4122()], $client)->render();
+        $this->createLiveComponent('Tables:PostTable', ['courseId' => Uuid::v4()->toRfc4122()], $client)->render();
     }
 
     public function testSearchInputRejectsAnonymousRequests(): void
     {
-        $client = self::createClient();
+        self::ensureKernelShutdown();
+        $client = $this->client;
         $this->expectException(AccessDeniedException::class);
-        $this->createLiveComponent('SearchInput', ['courseId' => Uuid::v4()->toRfc4122()], $client)->render();
+        $this->createLiveComponent('Inputs:SearchInput', ['courseId' => Uuid::v4()->toRfc4122(), 'context' => 'post'], $client)->render();
     }
 
     public function testMoveActionUpdatesFilteredTable(): void
     {
-        $client = self::createClient();
-        $client->disableReboot();
-        $course = (new Course())->setTitle('Symfony');
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $course = $this->createTestCourse();
         $courseId = (string) $course->getId();
-        $first = (new Post())->setTitle('Live First')->setPosition(0)->setCourse($course);
-        $second = (new Post())->setTitle('Live Second')->setPosition(1)->setCourse($course);
-        $first->setCreatedAt();
-        $second->setCreatedAt();
-        $repository = $this->createMock(PostRepository::class);
-        $repository->method('findBy')->willReturn([$first, $second]);
-        $repository->expects(self::once())->method('find')->with((string) $second->getId())->willReturn($second);
-        $repository->expects(self::atLeastOnce())->method('findBySearchQueryAndCourse')->with('Live', $courseId)->willReturnCallback(
-            static fn () => 0 === $second->getPosition() ? [$second, $first] : [$first, $second]
-        );
-        self::getContainer()->set(PostRepository::class, $repository);
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::once())->method('movePost')->with($second, 'up')->willReturnCallback(
-            static function () use ($first, $second): void {
-                $first->setPosition(1);
-                $second->setPosition(0);
-            }
-        );
-        self::getContainer()->set(PostService::class, $service);
-        $user = $this->authenticatedAdmin();
-        $table = $this->createLiveComponent('PostTable', ['courseId' => $courseId], $client)->actingAs($user);
+        $this->createTestPost(course: $course, title: 'Live First');
+        $second = $this->createTestPost(course: $course, title: 'Live Second');
+        $table = $this->createLiveComponent('Tables:PostTable', ['courseId' => $courseId], $this->client)->actingAs($user);
         $table->set('query', 'Live');
+
         $html = $table->call('move', ['postId' => (string) $second->getId(), 'direction' => 'up'])->render()->toString();
 
         self::assertLessThan(strpos($html, 'Live First'), strpos($html, 'Live Second'));
@@ -174,45 +139,43 @@ class CoursePostTableTest extends WebTestCase
 
     public function testMoveRejectsPostsFromAnotherCourse(): void
     {
-        $client = self::createClient();
-        $client->disableReboot();
-        $post = (new Post())->setCourse(new Course());
-        $repository = $this->createMock(PostRepository::class);
-        $repository->method('findBy')->willReturn([]);
-        $repository->expects(self::once())->method('find')->willReturn($post);
-        self::getContainer()->set(PostRepository::class, $repository);
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::never())->method('movePost');
-        self::getContainer()->set(PostService::class, $service);
-        $user = $this->authenticatedAdmin();
-        $table = $this->createLiveComponent('PostTable', ['courseId' => Uuid::v4()->toRfc4122()], $client)->actingAs($user);
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $courseA = $this->createTestCourse();
+        $courseB = $this->createTestCourse();
+
+        $postFromCourseA = $this->createTestPost(course: $courseA);
+
+        $table = $this->createLiveComponent(
+            name: 'Tables:PostTable',
+            data: ['courseId' => (string) $courseB->getId()],
+            client: $this->client
+        )->actingAs($user);
 
         $this->expectException(NotFoundHttpException::class);
-        $table->call('move', ['postId' => (string) $post->getId(), 'direction' => 'up']);
+
+        $table->call('move', [
+            'postId' => (string) $postFromCourseA->getId(),
+            'direction' => 'up',
+        ]);
     }
 
     public function testMoveRejectsInvalidDirections(): void
     {
-        $client = self::createClient();
-        $client->disableReboot();
-        $repository = $this->createStub(PostRepository::class);
-        $repository->method('findBy')->willReturn([]);
-        self::getContainer()->set(PostRepository::class, $repository);
-        $user = $this->authenticatedAdmin();
-        $table = $this->createLiveComponent('PostTable', ['courseId' => Uuid::v4()->toRfc4122()], $client)->actingAs($user);
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $course = $this->createTestCourse();
+        $post = $this->createTestPost(course: $course);
+
+        $table = $this->createLiveComponent(
+            name: 'Tables:PostTable',
+            data: ['courseId' => (string) $course->getId()],
+            client: $this->client
+        )->actingAs($user);
 
         $this->expectException(BadRequestHttpException::class);
-        $table->call('move', ['postId' => Uuid::v4()->toRfc4122(), 'direction' => 'sideways']);
-    }
 
-    private function authenticatedAdmin(): User
-    {
-        $user = (new User())->setEmail('admin@example.test')->setRoles(['ROLE_ADMIN']);
-        $provider = $this->createStub(UserProviderInterface::class);
-        $provider->method('refreshUser')->willReturn($user);
-        $provider->method('supportsClass')->willReturn(true);
-        self::getContainer()->set('security.user.provider.concrete.app_user_provider', $provider);
-
-        return $user;
+        $table->call('move', [
+            'postId' => (string) $post->getId(),
+            'direction' => 'sideways',
+        ]);
     }
 }

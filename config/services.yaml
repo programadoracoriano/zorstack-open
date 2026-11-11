@@ -8,6 +8,7 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
   admin_api_create_user_enabled: '%env(ADMIN_API_CREATE_USER_ENABLED)%'
+  admin_totp_mandatory: '%env(ADMIN_TOTP_MANDATORY)%'
 
 services:
   # default configuration for services in *this* file
@@ -19,7 +20,7 @@ services:
   # this creates a service per class whose id is the fully-qualified class name
   App\:
     resource: '../src/'
-  
+
   App\Controller\Api\AdminApiController:
     arguments:
       $adminApiCreateUserEnabled: '%admin_api_create_user_enabled%'

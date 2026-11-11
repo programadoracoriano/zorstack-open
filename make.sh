@@ -65,7 +65,6 @@ elif [ "$1" == "clear" ]; then
 elif [ "$1" == "test" ]; then
     set -e
     echo -e "${BLUE}=== Beginning verifications ===${NC}"
-
     # 1. Running PHPStan
     echo -e "\n${BLUE}>> Executing PHPStan (Level 9)...${NC}"
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpstan analyse --memory-limit=256M
@@ -77,6 +76,8 @@ elif [ "$1" == "test" ]; then
     # 3. Unit Tests
     echo -e "\n${BLUE}>> Executing unit tests...${NC}"
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit
-
     echo -e "\n${GREEN}=== All Done! Passed! ===${NC}"
+elif [ "$1" == "phpunit" ]; then
+    shift
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit "$@"
 fi
