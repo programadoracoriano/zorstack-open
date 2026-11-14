@@ -80,4 +80,7 @@ elif [ "$1" == "test" ]; then
 elif [ "$1" == "phpunit" ]; then
     shift
     docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit "$@"
+elif [ "$1" == "migratetestdb" ]; then
+    shift
+    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate --env=test --no-interaction
 fi

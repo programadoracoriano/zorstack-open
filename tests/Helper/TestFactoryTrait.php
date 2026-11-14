@@ -8,6 +8,7 @@ use App\Entity\PostCategory;
 use App\Entity\Post;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -51,9 +52,10 @@ trait TestFactoryTrait
     ): User {
         $em = $this->getEntityManager();
         $uid = bin2hex(random_bytes(4));
+        $hasher = static::getContainer()->get(UserPasswordHasherInterface::class);
         $user = new User();
         $user->setEmail($email ?? 'test.'.$uid.'@example.com');
-        $user->setPassword($password ?? 'password');
+        $user->setPassword($hasher->hashPassword($user, $password ?? 'password'));
         $user->setRoles($roles ?? ['ROLE_USER']);
         $user->setTotpEnabled(in_array('ROLE_ADMIN', $roles ?? ['ROLE_USER'], true) && $totpEnabled);
         $user->setTotpSecret($totpSecret);

@@ -5,7 +5,6 @@ namespace App\Form\Course;
 use App\Dto\Course\CourseInput;
 use App\Enum\CourseLevelEnum;
 use App\Entity\PostCategory;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -20,10 +19,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class CourseType extends AbstractType
 {
-    public function __construct(private readonly TranslatorInterface $translator)
-    {
-    }
-
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -31,11 +26,9 @@ class CourseType extends AbstractType
                 'required' => true,
             ])
             ->add('level', ChoiceType::class, [
-            'choices' => [
-                $this->translator->trans('common.beginner') => CourseLevelEnum::BEGINNER,
-                $this->translator->trans('common.intermediate') => CourseLevelEnum::INTERMEDIATE,
-                $this->translator->trans('common.advanced') => CourseLevelEnum::ADVANCED,
-            ],
+                'class' => CourseLevelEnum::class,
+                'choice_label' => static fn (CourseLevelEnum $choice): string => 'common.' . strtolower($choice->name),
+                'choice_value' => static fn (?CourseLevelEnum $choice): ?string => $choice?->name,
             ])
             ->add('slug', TextType::class, [
                 'required' => true,
