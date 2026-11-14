@@ -1,4 +1,2 @@
 include:
     - local: "/.gitlab/ci/zorstack-checks.yml"
-      inputs:
-          php_version: "8.5"
