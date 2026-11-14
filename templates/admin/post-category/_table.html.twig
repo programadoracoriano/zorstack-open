@@ -1,7 +1,7 @@
 <div class="overflow-x-auto rounded-lg bg-white shadow-lg border border-gray-200">
     <table class="w-full text-left text-sm text-gray-700">
         <!-- Header with Orange theme -->
-        <thead class="bg-gradient-to-r from-orange-600 to-orange-700 text-xs uppercase tracking-wider text-white font-semibold">
+        <thead class="bg-gradient-to-r from-rose-700 to-rose-900 text-xs uppercase tracking-wider text-cream font-semibold">
             <tr>
                 <th scope="col" class="px-6 py-4">{{ 'common.category'|trans }}</th>
                 <th scope="col" class="px-6 py-4">{{ 'admin.common.slug'|trans }}</th>
@@ -11,19 +11,19 @@
         </thead>
         <tbody class="divide-y divide-gray-200">
             {% for category in categories %}
-                <tr class="hover:bg-orange-50/50 transition-colors even:bg-orange-50/30">
+                <tr class="hover:bg-rose-50/50 transition-colors even:bg-rose-50/30">
                     <td class="px-6 py-4 font-semibold text-gray-900">
                         {{ category.name }}
                     </td>
-                    <td class="px-6 py-4 text-gray-600 font-mono text-xs">
+                    <td class="px-6 py-4 text-stone-700 font-mono text-xs">
                         {{ category.slug }}
                     </td>
-                    <td class="px-6 py-4 text-gray-600">
+                    <td class="px-6 py-4 text-stone-700">
                         {{ category.createdAt|date('d/m/Y H:i') }}
                     </td>
                     <td class="px-6 py-4 text-right">
                         <div class="inline-flex flex-row space-x-2 items-center justify-end">
-                            <a href="{{ path('admin_post_categories_edit', { id: category.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 rounded-md hover:bg-orange-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-1">
+                            <a href="{{ path('admin_post_categories_edit', { id: category.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-cream bg-stone-700 rounded-md hover:bg-stone-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-1">
                                 {{ ux_icon('tabler:edit', { class: 'w-4 h-4' }) }}
                             </a>
                             <a onclick="openDeleteModal('{{ path('admin_post_categories_delete', { id: category.id }) }}', '{{ category.name|e('js') }}', '{{ csrf_token('delete' ~ category.id) }}')" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1">
@@ -34,7 +34,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="4" class="px-6 py-8 text-center text-gray-500 font-medium">
+                    <td colspan="4" class="px-6 py-8 text-center text-stone-700 font-medium">
                         {{ 'admin.categories.noCategories'|trans }}
                     </td>
                 </tr>

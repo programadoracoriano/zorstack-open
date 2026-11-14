@@ -47,7 +47,7 @@
                     {% endif %}
                 </div>
                 <div class="flex flex-col gap-2">
-                    {% include 'components/ui/standard_button.html.twig' with {
+                    {% include 'components/ui/_standard_button.html.twig' with {
                         text: 'admin.users.edit'|trans,
                         url: path('admin_edit_user', { id: userProfile.id }),
                         variant: 'primary'

@@ -4,14 +4,14 @@
     {{ pageTitle }}
 {% endblock %}
 {% block content %}
-    {% include 'components/common/Breadcrumb.html.twig' with {
+    {% include 'components/common/_breadcrumb.html.twig' with {
         items: [
-            { label: 'common.categories'|trans, url: path('admin_post_categories_create') },
+            { label: 'common.categories'|trans, url: path('admin_post_categories_list') },
             { label: pageTitle }
         ]
     } %}
-    <div class="bg-white rounded space-y-6 py-6 px-6">
-        <h1 class="text-2xl font-bold font-mono text-blue-950">
+    <div class="bg-cream-card rounded-xl space-y-6 py-6 px-6 shadow-lg shadow-cream-subtle">
+        <h1 class="text-2xl font-bold font-mono text-stone-700">
             {{ pageTitle }}
         </h1>
         <div class="flex flex-col px-4">

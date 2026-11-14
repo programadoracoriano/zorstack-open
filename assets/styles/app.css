@@ -1,5 +1,60 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-body {
-  background-color: 'none';
+@theme {
+    --color-cream: #faf7f2;
+    --color-cream-card: #fffdf9;
+    --color-cream-subtle: #f2ece1;
+    --color-cream-border: #e6dfd3;
+    --color-ink: #1c1917;
+    --color-ink-muted: #57534e;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+    }
+
+    p {
+        color: var(--color-ink);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--color-ink);
+    }
+
+    select {
+        appearance: base-select;
+    }
+
+    select::picker(select) {
+        appearance: base-select;
+        background-color: var(--color-cream-card);
+        border: 1px solid var(--color-cream-border);
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 15px -3px rgb(28 25 23 / 0.1);
+        padding: 0.25rem;
+    }
+
+    select option {
+        background-color: var(--color-cream-card);
+        color: var(--color-ink);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    select option:hover,
+    select option:focus {
+        background-color: var(--color-cream-subtle);
+    }
+
+    select option:checked {
+        background-color: var(--color-rose-700);
+        color: #ffffff;
+    }
 }

@@ -1,0 +1,5 @@
+<div class="mt-2 p-3 bg-cream border border-rose-700 rounded-lg">
+    {% for error in errors %}
+        <p class="text-sm font-medium text-rose-900">{{ error.message }}</p>
+    {% endfor %}
+</div>

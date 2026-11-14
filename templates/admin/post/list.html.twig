@@ -4,7 +4,7 @@
 {% endblock %}
 {% block content %}
     <div class="space-y-6">
-        {% include 'components/common/Breadcrumb.html.twig' with {
+        {% include 'components/common/_breadcrumb.html.twig' with {
             items: [
                 { label: 'Posts', url: path('admin_post_list') },
                 { label: 'admin.posts.title'|trans }
@@ -15,7 +15,7 @@
                 <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.posts.title'|trans }}</h1>
             </div>
             <div class="flex flex-col space-y-2">
-                {% include 'components/ui/standard_button.html.twig' with {
+                {% include 'components/buttons/_standard_button.html.twig' with {
                     text: 'admin.posts.create'|trans,
                     url: path('admin_create_post'),
                     variant: 'primary'

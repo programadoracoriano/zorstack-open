@@ -1,257 +1,258 @@
 public:
-  home:
-    welcomeTitle: 'Bem-vindo ao Zorstack'
-    welcomeSubtitle: 'Descubra cursos premium, artigos perspicazes e conhecimento especializado para acelerar sua jornada de aprendizado'
-    exploreCourses: 'Explorar Cursos'
-    readArticles: 'Ler Artigos'
-    latestCourses: 'Últimos Cursos'
-    expandYourSkills: 'Expanda suas habilidades com nossos caminhos de aprendizado mais recentes'
-    viewAll: 'Ver Tudo'
-    viewAllCourses: 'Ver Todos os Cursos'
-    latestArticles: 'Últimos Artigos'
-    stayUpdated: 'Mantenha-se atualizado com novos insights e dicas'
-    noCoursesYet: 'Nenhum curso disponível ainda'
-    noArticlesYet: 'Nenhum artigo disponível ainda'
-    noKnowledgeYet: 'Nenhum conhecimento disponível ainda'
-    courses: 'Cursos'
-    articles: 'Artigos'
-    knowledge: 'Conhecimento'
-    newContent: 'Novo Conteúdo'
-    ctaTitle: 'Comece sua jornada de aprendizado'
-    ctaDescription: 'Explore nossos cursos e artigos para expandir seu conhecimento'
-    ctaStartLearning: 'Comece a Aprender'
-    ctaBrowseContent: 'Explorar Conteúdo'
-    startLearning: 'Comece a Aprender'
-    browseContent: 'Explorar Conteúdo'
-    readMore: 'Ler Artigo'
-    viewAllArticles: 'Ver Todos os Artigos'
-  learn:
-    beginner: 'Iniciante'
-    intermediate: 'Intermediário'
-    advanced: 'Avançado'
-    title: 'Aprender'
-    description: 'Aprenda novas habilidades e expanda seu conhecimento com nossos cursos e artigos'
-    level: 'Nível'
-    allLevels: 'Todos os Níveis'
-    searchCourses: 'Pesquisar cursos...'
-    showingCourses: 'A mostrar %count% cursos'
-    noResultsFound: 'Nenhum curso corresponde aos seus critérios de pesquisa'
-    noCourses: 'Nenhum curso disponível'
-    noCoursesDescription: 'Volte em breve para novos cursos!'
-    backToCourses: 'Voltar aos Cursos'
-    lessons: 'Lições'
-    exploreCourse: 'Explorar Curso'
-  course:
-    startCourse: 'Começar Curso'
-    curriculum: 'Programa do Curso'
-    selfPaced: 'Ao seu ritmo'
-    thisCourseIncludes: 'Este curso inclui'
-    fullAccess: 'Acesso gratuito e ilimitado'
-    noLessons: 'Ainda não há lições disponíveis'
-    readyToLearn: 'Pronto para aprender?'
-    startLearning: 'Comece hoje a aprender com as nossas lições'
-  post:
-    backToArticles: 'Todos os Artigos'
-    backToCourse: 'Voltar ao curso'
-    minRead: '%count% min de leitura'
-    previousLesson: 'Lição anterior'
-    nextLesson: 'Próxima lição'
-  contact:
-    title: 'Contacte-nos'
-    badge: 'Entre em Contacto'
-    description: 'Tem alguma dúvida, sugestão ou proposta de parceria? Adoraríamos ouvir a sua mensagem.'
-    infoTitle: 'Informações de Contacto'
-    email: 'E-mail'
-    responseTime: 'Tempo de Resposta'
-    responseTimeText: 'Em até 24 horas úteis'
-    exploreTitle: 'À procura de conteúdos?'
-    exploreDescription: 'Explore os nossos tutoriais, cursos interativos e artigos práticos.'
-    sentSuccessTitle: 'Mensagem Enviada!'
-    successMessage: 'Obrigado pelo seu contacto! Recebemos a sua mensagem e responderemos em breve.'
-    name: 'O seu Nome'
-    namePlaceholder: 'ex: João Silva'
-    emailPlaceholder: 'o.seu.email@exemplo.com'
-    subject: 'Assunto'
-    subjectPlaceholder: 'Como podemos ajudar?'
-    message: 'Mensagem'
-    messagePlaceholder: 'Escreva aqui a sua mensagem...'
-    sendMessage: 'Enviar Mensagem'
-    nameRequired: 'Por favor, indique o seu nome.'
-    emailRequired: 'Por favor, indique o seu e-mail.'
-    emailInvalid: 'Por favor, indique um endereço de e-mail válido.'
-    subjectRequired: 'Por favor, indique o assunto.'
-    messageRequired: 'Por favor, escreva a sua mensagem.'
-  articles:
-    allCategories: 'Todas as Categorias'
-    sortBy: 'Ordenar Por'
-    newestFirst: 'Mais Recentes Primeiro'
-    oldestFirst: 'Mais Antigos Primeiro'
-    showing: 'Mostrando %count% artigos'
-    readMore: 'Ler Artigo'
-    noArticles: 'Nenhum artigo encontrado'
-    noArticlesDescription: 'Tente ajustar seus filtros ou volte em breve para novos conteúdos'
-    title: 'Artigos'
-    description: 'Leia os últimos artigos e mantenha-se informado com nosso conteúdo especializado'
+    home:
+        welcomeTitle: "Bem-vindo ao Zorstack"
+        welcomeSubtitle: "Descubra cursos premium, artigos perspicazes e conhecimento especializado para acelerar sua jornada de aprendizado"
+        exploreCourses: "Explorar Cursos"
+        readArticles: "Ler Artigos"
+        latestCourses: "Últimos Cursos"
+        expandYourSkills: "Expanda suas habilidades com nossos caminhos de aprendizado mais recentes"
+        viewAll: "Ver Tudo"
+        viewAllCourses: "Ver Todos os Cursos"
+        latestArticles: "Últimos Artigos"
+        stayUpdated: "Mantenha-se atualizado com novos insights e dicas"
+        noCoursesYet: "Nenhum curso disponível ainda"
+        noArticlesYet: "Nenhum artigo disponível ainda"
+        noKnowledgeYet: "Nenhum conhecimento disponível ainda"
+        courses: "Cursos"
+        articles: "Artigos"
+        knowledge: "Conhecimento"
+        newContent: "Novo Conteúdo"
+        ctaTitle: "Comece sua jornada de aprendizado"
+        ctaDescription: "Explore nossos cursos e artigos para expandir seu conhecimento"
+        ctaStartLearning: "Comece a Aprender"
+        ctaBrowseContent: "Explorar Conteúdo"
+        startLearning: "Comece a Aprender"
+        browseContent: "Explorar Conteúdo"
+        readMore: "Ler Artigo"
+        viewAllArticles: "Ver Todos os Artigos"
+    learn:
+        beginner: "Iniciante"
+        intermediate: "Intermediário"
+        advanced: "Avançado"
+        title: "Aprender"
+        description: "Aprenda novas habilidades e expanda seu conhecimento com nossos cursos e artigos"
+        level: "Nível"
+        allLevels: "Todos os Níveis"
+        searchCourses: "Pesquisar cursos..."
+        showingCourses: "A mostrar %count% cursos"
+        noResultsFound: "Nenhum curso corresponde aos seus critérios de pesquisa"
+        noCourses: "Nenhum curso disponível"
+        noCoursesDescription: "Volte em breve para novos cursos!"
+        backToCourses: "Voltar aos Cursos"
+        lessons: "Lições"
+        exploreCourse: "Explorar Curso"
+    course:
+        startCourse: "Começar Curso"
+        curriculum: "Programa do Curso"
+        selfPaced: "Ao seu ritmo"
+        thisCourseIncludes: "Este curso inclui"
+        fullAccess: "Acesso gratuito e ilimitado"
+        noLessons: "Ainda não há lições disponíveis"
+        readyToLearn: "Pronto para aprender?"
+        startLearning: "Comece hoje a aprender com as nossas lições"
+    post:
+        backToArticles: "Todos os Artigos"
+        backToCourse: "Voltar ao curso"
+        minRead: "%count% min de leitura"
+        previousLesson: "Lição anterior"
+        nextLesson: "Próxima lição"
+    contact:
+        title: "Contacte-nos"
+        badge: "Entre em Contacto"
+        description: "Tem alguma dúvida, sugestão ou proposta de parceria? Adoraríamos ouvir a sua mensagem."
+        infoTitle: "Informações de Contacto"
+        email: "E-mail"
+        responseTime: "Tempo de Resposta"
+        responseTimeText: "Em até 24 horas úteis"
+        exploreTitle: "À procura de conteúdos?"
+        exploreDescription: "Explore os nossos tutoriais, cursos interativos e artigos práticos."
+        sentSuccessTitle: "Mensagem Enviada!"
+        successMessage: "Obrigado pelo seu contacto! Recebemos a sua mensagem e responderemos em breve."
+        name: "O seu Nome"
+        namePlaceholder: "ex: João Silva"
+        emailPlaceholder: "o.seu.email@exemplo.com"
+        subject: "Assunto"
+        subjectPlaceholder: "Como podemos ajudar?"
+        message: "Mensagem"
+        messagePlaceholder: "Escreva aqui a sua mensagem..."
+        sendMessage: "Enviar Mensagem"
+        nameRequired: "Por favor, indique o seu nome."
+        emailRequired: "Por favor, indique o seu e-mail."
+        emailInvalid: "Por favor, indique um endereço de e-mail válido."
+        subjectRequired: "Por favor, indique o assunto."
+        messageRequired: "Por favor, escreva a sua mensagem."
+    articles:
+        allCategories: "Todas as Categorias"
+        sortBy: "Ordenar Por"
+        newestFirst: "Mais Recentes Primeiro"
+        oldestFirst: "Mais Antigos Primeiro"
+        showing: "Mostrando %count% artigos"
+        readMore: "Ler Artigo"
+        noArticles: "Nenhum artigo encontrado"
+        noArticlesDescription: "Tente ajustar seus filtros ou volte em breve para novos conteúdos"
+        title: "Artigos"
+        description: "Leia os últimos artigos e mantenha-se informado com nosso conteúdo especializado"
 common:
-  categories: 'Categorias'
-  category: 'Categoria'
-  name: 'Nome'
-  createdAt: 'Criado Em'
-  updatedAt: 'Atualizado Em'
-  actions: 'Ações'
-  edit: 'Editar'
-  create: 'Criar'
-  home: 'Início'
-  learn: 'Aprender'
-  contact: 'Contato'
-  copyright: 'Todos os direitos reservados'
-  metaTitle: 'Home - Zorstack'
-  metaDescription: 'Bem-vindo ao Zorstack - Uma plataforma para aprender e compartilhar conhecimento sobre desenvolvimento de software'
-  keywords: 'zorstack, home, software, desenvolvimento, portugal, brasil, palop, azores, madeira, programação'
-  beginner: 'Iniciante'
-  intermediate: 'Intermediário'
-  advanced: 'Avançado'
-  level: 'Nível'
-  courses: 'Cursos'
-  email: 'E-mail'
-  username: 'Nome de Utilizador'
-  course: 'Curso'
-  published: 'Publicado'
-  draft: 'Rascunho'
-  logout: 'Terminar Sessão'
-  articles: 'Artigos'
-  allCategories: 'Todas as Categorias'
-  personalInformation: 'Informação Pessoal'
-  security: 'Segurança'
-  password: 'Palavra Chave'
-  repeatPassword: 'Repetir Palavra Chave'
+    categories: "Categorias"
+    category: "Categoria"
+    name: "Nome"
+    createdAt: "Criado Em"
+    updatedAt: "Atualizado Em"
+    actions: "Ações"
+    edit: "Editar"
+    create: "Criar"
+    home: "Início"
+    learn: "Aprender"
+    contact: "Contato"
+    copyright: "Todos os direitos reservados"
+    metaTitle: "Home - Zorstack"
+    metaDescription: "Bem-vindo ao Zorstack - Uma plataforma para aprender e compartilhar conhecimento sobre desenvolvimento de software"
+    keywords: "zorstack, home, software, desenvolvimento, portugal, brasil, palop, azores, madeira, programação"
+    beginner: "Iniciante"
+    intermediate: "Intermediário"
+    advanced: "Avançado"
+    level: "Nível"
+    courses: "Cursos"
+    email: "E-mail"
+    username: "Nome de Utilizador"
+    course: "Curso"
+    published: "Publicado"
+    draft: "Rascunho"
+    logout: "Terminar Sessão"
+    articles: "Artigos"
+    allCategories: "Todas as Categorias"
+    personalInformation: "Informação Pessoal"
+    security: "Segurança"
+    password: "Palavra Chave"
+    repeatPassword: "Repetir Palavra Chave"
+    cancel: "Cancelar"
 feedback:
-  messages:
-    errorOcurred: 'Ocorreu um erro. Tente novamente mais tarde.'
-    categorySuccessCreated: 'Categoria criada com sucesso.'
-    categorySuccessUpdated: 'Categoria atualizada com sucesso.'
-    categorySuccessDeleted: 'Categoria eliminada com sucesso.'
-    postSuccessCreated: 'Post criado com sucesso.'
-    postSuccessUpdated: 'Post atualizado com sucesso.'
-    postSuccessDeleted: 'Post eliminado com sucesso.'
-    commentSuccessCreated: 'Comentário criado com sucesso.'
-    commentSuccessUpdated: 'Comentário atualizado com sucesso.'
-    commentSuccessDeleted: 'Comentário eliminado com sucesso.'
-    userSuccessCreated: 'Utilizador criado com sucesso.'
-    userSuccessUpdated: 'Utilizador atualizado com sucesso.'
-    userSuccessDeleted: 'Utilizador eliminado com sucesso.'
-    courseSuccessCreated: 'Curso criado com sucesso.'
-    courseSuccessUpdated: 'Curso atualizado com sucesso.'
-    courseSuccessDeleted: 'Curso eliminado com sucesso.'
+    messages:
+        errorOcurred: "Ocorreu um erro. Tente novamente mais tarde."
+        categorySuccessCreated: "Categoria criada com sucesso."
+        categorySuccessUpdated: "Categoria atualizada com sucesso."
+        categorySuccessDeleted: "Categoria eliminada com sucesso."
+        postSuccessCreated: "Post criado com sucesso."
+        postSuccessUpdated: "Post atualizado com sucesso."
+        postSuccessDeleted: "Post eliminado com sucesso."
+        commentSuccessCreated: "Comentário criado com sucesso."
+        commentSuccessUpdated: "Comentário atualizado com sucesso."
+        commentSuccessDeleted: "Comentário eliminado com sucesso."
+        userSuccessCreated: "Utilizador criado com sucesso."
+        userSuccessUpdated: "Utilizador atualizado com sucesso."
+        userSuccessDeleted: "Utilizador eliminado com sucesso."
+        courseSuccessCreated: "Curso criado com sucesso."
+        courseSuccessUpdated: "Curso atualizado com sucesso."
+        courseSuccessDeleted: "Curso eliminado com sucesso."
 admin:
-  common:
-    slug: 'Slug'
-    title: 'Título'
-    content: 'Conteúdo'
-    image: 'Imagem'
-    parentCategory: 'Categoria Pai'
-    seoOptimization: 'Optimização SEO'
-    metaTitle: 'Meta Título'
-    metaDescription: 'Meta Descrição'
-    noResults: 'Nenhum resultado encontrado'
-    preview: 'Pré-visualização'
-    noPermissions: 'Não possui as permissões necessárias para realizar esta ação'
-    submit: 'Submeter'
-    published: 'Publicado'
-    moveUp: 'Mover Para Cima'
-    moveDown: 'Mover Para Baixo'
-    edit: 'Editar'
-    delete: 'Eliminar'
-    firstName: 'Primeiro Nome'
-    lastName: 'Último Nome'
-    username: 'Nome de Utilizador'
-    role: 'Função'
-    users: 'Utilizadores'
-  dashboard:
-    title: 'Painel de Controlo'
-    welcome: 'Bem-vindo ao Painel de Controlo'
-    subtitle: 'Aqui está uma visão geral das estatísticas da sua plataforma'
-    totalUsers: 'Total de Utilizadores'
-    totalPosts: 'Total de Posts'
-    totalCourses: 'Total de Cursos'
-    systemUsers: 'Utilizadores registados no sistema'
-    publishedContent: 'Conteúdo publicado na plataforma'
-    trainingPrograms: 'Programas de treinamento disponíveis'
-    viewAll: 'Ver Tudo'
-    quickActions: 'Ações Rápidas'
-    addNewUser: 'Adicionar um novo utilizador ao sistema'
-    publishNewPost: 'Criar e publicar novo conteúdo'
-    startNewCourse: 'Criar um novo curso de treinamento'
-    info: 'Informações da Plataforma'
-    infoDescription: 'Este painel fornece uma visão geral rápida da sua plataforma. Use as ações rápidas abaixo para gerenciar seu conteúdo com eficiência.'
-  posts:
-    title: 'Gestão de Posts'
-    create: 'Criar Novo Post'
-    edit: 'Editar Post'
-    list: 'Lista de Posts'
-    delete: 'Eliminar Post'
-    preview: 'Pré-visualização'
-    deleteConfirmation: 'Tem a certeza que deseja eliminar o post %item%?'
-    noPosts: 'Nenhum post encontrado'
-    searchPlaceholder: 'Pesquisar posts por título...'
-    createDescription: 'Comece a criar um novo post'
-    editDescription: 'Editar os detalhes do post'
-  categories:
-    title: 'Categorias de Posts'
-    create: 'Criar Nova Categoria'
-    edit: 'Editar uma Categoria'
-    list: 'Lista de Categorias de Posts'
-    delete: 'Eliminar Categoria'
-    deleteConfirmation: 'Tem a certeza que deseja eliminar a categoria %item%?'
-    noCategories: 'Nenhuma categoria encontrada'
-    description: 'Organize seu conteúdo com categorias'
-  courses:
-    title: 'Gestão de Cursos'
-    create: 'Criar Novo Curso'
-    edit: 'Editar Curso'
-    list: 'Lista de Cursos'
-    delete: 'Eliminar Curso'
-    deleteConfirmation: 'Tem a certeza que deseja eliminar o curso %item%?'
-    noCourses: 'Nenhum curso encontrado'
-    posts: 'Posts do Curso'
-    detail: 'Detalhe do Curso'
-    noPosts: 'Nenhum post encontrado para este curso'
-  users:
-    title: 'Gestão de Utilizadores'
-    create: 'Criar Novo Utilizador'
-    edit: 'Editar Utilizador'
-    list: 'Lista de Utilizadores'
-    delete: 'Eliminar Utilizador'
-    deleteConfirmation: 'Tem a certeza que deseja eliminar o utilizador %item%?'
-    noUsers: 'Nenhum utilizador encontrado'
-    emailAlreadyExists: 'Este email já está registado no sistema'
-    details: 'Detalhes do Utilizador'
-    totalPosts: 'Total de Posts'
-    recentPosts: 'Posts Recentes'
-    memberSince: 'Membro Desde'
-    noPosts: 'Ainda sem posts'
-    createDescription: 'Comece a criar um novo utilizador'
-  role:
-    admin: 'Administrador'
-    user: 'Utilizador'
-    staff: 'Equipa'
-    editor: 'Editor'
-  form:
-    placeholder:
-      title: 'Introduza um título'
-      name: 'Introduza um nome'
-      slug: 'Introduza um slug, ex: nome-do-post-slug'
-      category: 'Selecione uma categoria'
-      image: 'Selecione uma imagem'
-      content: 'Introduza o conteúdo aqui...'
-      seoPostTitle: 'Introduza um ótimo título SEO'
-      seoPostDescription: 'Introduza uma ótima descrição SEO'
-      search: 'Pesquisar aqui...'
-      email: 'Introduza o e-mail'
-      password: 'Introduza a palavra chave'
-      repeatPassword: 'Repita a palavra chave'
+    common:
+        slug: "Slug"
+        title: "Título"
+        content: "Conteúdo"
+        image: "Imagem"
+        parentCategory: "Categoria Pai"
+        seoOptimization: "Optimização SEO"
+        metaTitle: "Meta Título"
+        metaDescription: "Meta Descrição"
+        noResults: "Nenhum resultado encontrado"
+        preview: "Pré-visualização"
+        noPermissions: "Não possui as permissões necessárias para realizar esta ação"
+        submit: "Submeter"
+        published: "Publicado"
+        moveUp: "Mover Para Cima"
+        moveDown: "Mover Para Baixo"
+        edit: "Editar"
+        delete: "Eliminar"
+        firstName: "Primeiro Nome"
+        lastName: "Último Nome"
+        username: "Nome de Utilizador"
+        role: "Função"
+        users: "Utilizadores"
+    dashboard:
+        title: "Painel de Controlo"
+        welcome: "Bem-vindo ao Painel de Controlo"
+        subtitle: "Aqui está uma visão geral das estatísticas da sua plataforma"
+        totalUsers: "Total de Utilizadores"
+        totalPosts: "Total de Posts"
+        totalCourses: "Total de Cursos"
+        systemUsers: "Utilizadores registados no sistema"
+        publishedContent: "Conteúdo publicado na plataforma"
+        trainingPrograms: "Programas de treinamento disponíveis"
+        viewAll: "Ver Tudo"
+        quickActions: "Ações Rápidas"
+        addNewUser: "Adicionar um novo utilizador ao sistema"
+        publishNewPost: "Criar e publicar novo conteúdo"
+        startNewCourse: "Criar um novo curso de treinamento"
+        info: "Informações da Plataforma"
+        infoDescription: "Este painel fornece uma visão geral rápida da sua plataforma. Use as ações rápidas abaixo para gerenciar seu conteúdo com eficiência."
+    posts:
+        title: "Gestão de Posts"
+        create: "Criar Novo Post"
+        edit: "Editar Post"
+        list: "Lista de Posts"
+        delete: "Eliminar Post"
+        preview: "Pré-visualização"
+        deleteConfirmation: "Tem a certeza que deseja eliminar o post %item%?"
+        noPosts: "Nenhum post encontrado"
+        searchPlaceholder: "Pesquisar posts por título..."
+        createDescription: "Comece a criar um novo post"
+        editDescription: "Editar os detalhes do post"
+    categories:
+        title: "Categorias de Posts"
+        create: "Criar Nova Categoria"
+        edit: "Editar uma Categoria"
+        list: "Lista de Categorias de Posts"
+        delete: "Eliminar Categoria"
+        deleteConfirmation: "Tem a certeza que deseja eliminar a categoria %item%?"
+        noCategories: "Nenhuma categoria encontrada"
+        description: "Organize seu conteúdo com categorias"
+    courses:
+        title: "Gestão de Cursos"
+        create: "Criar Novo Curso"
+        edit: "Editar Curso"
+        list: "Lista de Cursos"
+        delete: "Eliminar Curso"
+        deleteConfirmation: "Tem a certeza que deseja eliminar o curso %item%?"
+        noCourses: "Nenhum curso encontrado"
+        posts: "Posts do Curso"
+        detail: "Detalhe do Curso"
+        noPosts: "Nenhum post encontrado para este curso"
+    users:
+        title: "Gestão de Utilizadores"
+        create: "Criar Novo Utilizador"
+        edit: "Editar Utilizador"
+        list: "Lista de Utilizadores"
+        delete: "Eliminar Utilizador"
+        deleteConfirmation: "Tem a certeza que deseja eliminar o utilizador %item%?"
+        noUsers: "Nenhum utilizador encontrado"
+        emailAlreadyExists: "Este email já está registado no sistema"
+        details: "Detalhes do Utilizador"
+        totalPosts: "Total de Posts"
+        recentPosts: "Posts Recentes"
+        memberSince: "Membro Desde"
+        noPosts: "Ainda sem posts"
+        createDescription: "Comece a criar um novo utilizador"
+    role:
+        admin: "Administrador"
+        user: "Utilizador"
+        staff: "Equipa"
+        editor: "Editor"
+    form:
+        placeholder:
+            title: "Introduza um título"
+            name: "Introduza um nome"
+            slug: "Introduza um slug, ex: nome-do-post-slug"
+            category: "Selecione uma categoria"
+            image: "Selecione uma imagem"
+            content: "Introduza o conteúdo aqui..."
+            seoPostTitle: "Introduza um ótimo título SEO"
+            seoPostDescription: "Introduza uma ótima descrição SEO"
+            search: "Pesquisar aqui..."
+            email: "Introduza o e-mail"
+            password: "Introduza a palavra chave"
+            repeatPassword: "Repita a palavra chave"
 error:
-  noPermission: 'Acesso Negado'
-  noPermissionDescription: 'Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro.'
-  goBack: 'Voltar'
-  contactAdmin: 'Se você acredita que deveria ter acesso, entre em contato com um administrador.'
+    noPermission: "Acesso Negado"
+    noPermissionDescription: "Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro."
+    goBack: "Voltar"
+    contactAdmin: "Se você acredita que deveria ter acesso, entre em contato com um administrador."
