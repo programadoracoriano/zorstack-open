@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Entity\Course;
 use App\Entity\PostCategory;
 use App\Entity\Post;
+use App\Entity\UserProfile;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -62,6 +63,18 @@ trait TestFactoryTrait
         $em->persist($user);
         $em->flush();
         return $user;
+    }
+    protected function createTestUserProfile(?string $firstName = null, ?string $lastName = null, ?User $user = null, ?string $username = null): UserProfile
+    {
+        $em = $this->getEntityManager();
+        $profile = new UserProfile();
+        $profile->setFirstName($firstName ?? 'Test');
+        $profile->setLastName($lastName ?? 'User');
+        $profile->setUser($user ?? $this->createTestUser());
+        $profile->setUsername($username ?? 'testuser'.bin2hex(random_bytes(4)));
+        $em->persist($profile);
+        $em->flush();
+        return $profile;
     }
 
     protected function createTestPostCategory(?string $name = null, ?string $slug = null, ?PostCategory $parent = null): PostCategory
