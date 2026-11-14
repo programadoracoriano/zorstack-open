@@ -40,14 +40,14 @@
             </div>
 
             <nav class="space-y-1 font-sans">
-                {% include 'components/ui/NavDropdown.html.twig' with {
+                {{ include('components/ui/NavDropdown.html.twig', {
                     title: 'admin.posts.title'|trans,
                     keyword: 'posts',
                     links: [
-                        { label: 'admin.posts.list'|trans, route: 'admin_post_list' },
-                        { label: 'common.categories'|trans, route: 'admin_post_categories_list'}
-                    ]
-                } %}
+                        {label: 'admin.posts.list'|trans, route: 'admin_post_list'},
+                        {label: 'common.categories'|trans, route: 'admin_post_categories_list'},
+                    ],
+                }) }}
                 <a href="{{ path('admin_courses_list') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">{{ 'admin.courses.title'|trans }}</a>
                 <a href="{{ path('admin_user_list') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">{{ 'admin.users.title'|trans }}</a>
                 <a href="{{ path('user_settings') }}" class="block px-3 py-2 text-sm rounded text-blue-900 hover:bg-blue-100 hover:text-blue-700">2FA &amp; Security</a>
@@ -82,7 +82,7 @@
 
         <!-- MAIN CONTENT (Removed max-w constraint so tables/content can use full fluid width) -->
         <main class="flex-1 p-6 md:p-8 w-full">
-            {% include 'components/feedback/_flashMessages.html.twig' %}
+            {{ include('components/feedback/_flashMessages.html.twig') }}
             {% block content %}
             {% endblock %}
         </main>

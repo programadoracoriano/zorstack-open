@@ -129,6 +129,7 @@
     "symfony/debug-bundle": "8.1.*",
     "symfony/maker-bundle": "^1.0",
     "symfony/stopwatch": "8.1.*",
-    "symfony/web-profiler-bundle": "8.1.*"
+    "symfony/web-profiler-bundle": "8.1.*",
+    "vincentlanglet/twig-cs-fixer": "^4.1"
   }
 }

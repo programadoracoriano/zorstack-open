@@ -6,13 +6,13 @@ use App\Entity\User;
 use App\Entity\Course;
 use App\Entity\PostCategory;
 use App\Entity\Post;
-use Psr\Container\ContainerInterface;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * @method static ContainerInterface getContainer()
+ * @phpstan-require-extends WebTestCase
  */
 trait TestFactoryTrait
 {
