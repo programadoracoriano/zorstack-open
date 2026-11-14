@@ -12,7 +12,14 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 class TwoFactorAuthTest extends WebTestCase
 {
     use TestFactoryTrait;
+    protected function tearDown(): void
+    {
+        $_ENV['ADMIN_TOTP_MANDATORY'] = 'false';
+        $_SERVER['ADMIN_TOTP_MANDATORY'] = 'false';
+        putenv('ADMIN_TOTP_MANDATORY=false');
 
+        parent::tearDown();
+    }
     public function testNormalUserWithoutTotpIsNotForcedIntoSetup(): void
     {
         $client = static::createClient();

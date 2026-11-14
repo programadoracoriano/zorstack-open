@@ -4,6 +4,7 @@ namespace App\Tests\Helper;
 
 use App\Dto\Post\PostInput;
 use App\Dto\Course\CourseInput;
+use App\Enum\CourseLevelEnum;
 
 trait DtoFactoryTrait
 {
@@ -38,7 +39,7 @@ trait DtoFactoryTrait
 
         $input->title = $overrides['title'] ?? 'Valid Course Title '.$uid;
         $input->slug = $overrides['slug'] ?? 'valid-course-slug-'.$uid;
-        $input->level = $overrides['level'] ?? 'BEGINNER';
+        $input->level = $overrides['level'] ?? CourseLevelEnum::BEGINNER;
         $input->metaTitle = array_key_exists('metaTitle', $overrides) ? $overrides['metaTitle'] : null;
         $input->metaDescription = array_key_exists('metaDescription', $overrides) ? $overrides['metaDescription'] : null;
 

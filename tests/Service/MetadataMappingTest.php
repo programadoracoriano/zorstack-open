@@ -43,7 +43,7 @@ class MetadataMappingTest extends KernelTestCase
             'metaDescription' => null,
         ]);
 
-        $this->postService->updatePost($post, $editInput, $image, $user);
+        $this->postService->updatePost($post, $editInput, null, $user);
 
         self::assertSame('Updated title', $post->getMetaTitle());
         self::assertNull($post->getMetaDescription());

@@ -26,7 +26,7 @@ class CourseType extends AbstractType
                 'required' => true,
             ])
             ->add('level', ChoiceType::class, [
-                'class' => CourseLevelEnum::class,
+                'choices' => CourseLevelEnum::cases(),
                 'choice_label' => static fn (CourseLevelEnum $choice): string => 'common.' . strtolower($choice->name),
                 'choice_value' => static fn (?CourseLevelEnum $choice): ?string => $choice?->name,
             ])

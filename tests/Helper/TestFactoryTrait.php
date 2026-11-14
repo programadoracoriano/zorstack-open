@@ -7,14 +7,14 @@ use App\Entity\Course;
 use App\Entity\PostCategory;
 use App\Entity\Post;
 use App\Entity\UserProfile;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * @phpstan-require-extends WebTestCase
+ * @require-extends KernelTestCase
  */
 trait TestFactoryTrait
 {
@@ -32,8 +32,13 @@ trait TestFactoryTrait
         string $originalName = 'test-image.jpg',
         string $mimeType = 'image/jpeg'
     ): UploadedFile {
-        $tempPath = tempnam(sys_get_temp_dir(), 'test_img_');
-        imagepng(imagecreatetruecolor(1, 1), $tempPath);
+        $tempPath = tempnam(sys_get_temp_dir(), 'test_img_').'.jpg';
+        $image = imagecreatetruecolor(10, 10);
+        imagefill($image, 0, 0, imagecolorallocate($image, 255, 0, 0));
+
+        if (false === imagejpeg($image, $tempPath, 90)) {
+            throw new \RuntimeException('Could not write test image to '.$tempPath);
+        }
 
         return new UploadedFile(
             path: $tempPath,
