@@ -2,10 +2,12 @@
 
 namespace App\Controller\User;
 
+use App\Security\Voter\UserAuthVoter;
 use App\Entity\User;
 use App\EventSubscriber\UserTwoFactorSubscriber;
 use App\Form\User\TwoFactorEnableType;
 use App\Service\Security\TotpService;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,27 +15,27 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('ROLE_USER')]
 class TwoFactorController extends AbstractController
 {
     #[Route('/user/2fa', name: 'user_2fa', methods: ['GET', 'POST'])]
+    #[IsGranted(UserAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function verify(
         Request $request,
         TotpService $totpService,
         #[CurrentUser] ?User $user,
-    ): Response {
+        #[Autowire(env: 'bool:ADMIN_TOTP_MANDATORY')] bool $adminTotpMandatory = true,
+    ): Response | bool {
         if (!$user instanceof User) {
-            return $this->redirectToRoute('app_login');
+            return false;
         }
-
-        // If 2FA not enabled, send admins to setup and normal users to home
+        $hasAdminAccess = $this->isGranted('ROLE_STAFF') || $this->isGranted('ROLE_ADMIN');
         if (!$user->isTotpEnabled() || !$user->getTotpSecret()) {
-            return $this->redirectToRoute($user->isAdmin() ? 'user_settings_2fa_setup' : 'public_home');
+            return $this->redirectToRoute($adminTotpMandatory ? 'user_settings_2fa_setup' : 'public_home');
         }
 
         $session = $request->getSession();
         if (true === $session->get(UserTwoFactorSubscriber::SESSION_KEY)) {
-            return $this->redirectToRoute($user->isAdmin() ? 'admin_dashboard' : 'public_home');
+            return $this->redirectToRoute($hasAdminAccess ? 'admin_dashboard' : 'public_home');
         }
 
         $form = $this->createForm(TwoFactorEnableType::class);
@@ -53,7 +55,7 @@ class TwoFactorController extends AbstractController
                     return $this->redirect($targetPath);
                 }
 
-                return $this->redirectToRoute($user->isAdmin() ? 'admin_dashboard' : 'public_home');
+                return $this->redirectToRoute($hasAdminAccess ? 'admin_dashboard' : 'public_home');
             }
 
             $this->addFlash('error', 'Invalid authentication code. Please try again.');

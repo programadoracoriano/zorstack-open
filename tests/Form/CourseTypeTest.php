@@ -5,16 +5,18 @@ namespace App\Tests\Form;
 use App\Dto\Course\CourseInput;
 use App\Enum\CourseLevelEnum;
 use App\Form\Course\CourseType;
+use App\Tests\Helper\DtoFactoryTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 
 class CourseTypeTest extends KernelTestCase
 {
+    use DtoFactoryTrait;
+
     public function testLevelIsRenderedAndSubmittedAsStableValue(): void
     {
         self::bootKernel();
-        $input = new CourseInput();
-        $input->level = CourseLevelEnum::BEGINNER;
+        $input = $this->createCourseInput(['level' => CourseLevelEnum::BEGINNER]);
         $form = self::getContainer()->get(FormFactoryInterface::class)->create(CourseType::class, $input, [
             'csrf_protection' => false,
         ]);

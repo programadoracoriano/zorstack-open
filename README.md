@@ -1,5 +1,29 @@
 # Zorstack
 
+## GitLab CI
+
+The pipeline uses the project-local `zorstack-checks` GitLab CI/CD component at
+the current commit. It runs PHPUnit against MySQL 8 with the test migrations,
+PHPStan, Doctrine mapping and Symfony configuration/template lint checks, and
+the Node.js tests. It does not deploy the application.
+
+The component requires a GitLab Runner using the Docker executor, access to the
+Composer, MySQL and Node container images, and network access to install PHP
+extensions and Composer dependencies. The MySQL credentials in the component
+are disposable test-only values; no production secrets are needed.
+
+To reuse the component in another pipeline on the same GitLab instance:
+
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/peradoce/zorstack/zorstack-checks@<commit-sha>
+    inputs:
+      stage: test
+```
+
+Replace `<commit-sha>` with a committed revision and ensure the runner can access
+the component project. The `stage` input defaults to `test`.
+
 
 
 ## Getting started

@@ -33,7 +33,7 @@ class UserTable extends AbstractExtension
     ) {
     }
 
-    #[LiveListener('courseUserSearchUpdated')]
+    #[LiveListener('userSearchUpdated')]
     public function updateSearch(#[LiveArg] string $query): void
     {
         $this->query = $query;

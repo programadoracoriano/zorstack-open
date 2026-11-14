@@ -12,7 +12,7 @@
             </div>
             {% if isAdmin %}
                 <a href="{{ path('admin_dashboard') }}" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
-                    {{ ux_icon('tabler:arrow-left', { class: 'w-4 h-4 mr-1.5' }) }}
+                    {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1.5'}) }}
                     Admin Dashboard
                 </a>
             {% endif %}
@@ -33,7 +33,7 @@
                         <h2 class="text-xl font-bold text-gray-900">Two-Factor Authentication (TOTP)</h2>
                         {% if twoFactorEnabled %}
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
-                                {{ ux_icon('tabler:check', { class: 'w-3.5 h-3.5 mr-1' }) }}
+                                {{ ux_icon('tabler:check', {class: 'w-3.5 h-3.5 mr-1'}) }}
                                 Enabled
                             </span>
                         {% else %}

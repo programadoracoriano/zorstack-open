@@ -1,4 +1,7 @@
 {
+    "dama/doctrine-test-bundle": {
+        "version": "v8.7.1"
+    },
     "doctrine/deprecations": {
         "version": "1.1",
         "recipe": {
@@ -432,6 +435,9 @@
     },
     "vich/uploader-bundle": {
         "version": "v3.0.0"
+    },
+    "vincentlanglet/twig-cs-fixer": {
+        "version": "4.1.1"
     },
     "vuillaume-agency/symfony-turnstile": {
         "version": "1.2",

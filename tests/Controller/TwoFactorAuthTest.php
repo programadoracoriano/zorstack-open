@@ -4,39 +4,22 @@ namespace App\Tests\Controller;
 
 use App\Entity\User;
 use App\Service\Security\TotpService;
+use App\Tests\Helper\TestFactoryTrait;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class TwoFactorAuthTest extends WebTestCase
 {
-    /**
-     * @param list<string> $roles
-     */
-    private function createTestUser(EntityManagerInterface $em, string $email, array $roles, bool $totpEnabled = false, ?string $totpSecret = null, string $plainPassword = 'password123'): User
+    use TestFactoryTrait;
+    protected function tearDown(): void
     {
-        $existing = $em->getRepository(User::class)->findOneBy(['email' => $email]);
-        if ($existing instanceof User) {
-            $em->remove($existing);
-            $em->flush();
-        }
+        $_ENV['ADMIN_TOTP_MANDATORY'] = 'false';
+        $_SERVER['ADMIN_TOTP_MANDATORY'] = 'false';
+        putenv('ADMIN_TOTP_MANDATORY=false');
 
-        /** @var UserPasswordHasherInterface $hasher */
-        $hasher = static::getContainer()->get(UserPasswordHasherInterface::class);
-
-        $user = new User();
-        $user->setEmail($email);
-        $user->setPassword($hasher->hashPassword($user, $plainPassword));
-        $user->setRoles($roles);
-        $user->setTotpEnabled($totpEnabled);
-        $user->setTotpSecret($totpSecret);
-
-        $em->persist($user);
-        $em->flush();
-
-        return $user;
+        parent::tearDown();
     }
-
     public function testNormalUserWithoutTotpIsNotForcedIntoSetup(): void
     {
         $client = static::createClient();
@@ -44,7 +27,7 @@ class TwoFactorAuthTest extends WebTestCase
         /** @var EntityManagerInterface $em */
         $em = $container->get(EntityManagerInterface::class);
 
-        $user = $this->createTestUser($em, 'normal_no2fa@zorstack.test', ['ROLE_USER'], false, null);
+        $user = $this->createTestUser('normal_no2fa@zorstack.test', 'password', ['ROLE_USER'], false, null);
         $client->loginUser($user);
 
         $client->request('GET', '/user/settings');
@@ -61,7 +44,7 @@ class TwoFactorAuthTest extends WebTestCase
         /** @var TotpService $totpService */
         $totpService = $container->get(TotpService::class);
 
-        $user = $this->createTestUser($em, 'normal_optin@zorstack.test', ['ROLE_USER'], false, null);
+        $user = $this->createTestUser('normal_optin@zorstack.test', 'password', ['ROLE_USER'], false, null);
         $client->loginUser($user);
 
         // 1. Visit 2FA setup page
@@ -100,6 +83,7 @@ class TwoFactorAuthTest extends WebTestCase
 
     public function testAdminWithoutTotpIsForcedToSetupBeforeAccessingAdmin(): void
     {
+        $_ENV['ADMIN_TOTP_MANDATORY'] = 'true';
         $client = static::createClient();
         $container = static::getContainer();
         /** @var EntityManagerInterface $em */
@@ -107,7 +91,7 @@ class TwoFactorAuthTest extends WebTestCase
         /** @var TotpService $totpService */
         $totpService = $container->get(TotpService::class);
 
-        $admin = $this->createTestUser($em, 'admin_no2fa@zorstack.test', ['ROLE_ADMIN'], false, null);
+        $admin = $this->createTestUser('admin_no2fa@zorstack.test', 'password', ['ROLE_ADMIN'], false, null);
         $client->loginUser($admin);
 
         // Attempting to access /admin redirects to /user/settings/2fa/setup
@@ -139,7 +123,7 @@ class TwoFactorAuthTest extends WebTestCase
         $totpService = $container->get(TotpService::class);
 
         $secret = $totpService->generateSecret();
-        $admin = $this->createTestUser($em, 'admin_with2fa@zorstack.test', ['ROLE_ADMIN'], true, $secret);
+        $admin = $this->createTestUser('admin_with2fa@zorstack.test', 'password', ['ROLE_ADMIN'], true, $secret);
         $client->loginUser($admin);
 
         // 1. Accessing /admin without 2fa_verified in session redirects to /user/2fa
@@ -179,14 +163,14 @@ class TwoFactorAuthTest extends WebTestCase
         $totpService = $container->get(TotpService::class);
 
         // 1. User without 2FA can log in leaving _totp_code empty
-        $this->createTestUser($em, 'login_no2fa@zorstack.test', ['ROLE_USER'], false, null, 'secret123');
+        $this->createTestUser('login_no2fa@zorstack.test', 'password', ['ROLE_USER'], false, null);
         $crawler = $client->request('GET', '/login');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('input[name="_totp_code"]');
 
         $form = $crawler->selectButton('Entrar')->form([
             '_username' => 'login_no2fa@zorstack.test',
-            '_password' => 'secret123',
+            '_password' => 'password',
             '_totp_code' => '',
         ]);
         $client->submit($form);
@@ -197,12 +181,12 @@ class TwoFactorAuthTest extends WebTestCase
 
         // 2. Admin with 2FA enabled fails login if _totp_code is omitted
         $secret = $totpService->generateSecret();
-        $this->createTestUser($em, 'login_admin2fa@zorstack.test', ['ROLE_ADMIN'], true, $secret, 'secret123');
+        $this->createTestUser('login_admin2fa@zorstack.test', 'password', ['ROLE_ADMIN'], true, $secret);
 
         $crawler = $client->request('GET', '/login');
         $formMissing2fa = $crawler->selectButton('Entrar')->form([
             '_username' => 'login_admin2fa@zorstack.test',
-            '_password' => 'secret123',
+            '_password' => 'password',
             '_totp_code' => '',
         ]);
         $client->submit($formMissing2fa);
@@ -214,7 +198,7 @@ class TwoFactorAuthTest extends WebTestCase
         $validCode = $totpService->getCode($secret);
         $formValid2fa = $crawler->selectButton('Entrar')->form([
             '_username' => 'login_admin2fa@zorstack.test',
-            '_password' => 'secret123',
+            '_password' => 'password',
             '_totp_code' => $validCode,
         ]);
         $client->submit($formValid2fa);

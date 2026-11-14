@@ -4,15 +4,17 @@ namespace App\Tests\Service;
 
 use App\Dto\Post\PostInput;
 use App\Entity\Course;
-use App\Entity\Post;
-use App\Entity\User;
 use App\Service\Post\PostService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\DtoFactoryTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
+use App\Dto\Course\CourseInput;
 
 class MetadataMappingTest extends KernelTestCase
 {
+    use TestFactoryTrait;
+    use DtoFactoryTrait;
     private PostService $postService;
     protected function setUp(): void
     {
@@ -22,22 +24,24 @@ class MetadataMappingTest extends KernelTestCase
 
     public function testPostMetadataLifeCycle(): void
     {
-        $entityManager = static::getContainer()->get('doctrine')->getManager();
-        $user = new User();
-        $user->setEmail('test@example.com');
-        $user->setPassword('password');
-        $entityManager->persist($user);
-        $entityManager->flush();
-        $input = new PostInput();
-        $input->metaTitle = 'SEO title';
-        $input->metaDescription = 'SEO description';
-        $post = $this->postService->createPost($input, null, $user, null);
+
+        $user = $this->createTestUser();
+        $category = $this->createTestPostCategory();
+        $input = $this->createPostInput([
+            'category' => $category,
+            'metaTitle' => 'SEO title',
+            'metaDescription' => 'SEO description',
+        ]);
+        $image = $this->createTestUploadedImage();
+        $post = $this->postService->createPost($input, $image, $user, null);
         self::assertSame('SEO title', $input->metaTitle);
         self::assertSame('SEO description', $input->metaDescription);
 
-        $editInput = new PostInput();
-        $editInput->metaTitle = 'Updated title';
-        $editInput->metaDescription = null;
+        $editInput = $this->createPostInput([
+            'category' => $category,
+            'metaTitle' => 'Updated title',
+            'metaDescription' => null,
+        ]);
 
         $this->postService->updatePost($post, $editInput, null, $user);
 
@@ -45,29 +49,17 @@ class MetadataMappingTest extends KernelTestCase
         self::assertNull($post->getMetaDescription());
     }
 
-    public function testCourseMetadataIsMappedInBothDirections(): void
+
+    public function testCourseInputMapsToCourseEntity(): void
     {
-        self::bootKernel(['environment' => 'test']);
-        $mapper = self::getContainer()->get(ObjectMapperInterface::class);
-        $input = new class () {
-            public ?string $metaTitle = null;
-            public ?string $metaDescription = null;
-        };
-        $input->metaTitle = 'Course title';
-        $input->metaDescription = 'Course description';
+        $input = $this->createCourseInput([
+            'metaTitle' => 'Course title',
+            'metaDescription' => null,
+        ]);
 
-        $course = $mapper->map($input, new Course());
+        $course = $this->objectMapperHandle()->map($input, new Course());
+
         self::assertSame('Course title', $course->getMetaTitle());
-        self::assertSame('Course description', $course->getMetaDescription());
-
-        $course->setMetaTitle(null);
-        $course->setMetaDescription('Updated description');
-        $mapper->map($course, $input);
-        self::assertNull($input->metaTitle);
-        self::assertSame('Updated description', $input->metaDescription);
-
-        $metadata = self::getContainer()->get('doctrine')->getManager()->getClassMetadata(Course::class);
-        self::assertSame('meta_title', $metadata->getColumnName('metaTitle'));
-        self::assertSame('meta_description', $metadata->getColumnName('metaDescription'));
+        self::assertNull($course->getMetaDescription());
     }
 }

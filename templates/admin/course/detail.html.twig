@@ -18,12 +18,11 @@
                 url: path('admin_create_post', { courseId: course.id }),
                 variant: 'primary'
             } %}
-            
-                {{ component('SearchInput', { courseId: course.id, context: 'post' }) }}
+                <twig:Inputs:SearchInput courseId="{{ course.id }}" context="post" />
             </div>
         </div>
             {% if course.posts is not empty %}
-                {{ component('PostTable', { courseId: course.id, context: 'post' }) }}
+                <twig:Tables:PostTable context="post" courseId="{{ course.id }}" />
             {% else %}
                 <div class="flex flex-col justify-center items-center">
                 <p class="text-blue-950">{{ 'admin.courses.noPosts'|trans }}</p>
