@@ -4,21 +4,21 @@
 {% endblock %}
 {% block content %}
     <div class="space-y-6">
-        {% include 'components/common/Breadcrumb.html.twig' with {
+        {{ include('components/common/Breadcrumb.html.twig', {
             items: [
-                { label: 'admin.courses.title'|trans, url: path('admin_courses_list') },
-                { label: 'admin.courses.list'|trans }
-            ]
-        } %}
+                {label: 'admin.courses.title'|trans, url: path('admin_courses_list')},
+                {label: 'admin.courses.list'|trans},
+            ],
+        }) }}
         <div class="flex flex-row justify-between">
             <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.courses.title'|trans }}</h1>
-            {% include 'components/ui/_standard_button.html.twig' with {
+            {{ include('components/ui/_standard_button.html.twig', {
                 text: 'admin.courses.create'|trans,
                 url: path('admin_courses_create'),
-                variant: 'primary'
-            } %}
+                variant: 'primary',
+            }) }}
         </div>
-        {% include "admin/course/_table.html.twig" %}
+        {{ include('admin/course/_table.html.twig') }}
         <div class="flex justify-center mt-6">
             {{ knp_pagination_render(courses, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
         </div>

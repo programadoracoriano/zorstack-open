@@ -24,25 +24,25 @@
                             <div class="inline-flex flex-row space-x-2 items-center justify-end">
                                 {% if this.courseId is not null %}
                                 <button type="button" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="up" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-stone-700 bg-green-100 hover:bg-stone-900 rounded-md transition-all shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{ 'admin.common.moveUp'|trans }}">
-                                    {{ ux_icon('tabler:arrow-up', { class: 'w-4 h-4' }) }}
+                                    {{ ux_icon('tabler:arrow-up', {class: 'w-4 h-4'}) }}
                                 </button>
                                 <button type="button" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="down" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-stone-700 bg-green-100 hover:bg-stone-900 rounded-md transition-all shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{ 'admin.common.moveDown'|trans }}">
-                                    {{ ux_icon('tabler:arrow-down', { class: 'w-4 h-4' }) }}
+                                    {{ ux_icon('tabler:arrow-down', {class: 'w-4 h-4'}) }}
                                 </button>
                                 {% else %}
-                                <a href="{{ path('admin_post_details', { id: post.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-rose-700 rounded-md hover:bg-rose-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{'admin.posts.preview'|trans}}">
-                                    {{ ux_icon('tabler:eye', { class: 'w-4 h-4' }) }}
+                                <a href="{{ path('admin_post_details', {id: post.id}) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-rose-700 rounded-md hover:bg-rose-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{ 'admin.posts.preview'|trans }}">
+                                    {{ ux_icon('tabler:eye', {class: 'w-4 h-4'}) }}
                                 </a>
                                 {% endif %}
-                                <a href="{{ path('admin_post_edit', { id: post.id }) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-stone-700 rounded-md hover:bg-stone-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{'admin.common.edit'|trans}}">
-                                    {{ ux_icon('tabler:edit', { class: 'w-4 h-4' }) }}
+                                <a href="{{ path('admin_post_edit', {id: post.id}) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-stone-700 rounded-md hover:bg-stone-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1" title="{{ 'admin.common.edit'|trans }}">
+                                    {{ ux_icon('tabler:edit', {class: 'w-4 h-4'}) }}
                                 </a>
-                                {% set deleteParams = { id: post.id } %}
+                                {% set deleteParams = {id: post.id} %}
                                 {% if this.courseId is not null %}
-                                    {% set deleteParams = deleteParams|merge({ courseId: this.courseId }) %}
+                                    {% set deleteParams = deleteParams|merge({courseId: this.courseId}) %}
                                 {% endif %}
-                                <button data-testid="posts-delete-button" type="button" onclick="openDeleteModal('{{ path('admin_post_delete', deleteParams) }}', '{{ post.title|e('js') }}', '{{ csrf_token('delete' ~ post.id) }}')" class="deleteButton inline-flex items-center px-3 py-1.5 text-xs font-semibold text-cream bg-rose-700 rounded-md hover:bg-rose-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1" title="{{'admin.common.delete'|trans}}">
-                                    {{ ux_icon('tabler:trash', { class: 'w-4 h-4' }) }}
+                                <button data-testid="posts-delete-button" type="button" onclick="openDeleteModal('{{ path('admin_post_delete', deleteParams) }}', '{{ post.title|e('js') }}', '{{ csrf_token('delete' ~ post.id) }}')" class="deleteButton inline-flex items-center px-3 py-1.5 text-xs font-semibold text-cream bg-rose-700 rounded-md hover:bg-rose-900 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1" title="{{ 'admin.common.delete'|trans }}">
+                                    {{ ux_icon('tabler:trash', {class: 'w-4 h-4'}) }}
                                 </button>
                             </div>
                         </td>
@@ -65,8 +65,8 @@
         </div>
     {% endif %}
 
-    {% include 'components/modals/DeleteModal.html.twig' with {
+    {{ include('components/modals/_delete_modal.html.twig', {
         title: 'admin.posts.delete'|trans,
-        description: 'admin.posts.deleteConfirmation'|trans
-    } %}
+        description: 'admin.posts.deleteConfirmation'|trans,
+    }) }}
 </div>

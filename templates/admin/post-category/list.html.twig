@@ -2,20 +2,20 @@
 
 {% block content %}
     <div class="space-y-6">
-        {% include 'components/common/_breadcrumb.html.twig' with {
+        {{ include('components/common/_breadcrumb.html.twig', {
             items: [
-                { label: 'common.categories'|trans, url: path('admin_post_categories_list') },
-            ]
-        } %}
+                {label: 'common.categories'|trans, url: path('admin_post_categories_list')},
+            ],
+        }) }}
         <div class="flex flex-row justify-between">
             <h1 class="text-2xl font-bold font-mono text-stone-900">{{ 'admin.categories.title'|trans }}</h1>
-            {% include 'components/buttons/_standard_button.html.twig' with {
+            {{ include('components/buttons/_standard_button.html.twig', {
                 text: 'admin.categories.create'|trans,
                 url: path('admin_post_categories_create'),
-                variant: 'primary'
-            } %}
+                variant: 'primary',
+            }) }}
         </div>
-        {% include "admin/post-category/_table.html.twig" %}
+        {{ include('admin/post-category/_table.html.twig') }}
         <div class="flex justify-center mt-6">
             {{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
         </div>

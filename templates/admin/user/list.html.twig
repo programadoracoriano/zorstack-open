@@ -4,26 +4,26 @@
 {% endblock %}
 {% block content %}
     <div class="space-y-6">
-        {% include 'components/common/Breadcrumb.html.twig' with {
+        {{ include('components/common/Breadcrumb.html.twig', {
             items: [
-                { label: 'admin.common.users'|trans, url: path('admin_user_list') },
-                { label: 'admin.users.title'|trans }
-            ]
-        } %}
+                {label: 'admin.common.users'|trans, url: path('admin_user_list')},
+                {label: 'admin.users.title'|trans},
+            ],
+        }) }}
         <div class="flex flex-row justify-between">
             <div>
                 <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.users.title'|trans }}</h1>
             </div>
             <div class="flex flex-col space-y-2">
-                {% include 'components/ui/_standard_button.html.twig' with {
+                {{ include('components/ui/_standard_button.html.twig', {
                     text: 'admin.users.create'|trans,
                     url: path('admin_create_user'),
-                    variant: 'primary'
-                } %}
-                {{ component('SearchInput', { context: 'user' }) }}
+                    variant: 'primary',
+                }) }}
+                {{ component('SearchInput', {context: 'user'}) }}
             </div>
         </div>
-        {{ component('UserTable', { context: 'user' }) }}
+        {{ component('UserTable', {context: 'user'}) }}
     </div>
 {% endblock %}
 {% block javascripts %}

@@ -29,14 +29,14 @@
     </head>
     <body>
         <header>
-            {% include 'Navbar.html.twig' %}
+            {{ include('Navbar.html.twig') }}
         </header>
-        <main> 
+        <main>
             {% block body %}{% endblock %}
         </main>
         <footer class="bg-white border-t border-gray-200 mt-auto">
-            {% include 'Footer.html.twig' %}
+            {{ include('Footer.html.twig') }}
         </footer>
-        
+
     </body>
 </html>

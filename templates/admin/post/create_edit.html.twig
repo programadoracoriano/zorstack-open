@@ -4,19 +4,19 @@
     {{ pageTitle }}
 {% endblock %}
 {% block content %}
-    {% include 'components/common/Breadcrumb.html.twig' with {
+    {{ include('components/common/_breadcrumb.html.twig', {
             items: [
-                { label: 'admin.posts.title'|trans, url: path('admin_post_list') },
-                { label: pageTitle }
-            ]
-    } %}
-    <div class="space-y-6 bg-white py-6 px-6" data-controller="post-editor">
-        
+                {label: 'admin.posts.title'|trans, url: path('admin_post_list')},
+                {label: pageTitle},
+            ],
+    }) }}
+    <div class="space-y-6 bg-cream-card py-6 px-6" data-controller="post-editor">
+
         <h1 class="text-2xl font-bold font-mono text-blue-950">{{ pageTitle }}</h1>
         <div class="min-h-screen flex flex-col items-center px-4">
-            {% include "admin/post/_form.html.twig" %}
+            {{ include('admin/post/_form.html.twig') }}
         </div>
-        {% include "components/modals/ImageGalleryModal.html.twig" %}
+        {{ include('components/modals/_image_gallery_modal.html.twig') }}
     </div>
 {% endblock %}
 {% block javascripts %}

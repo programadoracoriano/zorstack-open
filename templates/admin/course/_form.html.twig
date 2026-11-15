@@ -10,15 +10,15 @@
 
             <!-- Form Content -->
             <div class="px-6 sm:px-8 py-8 sm:py-10">
-                {{ form_start(form, {'attr': {'enctype': 'multipart/form-data', 'novalidate': 'novalidate', 'class': 'space-y-8'}}) }}
+                {{ form_start(form, {attr: {enctype: 'multipart/form-data', novalidate: 'novalidate', class: 'space-y-8'}}) }}
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Main Content Area -->
                     <div class="lg:col-span-2 space-y-6">
                         <!-- Title -->
                         <div class="form-group">
-                            {{ form_label(form.title, 'admin.common.title'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.title, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'Enter course title'}}) }}
+                            {{ form_label(form.title, 'admin.common.title'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_widget(form.title, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', placeholder: 'Enter course title'}}) }}
                             {% if form.title.vars.errors|length > 0 %}
                                 <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                     <p class="text-sm font-medium text-red-800">{{ form_errors(form.title) }}</p>
@@ -28,8 +28,8 @@
 
                         <!-- Slug -->
                         <div class="form-group">
-                            {{ form_label(form.slug, 'admin.common.slug'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.slug, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'course-slug-name'}}) }}
+                            {{ form_label(form.slug, 'admin.common.slug'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_widget(form.slug, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', placeholder: 'course-slug-name'}}) }}
                             {% if form.slug.vars.errors|length > 0 %}
                                 <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                     <p class="text-sm font-medium text-red-800">{{ form_errors(form.slug) }}</p>
@@ -39,8 +39,8 @@
 
                         <!-- Category -->
                         <div class="form-group">
-                            {{ form_label(form.category, 'common.category'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.category, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
+                            {{ form_label(form.category, 'common.category'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_widget(form.category, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
                             {% if form.category.vars.errors|length > 0 %}
                                 <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                     <p class="text-sm font-medium text-red-800">{{ form_errors(form.category) }}</p>
@@ -50,8 +50,8 @@
 
                         <!-- Level -->
                         <div class="form-group">
-                            {{ form_label(form.level, 'common.level'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.level, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
+                            {{ form_label(form.level, 'common.level'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_widget(form.level, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
                             {% if form.level.vars.errors|length > 0 %}
                                 <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                     <p class="text-sm font-medium text-red-800">{{ form_errors(form.level) }}</p>
@@ -62,8 +62,8 @@
                         <!-- Published Status -->
                         <div class="form-group">
                             <div class="flex items-center gap-3">
-                                {{ form_widget(form.published, {'attr': {'class': 'w-5 h-5 text-purple-600 rounded focus:ring-2 focus:ring-purple-500'}}) }}
-                                {{ form_label(form.published, 'admin.common.published'|trans, {'label_attr': {'class': 'text-sm font-semibold text-gray-700 cursor-pointer'}}) }}
+                                {{ form_widget(form.published, {attr: {class: 'w-5 h-5 text-purple-600 rounded focus:ring-2 focus:ring-purple-500'}}) }}
+                                {{ form_label(form.published, 'admin.common.published'|trans, {label_attr: {class: 'text-sm font-semibold text-gray-700 cursor-pointer'}}) }}
                             </div>
                             {% if form.published.vars.errors|length > 0 %}
                                 <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
@@ -84,8 +84,8 @@
                             <div class="space-y-6">
                                 <!-- Meta Title -->
                                 <div class="form-group">
-                                    {{ form_label(form.metaTitle, 'admin.common.metaTitle'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                                    {{ form_widget(form.metaTitle, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'Page title for search engines'}}) }}
+                                    {{ form_label(form.metaTitle, 'admin.common.metaTitle'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                                    {{ form_widget(form.metaTitle, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', placeholder: 'Page title for search engines'}}) }}
                                     {% if form.metaTitle.vars.errors|length > 0 %}
                                         <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                             <p class="text-sm font-medium text-red-800">{{ form_errors(form.metaTitle) }}</p>
@@ -95,8 +95,8 @@
 
                                 <!-- Meta Description -->
                                 <div class="form-group">
-                                    {{ form_label(form.metaDescription, 'admin.common.metaDescription'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                                    {{ form_widget(form.metaDescription, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'rows': '4', 'placeholder': 'Brief description for search results'}}) }}
+                                    {{ form_label(form.metaDescription, 'admin.common.metaDescription'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                                    {{ form_widget(form.metaDescription, {attr: {class: 'w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', rows: '4', placeholder: 'Brief description for search results'}}) }}
                                     {% if form.metaDescription.vars.errors|length > 0 %}
                                         <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
                                             <p class="text-sm font-medium text-red-800">{{ form_errors(form.metaDescription) }}</p>

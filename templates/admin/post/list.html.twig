@@ -4,22 +4,22 @@
 {% endblock %}
 {% block content %}
     <div class="space-y-6">
-        {% include 'components/common/_breadcrumb.html.twig' with {
+        {{ include('components/common/_breadcrumb.html.twig', {
             items: [
-                { label: 'Posts', url: path('admin_post_list') },
-                { label: 'admin.posts.title'|trans }
-            ]
-        } %}
+                {label: 'Posts', url: path('admin_post_list')},
+                {label: 'admin.posts.title'|trans},
+            ],
+        }) }}
         <div class="flex flex-row justify-between">
             <div>
                 <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.posts.title'|trans }}</h1>
             </div>
             <div class="flex flex-col space-y-2">
-                {% include 'components/buttons/_standard_button.html.twig' with {
+                {{ include('components/buttons/_standard_button.html.twig', {
                     text: 'admin.posts.create'|trans,
                     url: path('admin_create_post'),
-                    variant: 'primary'
-                } %}
+                    variant: 'primary',
+                }) }}
                 <twig:Inputs:SearchInput context="post" />
             </div>
         </div>

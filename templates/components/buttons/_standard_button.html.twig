@@ -2,10 +2,10 @@
 {% set type = type|default('button') %}
 
 {# Define shared button styles #}
-{% set baseClasses = "text-cream px-4 py-2 text-sm font-mono rounded border transition-colors inline-flex items-center justify-center shadow-sm cursor-pointer" %}
+{% set baseClasses = 'text-cream px-4 py-2 text-sm font-mono rounded border transition-colors inline-flex items-center justify-center shadow-sm cursor-pointer' %}
 
 {% set variantClasses = {
-    'primary': 'bg-rose-900 hover:bg-rose-700 text-cream border-cream-border rounded-lg'
+    primary: 'bg-rose-900 hover:bg-rose-700 text-cream border-cream-border rounded-lg',
 } %}
 
 {% set classes = baseClasses ~ ' ' ~ (variantClasses[variant] ?? variantClasses['primary']) %}
