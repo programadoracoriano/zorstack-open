@@ -38,11 +38,11 @@
                         </button>
                     </div>
                     <nav class="space-y-1 font-sans">
-                        {{ include('admin/_nav_dropdown.html.twig', {title: 'admin.posts.title'|trans, keyword: 'posts', links: [{label: 'admin.posts.list'|trans, route: 'admin_post_list'}, {label: 'common.categories'|trans, route: 'admin_post_categories_list'}]}) }}
+                        {{ include('admin/_nav_dropdown.html.twig', {title: 'label.plural.article'|trans, keyword: 'posts', links: [{label: 'label.plural.article'|trans, route: 'admin_post_list'}, {label: 'label.plural.category'|trans, route: 'admin_post_categories_list'}]}) }}
                         <a href="{{ path("admin_courses_list") }}"
-                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'admin.courses.title'|trans }} </a>
+                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'label.plural.course'|trans }} </a>
                         <a href="{{ path("admin_user_list") }}"
-                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'admin.users.title'|trans }} </a>
+                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'label.plural.user'|trans }} </a>
                         <a href="{{ path("user_settings") }}"
                            class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> 2FA &amp; Security </a>
                     </nav>

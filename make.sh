@@ -78,7 +78,8 @@ cmd_format() {
 
 # php-fpm runs as www-data (uid 82), which doesn't match the host user that owns the bind mount.
 cmd_permissions() {
-    run chmod -R a+rwX var public/images
+    run mkdir -p public/images public/media
+    run chmod -R a+rwX var public/images public/media
 }
 
 cmd_clear() {

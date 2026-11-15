@@ -1,3 +1,6 @@
 {% set url = url|default('#') %}
 {% set classes = classes|default('btn-primary') %}
-<a href="{{ url }}" class="{{ classes }}">{{ text }}</a>
+<a href="{{ url }}" class="{{ classes }}">
+    <twig:ux:icon name="mdi:{{ icon|default("add") }}" class="h-4 w-4 shrink-0" />
+    {{ text|trans }}
+</a>

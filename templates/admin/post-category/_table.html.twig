@@ -1,9 +1,9 @@
 <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-lg">
     <twig:ui:table :headers="[
-    { label: 'common.category' },
-    { label: 'admin.common.slug' },
-    { label: 'common.createdAt' },
-    { label: 'common.actions', class: 'text-right' }
+    { label: 'label.singular.category' },
+    { label: 'label.singular.slug' },
+    { label: 'label.singular.createdAt' },
+    { label: 'label.plural.action', class: 'text-right' }
 ]">
     {% for category in categories %}
         <tr>
@@ -12,7 +12,7 @@
             <td class="text-stone-700">{{ category.createdAt|date("d/m/Y H:i") }}</td>
             <td class="text-right">
                 <div class="inline-flex flex-row items-center justify-end space-x-2">
-                    <twig:buttons:action_icon url="path('admin_post_categories_edit', { id: category.id })" icon="edit" variant="edit" />
+                    <twig:buttons:action_icon url="{{ path('admin_post_categories_edit', { id: category.id }) }}" icon="edit" variant="edit" />
                     <twig:buttons:action_icon onclick="openDeleteModal('{{ path('admin_post_categories_delete', { id: category.id }) }}', '{{ category.name|e("js") }}', '{{ csrf_token('delete' ~ category.id) }}')" icon="trash" variant="delete" />
                 </div>
             </td>
@@ -26,4 +26,6 @@
     {% endfor %}
     </twig:ui:table>
 </div>
+<div class="mt-6 flex justify-center">{{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
+
 <twig:modals:delete_modal title="{{ 'admin.categories.delete'|trans }}" description="{{ 'admin.categories.deleteConfirmation'|trans }}" />

@@ -1,24 +1,26 @@
-{% extends "admin/base_admin.html.twig" %} {% block content %} {{ include('components/common/Breadcrumb.html.twig', {items: [{label: 'admin.courses.title'|trans, url: path('admin_courses_list')}, {label: 'admin.courses.detail'|trans}]}) }}
-<div class="space-y-6 px-6 py-6">
-    <div class="flex flex-row flex-wrap items-center justify-between">
-        <div>
-            <h1 class="font-mono text-2xl font-bold text-blue-950">{{ 'admin.courses.detail'|trans }}</h1>
-            <h3 class="text-xl font-semibold text-blue-950">{{ course.title }}</h3>
+{% extends "admin/base_admin.html.twig" %}
+{% block title %}
+    {{ 'admin.courses.detail'|trans }}
+{% endblock %}
+{% set breadcrumbItems = [
+    {label: 'label.plural.course'|trans, url: path("admin_courses_list")},
+    {label: 'label.singular.course'|trans ~ ' ' ~ course.title}
+] %}
+{% block content %}
+    <div class="space-y-6 px-6 py-6">
+        <twig:common:breadcrumb items="{{ breadcrumbItems }}" />
+        <div class="flex flex-row flex-wrap items-center justify-between">
+            <div>
+                <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'label.singular.course'|trans ~ ' ' ~ course.title }}</h1>
+                <h3 class="text-xl font-semibold text-stone-900">{{ course.title }}</h3>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <twig:buttons:standard_button text="{{ 'button.createNewArticle'|trans }}" url="{{ path('admin_create_post', {courseId: course.id}) }}" variant="primary" />
+                <twig:Inputs:SearchInput courseId="{{ course.id }}" context="post" />
+            </div>
         </div>
-        <div class="flex flex-col space-y-2">
-            {{ include('components/ui/_standard_button.html.twig', {text: 'admin.posts.create'|trans, url: path('admin_create_post', {courseId: course.id}), variant: 'primary'}) }}
-            <twig:Inputs:SearchInput courseId="{{ course.id }}" context="post" />
-        </div>
-    </div>
-    {% if course.posts is not empty %}
         <twig:Tables:PostTable context="post" courseId="{{ course.id }}" />
-    {% else %}
-        <div class="flex flex-col items-center justify-center">
-            <p class="text-blue-950">{{ 'admin.courses.noPosts'|trans }}</p>
-            {{ include('components/ui/_standard_button.html.twig', {text: 'admin.posts.create'|trans, url: path('admin_create_post', {courseId: course.id})}) }}
-        </div>
-    {% endif %}
-</div>
+    </div>
 {% endblock %} {% block javascripts %} {{ parent() }}
 <script src="{{ asset('js/CustomComponents.js') }}"></script>
 {% endblock %}

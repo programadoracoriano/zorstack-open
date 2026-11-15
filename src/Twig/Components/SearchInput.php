@@ -29,9 +29,9 @@ class SearchInput
     {
 
         if ($this->context === 'user') {
-            $this->emit('userSearchUpdated', ['query' => $this->query], 'UserTable');
+            $this->emit('userSearchUpdated', ['query' => $this->query], 'Tables:UserTable');
         } elseif ($this->context === 'post') {
-            $this->emit('coursePostSearchUpdated', ['query' => $this->query, 'courseId' => $this->courseId], 'PostTable');
+            $this->emit('coursePostSearchUpdated', ['query' => $this->query, 'courseId' => $this->courseId], 'Tables:PostTable');
         }
     }
 }

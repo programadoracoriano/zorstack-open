@@ -13,7 +13,7 @@
             <twig:ux:icon name="mdi:add" class="h-4 w-4 shrink-0" />
         {% elseif icon == 'cancel' %}
             <twig:ux:icon name="mdi:cancel" class="h-4 w-4 shrink-0" />
-        {% endif %} {{ text }}
+        {% endif %} {{ text|trans }}
     </a>
 {% else %}
     <button type="{{ type }}" class="{{ classes }}">
@@ -21,6 +21,6 @@
             <twig:ux:icon name="mdi:add" class="h-4 w-4 shrink-0" />
         {% elseif icon == 'cancel' %}
             <twig:ux:icon name="mdi:cancel" class="h-4 w-4 shrink-0" />
-        {% endif %} {{ text }}
+        {% endif %} {{ text|trans }}
     </button>
 {% endif %}

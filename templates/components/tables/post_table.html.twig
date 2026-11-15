@@ -1,11 +1,9 @@
 {% set posts = this.posts %}
-
-<div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+<div {{ attributes }}>
     <twig:ui:table :headers="[
-    { label: 'common.category' },
-    { label: 'admin.common.slug' },
-    { label: 'common.createdAt' },
-    { label: 'common.actions', class: 'text-right' }
+    { label: 'label.singular.title' },
+    { label: 'label.singular.createdAt' },
+    { label: 'label.plural.action', class: 'text-right' }
 ]">
     {% for post in posts %}
         <tr>
@@ -13,22 +11,15 @@
             <td class="text-stone-700">{{ post.createdAt|date("d/m/Y H:i") }}</td>
             <td class="px-6 py-4 text-right">
                 <div class="inline-flex flex-row items-center justify-end space-x-2">
-                    {% if this.courseId is defined %}
+                    {% if courseId is not null %}
                         <twig:buttons:action_icon url="{{ path('admin_post_move', { id: post.id, direction: 'up' }) }}" icon="arrow-up" variant="edit" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="up" />
                         <twig:buttons:action_icon url="{{ path('admin_post_move', { id: post.id, direction: 'down' }) }}" icon="arrow-down" variant="edit" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="down" />
                     {% endif %}
                     <twig:buttons:action_icon url="{{ path('admin_post_details', { id: post.id }) }}" icon="eye" variant="primary" title="{{ 'admin.posts.preview'|trans }}" />
                     <twig:buttons:action_icon url="{{ path('admin_post_edit', { id: post.id }) }}" icon="edit" variant="edit" title="{{ 'admin.common.edit'|trans }}" />
-                    {% set deleteParams = {id: post.id} %}
-                    {% if this.courseId is defined %}
-                        {% set deleteParams = deleteParams|merge({courseId: this.courseId}) %}
-                    {% endif %}
-                    <twig:buttons:action_icon onclick="openDeleteModal('{{ 
-                                    path(
-                                        'admin_post_delete',
-                                        deleteParams,
-)
-                                    }}', '{{ post.title|e("js") }}', '{{ csrf_token('delete' ~ post.id) }}')" icon="trash" variant="delete" title="{{ 'admin.common.delete'|trans }}" />
+                    {% set deleteParams = {id: post.id}|merge(courseId is not null ? {courseId: courseId} : {}) %}
+                    {% set deleteUrl = path('admin_post_delete', deleteParams) %}
+                    <twig:buttons:action_icon onclick="openDeleteModal('{{ deleteUrl }}', '{{ post.title|e("js") }}', '{{ csrf_token('delete' ~ post.id) }}')" icon="trash" data-testid="posts-delete-button" variant="delete" title="{{ 'admin.common.delete'|trans }}" />
                 </div>
             </td>
         </tr>
@@ -38,9 +29,9 @@
         </tr>
     {% endfor %}
     </twig:ui:table>
+    <!-- Pagination -->
+
+    <div class="mt-6 flex justify-center">{{ knp_pagination_render(posts, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
+
+    <twig:modals:delete_modal title="{{ 'admin.posts.delete'|trans }}" description="{{ 'admin.posts.deleteConfirmation'|trans }}" />
 </div>
-<!-- Pagination -->
-
-<div class="mt-6 flex justify-center">{{ knp_pagination_render(posts, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
-
-<twig:modals:delete_modal title="{{ 'admin.posts.delete'|trans }}" description="{{ 'admin.posts.deleteConfirmation'|trans }}" />

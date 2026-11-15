@@ -53,7 +53,7 @@ bash make.sh make controller PostController
 
 | Command | What it does |
 | --- | --- |
-| `permissions` | Makes `var/` and `public/images/` writable by the PHP user. Run it if uploads fail with "Unable to write in the directory". |
+| `permissions` | Creates `public/images/` and `public/media/` (upload and image-cache folders) and makes them, plus `var/`, writable by the PHP user. Run it if uploads or image previews fail with a "Permission denied" error. |
 
 ### Quality checks
 

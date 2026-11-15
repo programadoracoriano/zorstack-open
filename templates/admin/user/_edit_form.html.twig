@@ -1,11 +1,12 @@
-<div class="min-h-screen w-full bg-gray-50 py-6 sm:py-12">
+{% form_theme form 'components/forms/input_theme.html.twig' %}
+<div class="min-h-screen w-full bg-cream-card py-6 sm:py-12">
     <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <!-- Card Container -->
-        <div class="overflow-hidden rounded-lg bg-white shadow-lg">
+        <div class="overflow-hidden rounded-lg bg-cream-card shadow-lg shadow-cream-subtle">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-6 sm:px-8 sm:py-8">
-                <h1 class="text-2xl font-bold text-blue-950 sm:text-3xl">{{ 'admin.users.edit'|trans }}</h1>
-                <p class="mt-1 text-sm text-blue-600">Update user information and settings</p>
+            <div class="bg-gradient-to-r from-rose-700 to-rose-900 px-6 py-6 sm:px-8 sm:py-8">
+                <h1 class="text-2xl font-bold text-cream sm:text-3xl">{{ 'button.editUser'|trans }}</h1>
+                <p class="mt-1 text-sm text-cream">{{ 'admin.users.editDescription'|trans }}</p>
             </div>
             <!-- Form Content -->
             <div class="px-6 py-8 sm:px-8 sm:py-10">
@@ -14,76 +15,58 @@
                         <!-- Main Content Area -->
                         <div class="space-y-6 lg:col-span-2">
                             <!-- User Information Group -->
-                            <div class="space-y-6 rounded-lg border border-gray-200 bg-gray-50 p-6">
-                                <h3 class="flex items-center gap-2 text-lg font-semibold text-gray-800">
-                                    <svg class="h-5 w-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <div class="space-y-6 rounded-lg border border-cream-border p-6">
+                                <h3 class="flex items-center gap-2 text-lg font-semibold text-stone-900">
+                                    <svg class="h-5 w-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
                                         <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
                                     </svg>
-                                    Personal Information
+                                    {{ 'label.singular.personalInformation'|trans }}
                                 </h3>
                                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                                     <div class="form-group">
-                                        {{ form_label(form.firstName, 'admin.common.firstName'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.firstName, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all' }}) }} {% if form.firstName.vars.errors|length > 0 %}
-                                        <div class="mt-2 rounded-lg border border-red-200 bg-red-50 p-3">
-                                            <p class="text-sm font-medium text-red-800">{{ form_errors(form.firstName) }}</p>
-                                        </div>
-                {% endif %}
+                                        {{ form_label(form.firstName, 'label.singular.firstName'|trans) }}
+                                        {{ form_widget(form.firstName, {attr: {'placeholder': 'form.placeholder.firstName'|trans} }) }}
+                                        {{ form_errors(form.firstName) }}
+
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form_label(form.lastName, 'label.singular.lastName'|trans) }}
+                                        {{ form_widget(form.lastName, {attr: {'placeholder': 'form.placeholder.lastName'|trans} }) }}
+                                        {{ form_errors(form.lastName) }}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(form.username, 'label.singular.username'|trans) }}
+                                    {{ form_widget(form.username, {attr: {'placeholder': 'form.placeholder.username'|trans} }) }}
+                                    {{ form_errors(form.username) }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Sidebar: Role Selection -->
+                        <div class="lg:col-span-1">
+                            <div class="sticky top-6 h-fit rounded-lg border-l-4 border-cream-border bg-cream-card p-6">
+                                <h3 class="mb-6 flex items-center gap-2 text-lg font-semibold text-stone-900">
+                                    <svg class="h-5 w-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                                    </svg>
+                                    {{ 'label.singular.role'|trans }}
+                                </h3>
+                                <div class="form-group">
+                                    {{ form_label(form.role, 'label.singular.role'|trans) }}
+                                    {{ form_widget(form.role, {attr: {'placeholder': 'form.placeholder.role'|trans} }) }}
+                                    {{ form_errors(form.role) }}
+                                </div>
+                                <div class="flex flex-col mt-8 space-y-3">
+                                    <twig:buttons:input_button type="submit" text="button.editUser" icon="plus" variant="full_width_primary" />
+                                    <twig:buttons:input_button url="{{ path("admin_user_list") }}" text="button.cancel" icon="cancel" variant="secondary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ form_row(form._token) }}
+                {{ form_end(form) }}
             </div>
-            <div class="form-group">
-                {{ form_label(form.lastName, 'admin.common.lastName'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.lastName, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all' }}) }} {% if form.lastName.vars.errors|length > 0 %}
-                <div class="mt-2 rounded-lg border border-red-200 bg-red-50 p-3">
-                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.lastName) }}</p>
-                </div>
-            {% endif %}
         </div>
     </div>
-    <div class="form-group">
-        {{ form_label(form.username, 'admin.common.username'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.username, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all' }}) }} {% if form.username.vars.errors|length > 0 %}
-        <div class="mt-2 rounded-lg border border-red-200 bg-red-50 p-3">
-            <p class="text-sm font-medium text-red-800">{{ form_errors(form.username) }}</p>
-        </div>
-    {% endif %}
-</div>
-</div>
-</div>
-<!-- Sidebar: Role Selection -->
-<div class="lg:col-span-1">
-    <div class="sticky top-6 h-fit rounded-lg border-l-4 border-blue-600 bg-blue-50 p-6">
-        <h3 class="mb-6 flex items-center gap-2 text-lg font-semibold text-gray-800">
-            <svg class="h-5 w-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
-            </svg>
-            User Role
-        </h3>
-        <div class="form-group">
-            {{ form_label(form.role, 'admin.common.role'|trans, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-3' }}) }} {{ form_widget(form.role, {attr: {class: 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all' }}) }} {% if form.role.vars.errors|length > 0 %}
-            <div class="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
-                <p class="text-sm font-medium text-red-800">{{ form_errors(form.role) }}</p>
-            </div>
-        {% endif %}
-    </div>
-    <div class="mt-8 space-y-3">
-        <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-md transition-colors duration-200 hover:bg-blue-700 hover:shadow-lg active:bg-blue-800">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
-            {{ 'admin.users.edit'|trans }}
-        </button>
-        <a href="{{ path("admin_user_list") }}"
-           class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gray-300 px-4 py-3 font-semibold text-gray-800 transition-colors duration-200 hover:bg-gray-400 active:bg-gray-500">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-            Cancel
-        </a>
-    </div>
-</div>
-</div>
-</div>
-{{ form_row(form._token) }} {{ form_end(form) }}
-</div>
-</div>
-</div>
 </div>
