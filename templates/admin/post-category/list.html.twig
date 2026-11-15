@@ -4,7 +4,7 @@
         {{ include('components/common/_breadcrumb.html.twig', {items: [{label: 'common.categories'|trans, url: path('admin_post_categories_list')}]}) }}
         <div class="flex flex-row justify-between">
             <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'admin.categories.title'|trans }}</h1>
-            {{ include('components/buttons/_standard_button.html.twig', {text: 'admin.categories.create'|trans, url: path('admin_post_categories_create'), variant: 'primary'}) }}
+            <twig:buttons:standard_button text="{{ 'admin.categories.create'|trans }}" url="{{ path("admin_post_categories_create") }}" />
         </div>
         {{ include("admin/post-category/_table.html.twig") }}
         <div class="mt-6 flex justify-center">{{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>

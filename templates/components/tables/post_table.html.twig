@@ -1,94 +1,46 @@
-<div class="space-y-6" {{ attributes }}>
-    <!-- Table Container -->
-    <div class="bg-cream-card border-cream-border shadow-cream-subtle overflow-x-auto rounded-xl border shadow-lg">
-        <table class="w-full text-left text-sm text-gray-700">
-            <!-- Header with Green theme -->
-            <thead class="text-cream bg-gradient-to-r from-rose-700 to-rose-900 text-xs font-semibold tracking-wider uppercase">
-                <tr>
-                    <th scope="col" class="px-6 py-4">{{ 'admin.common.title'|trans }}</th>
-                    <th scope="col" class="px-6 py-4">{{ 'common.createdAt'|trans }}</th>
-                    <th scope="col" class="px-6 py-4 text-right">{{ 'common.actions'|trans }}</th>
-                </tr>
-            </thead>
-            {% set posts = this.posts %}
-            <tbody class="divide-y divide-gray-200">
-                {% for post in posts %}
-                    <tr class="transition-colors even:bg-rose-50/30 hover:bg-rose-50/50">
-                        <td class="px-6 py-4 font-semibold text-stone-700">{{ post.title }}</td>
-                        <td class="px-6 py-4 text-stone-700">{{ post.createdAt|date("d/m/Y H:i") }}</td>
-                        <td class="px-6 py-4 text-right">
-                            <div class="inline-flex flex-row items-center justify-end space-x-2">
-                                {% if this.courseId is not null %}
-                                    <button type="button"
-                                            data-action="live#action"
-                                            data-live-action-param="move"
-                                            data-live-post-id-param="{{ post.id }}"
-                                            data-live-direction-param="up"
-                                            class="inline-flex items-center rounded-md bg-green-100 px-3 py-1.5 text-xs font-semibold text-stone-700 shadow-sm transition-all hover:bg-stone-900 hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-1 focus:outline-none"
-                                            title="{{ 'admin.common.moveUp'|trans }}">{{ ux_icon('tabler:arrow-up', {class: 'w-4 h-4'}) }}</button>
-                                    <button type="button"
-                                            data-action="live#action"
-                                            data-live-action-param="move"
-                                            data-live-post-id-param="{{ post.id }}"
-                                            data-live-direction-param="down"
-                                            class="inline-flex items-center rounded-md bg-green-100 px-3 py-1.5 text-xs font-semibold text-stone-700 shadow-sm transition-all hover:bg-stone-900 hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-1 focus:outline-none"
-                                            title="{{ 'admin.common.moveDown'|trans }}">{{ ux_icon('tabler:arrow-down', {class: 'w-4 h-4'}) }}</button>
-                                {% else %}
-                                    <a href="{{
-                                        path(
-                                            'admin_post_details',
-                                            {
-                                                id: post.id,
-                                            },
-                                        )
-                                        }}"
-                                       class="inline-flex items-center rounded-md bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-rose-900 hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-1 focus:outline-none"
-                                       title="{{ 'admin.posts.preview'|trans }}">
-                                        {{ ux_icon('tabler:eye', {class: 'w-4 h-4'}) }}
-                                    </a>
-                                {% endif %}
-                                <a href="{{
-                                    path(
-                                        'admin_post_edit',
-                                        {
-                                            id: post.id,
-                                        },
-                                    )
-                                    }}"
-                                   class="inline-flex items-center rounded-md bg-stone-700 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-stone-900 hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-1 focus:outline-none"
-                                   title="{{ 'admin.common.edit'|trans }}">
-                                    {{ ux_icon('tabler:edit', {class: 'w-4 h-4'}) }}
-                                </a>
-                                {% set deleteParams = {id: post.id} %}
-                                {% if this.courseId is not null %}
-                                    {% set deleteParams = deleteParams|merge({courseId: this.courseId}) %}
-                                {% endif %}
-                                <button data-testid="posts-delete-button"
-                                        type="button"
-                                        onclick="openDeleteModal('{{
+{% set posts = this.posts %}
+
+<div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+    <twig:ui:table :headers="[
+    { label: 'common.category' },
+    { label: 'admin.common.slug' },
+    { label: 'common.createdAt' },
+    { label: 'common.actions', class: 'text-right' }
+]">
+    {% for post in posts %}
+        <tr>
+            <td class="font-semibold text-stone-700">{{ post.title }}</td>
+            <td class="text-stone-700">{{ post.createdAt|date("d/m/Y H:i") }}</td>
+            <td class="px-6 py-4 text-right">
+                <div class="inline-flex flex-row items-center justify-end space-x-2">
+                    {% if this.courseId is defined %}
+                        <twig:buttons:action_icon url="{{ path('admin_post_move', { id: post.id, direction: 'up' }) }}" icon="arrow-up" variant="edit" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="up" />
+                        <twig:buttons:action_icon url="{{ path('admin_post_move', { id: post.id, direction: 'down' }) }}" icon="arrow-down" variant="edit" data-action="live#action" data-live-action-param="move" data-live-post-id-param="{{ post.id }}" data-live-direction-param="down" />
+                    {% endif %}
+                    <twig:buttons:action_icon url="{{ path('admin_post_details', { id: post.id }) }}" icon="eye" variant="primary" title="{{ 'admin.posts.preview'|trans }}" />
+                    <twig:buttons:action_icon url="{{ path('admin_post_edit', { id: post.id }) }}" icon="edit" variant="edit" title="{{ 'admin.common.edit'|trans }}" />
+                    {% set deleteParams = {id: post.id} %}
+                    {% if this.courseId is defined %}
+                        {% set deleteParams = deleteParams|merge({courseId: this.courseId}) %}
+                    {% endif %}
+                    <twig:buttons:action_icon onclick="openDeleteModal('{{ 
                                     path(
                                         'admin_post_delete',
                                         deleteParams,
-                                    )
-                                    }}', '{{ post.title|e("js") }}', '{{ csrf_token('delete' ~ post.id) }}')"
-                                        class="deleteButton text-cream inline-flex items-center rounded-md bg-rose-700 px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:bg-rose-900 hover:shadow-md focus:ring-2 focus:ring-red-500 focus:ring-offset-1 focus:outline-none"
-                                        title="{{ 'admin.common.delete'|trans }}">
-                                    {{ ux_icon('tabler:trash', {class: 'w-4 h-4'}) }}
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr>
-                        <td colspan="3"
-                            class="empty-state px-6 py-8 text-center font-medium text-stone-900">{{ 'admin.posts.noPosts'|trans }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    <!-- Pagination -->
-    {% if this.courseId is null %}
-        <div class="mt-6 flex justify-center">{{ knp_pagination_render(posts, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
-    {% endif %} {{ include('components/modals/_delete_modal.html.twig', {title: 'admin.posts.delete'|trans, description: 'admin.posts.deleteConfirmation'|trans}) }}
+)
+                                    }}', '{{ post.title|e("js") }}', '{{ csrf_token('delete' ~ post.id) }}')" icon="trash" variant="delete" title="{{ 'admin.common.delete'|trans }}" />
+                </div>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4" class="py-8 text-center font-medium text-stone-700">{{ 'admin.posts.noPosts'|trans }}</td>
+        </tr>
+    {% endfor %}
+    </twig:ui:table>
 </div>
+<!-- Pagination -->
+
+<div class="mt-6 flex justify-center">{{ knp_pagination_render(posts, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
+
+<twig:modals:delete_modal title="{{ 'admin.posts.delete'|trans }}" description="{{ 'admin.posts.deleteConfirmation'|trans }}" />

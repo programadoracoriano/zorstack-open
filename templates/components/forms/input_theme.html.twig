@@ -16,7 +16,7 @@
 {# Automatically renders your error component whenever you call form_errors() #}
 {% block form_errors -%}
     {% if errors|length > 0 -%}
-        {{ include('components/feedback/_errors.html.twig', {errors: errors}) }}
+        <twig:feedback:errors errors="{{ errors }}" />
     {%- endif %}
 {%- endblock form_errors %}
 {% block checkbox_widget -%}

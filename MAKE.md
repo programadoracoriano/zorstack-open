@@ -49,6 +49,12 @@ bash make.sh make controller PostController
 | --- | --- |
 | `clear` | Clears the cache for the `dev` and `test` environments. |
 
+### Permissions
+
+| Command | What it does |
+| --- | --- |
+| `permissions` | Makes `var/` and `public/images/` writable by the PHP user. Run it if uploads fail with "Unable to write in the directory". |
+
 ### Quality checks
 
 | Command | What it does |

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "72358cf0fdc4585b14a0e1e5598b0557",
+    "content-hash": "ff04ede8c64988a38be61c7a73e81056",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -10760,7 +10760,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-03T12:14:22+00:00"
+            "time": "2026-11-03T12:14:22+00:00",
+            "published-time": "2026-11-03T12:14:36+00:00"
         },
         {
             "name": "phpstan/phpstan-beberlei-assert",

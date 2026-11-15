@@ -17,7 +17,6 @@
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <twig:buttons:input_button text="{{ buttonText }}" type="submit" variant="primary" icon="plus" />
                         <twig:buttons:input_button text="{{ buttonText }}" variant="secondary" url="javascript:history.back()" icon="cancel" />
-                        {{ include('components/buttons/_input_button.html.twig', {text: buttonText, url: 'javascript:history.back()', variant: 'secondary', icon: 'cancel'}) }}
                     </div>
                 {{ form_end(form) }}
             </div>

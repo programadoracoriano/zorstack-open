@@ -44,18 +44,14 @@ class PostController extends AbstractController
         $form = $this->createForm(PostType::class, $post);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
-                $imageFile = $form->get('imageFile')->getData();
-                $this->postService->createPost($post, $imageFile, $user, $courseId);
-                $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessCreated'));
-                if ($courseId) {
-                    return $this->redirectToRoute('admin_courses_detail', ['id' => $courseId]);
-                }
-                return $this->redirectToRoute('admin_post_list');
-            } catch (\Exception $e) {
-                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
+            $imageFile = $form->get('imageFile')->getData();
+            $this->postService->createPost($post, $imageFile, $user, $courseId);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessCreated'));
+            if ($courseId) {
+                return $this->redirectToRoute('admin_courses_detail', ['id' => $courseId]);
             }
+            return $this->redirectToRoute('admin_post_list');
         }
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY

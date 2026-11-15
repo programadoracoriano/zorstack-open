@@ -36,6 +36,7 @@ Commands:
   migrate           Run database migrations
   migratetestdb     Run database migrations in the test environment
   clear             Clear the cache (dev and test)
+  permissions       Make var/ and public/images writable by the PHP user
   phpunit [args]    Run PHPUnit, forwarding any arguments
   twiglint [paths]  Check Twig templates with djlint and twig-cs-fixer
   format [paths]    Format Twig templates with djlint, then twig-cs-fixer
@@ -75,6 +76,11 @@ cmd_format() {
     run vendor/bin/twig-cs-fixer lint --fix "${paths[@]}"
 }
 
+# php-fpm runs as www-data (uid 82), which doesn't match the host user that owns the bind mount.
+cmd_permissions() {
+    run chmod -R a+rwX var public/images
+}
+
 cmd_clear() {
     console cache:clear
     console cache:clear --env=test
@@ -103,7 +109,7 @@ main() {
     [ $# -gt 0 ] && shift
 
     case "$command" in
-        make | createsuperuser | createdb | cleardb | migrate | migratetestdb | clear | phpunit | twiglint | format | test)
+        make | createsuperuser | createdb | cleardb | migrate | migratetestdb | clear | permissions | phpunit | twiglint | format | test)
             "cmd_${command}" "$@"
             ;;
         help | -h | --help)

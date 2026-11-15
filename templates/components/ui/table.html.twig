@@ -1,0 +1,18 @@
+{% props headers = [] %}
+
+<div {{ attributes.defaults({"class": "admin-table-wrapper"}) }}>
+    <table class="admin-table">
+        {% if headers is not empty %}
+            <thead>
+                <tr>
+                    {% for header in headers %}
+                        <th scope="col" class="{{ header.class|default("") }}">{{ header.label|trans }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+        {% endif %}
+        <tbody>
+            {% block content %}{% endblock %}
+        </tbody>
+    </table>
+</div>

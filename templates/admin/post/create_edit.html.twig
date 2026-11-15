@@ -3,7 +3,7 @@
      data-controller="post-editor">
     <h1 class="font-mono text-2xl font-bold text-blue-950">{{ pageTitle }}</h1>
     <div class="flex min-h-screen flex-col items-center px-4">{{ include("admin/post/_form.html.twig") }}</div>
-    {{ include("components/modals/_image_gallery_modal.html.twig") }}
+    <twig:modals:image_gallery_modal />
 </div>
 {% endblock %} {% block javascripts %} {{ parent() }}
 <script src="{{ asset('js/CustomComponents.js') }}"></script>

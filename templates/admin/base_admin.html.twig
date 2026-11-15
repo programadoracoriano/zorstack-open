@@ -28,7 +28,8 @@
                         <a href="{{ path("admin_dashboard") }}"
                            class="font-mono text-xl font-bold text-blue-950"> <span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span> </a>
                         <!-- Close button for mobile/tablet drawer -->
-                        <button @click="sidebarOpen = false"
+                        <button type="button"
+                                @click="sidebarOpen = false"
                                 class="rounded p-1 text-blue-900 hover:bg-blue-100 hover:text-blue-700 lg:hidden">
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
@@ -66,8 +67,9 @@
                             </a>
                         </div>
                         <!-- Mobile Menu Button -->
-                        <button @click="sidebarOpen = true"
-                                class="rounded bg-blue-800 p-2 text-white hover:bg-blue-700 hover:text-white lg:hidden">
+                        <button type="button"
+                                @click="sidebarOpen = true"
+                                class="rounded bg-rose-700 p-2 text-cream hover:bg-rose-900 hover:text-white lg:hidden">
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
                                 </path>
@@ -75,8 +77,10 @@
                         </button>
                     </div>
                 </header>
-                <!-- MAIN CONTENT (Removed max-w constraint so tables/content can use full fluid width) -->
-                <main class="bg-cream w-full flex-1 p-6 md:p-8">{{ include("components/feedback/_flashMessages.html.twig") }} {% block content %} {% endblock %}</main>
+                <main class="bg-cream w-full flex-1 p-6 md:p-8">
+                    <twig:feedback:flash_messages />
+                    {% block content %}{% endblock %}
+                </main>
             </div>
         </div>
         {% block javascripts %} {{ importmap("app") }}
