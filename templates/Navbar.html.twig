@@ -1,50 +1,51 @@
-<nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <!-- Logotipo -->
-    <a href="{{ path("public_home") }}"
-       class="text-xl font-bold text-gray-800"> <span class="text-blue-600">Zor</span>Stack </a>
-    <!-- Links Desktop -->
-    <ul class="hidden items-center space-x-8 md:flex">
-        <li>
-            <a href="{{ path("public_home") }}"
-               class="font-medium text-gray-700 transition-colors hover:text-blue-600">{{ 'common.home'|trans }}</a>
-        </li>
-        <li>
-            <a href="{{ path("public_article_list") }}"
-               class="font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.articles'|trans }} </a>
-        </li>
-        <li>
-            <a href="{{ path("public_learn") }}"
-               class="font-medium text-gray-700 transition-colors hover:text-blue-600">{{ 'common.learn'|trans }}</a>
-        </li>
-        {% if app.user %}
-            <li>
-                <a href="{{ path("user_settings") }}"
-                   class="font-medium text-gray-700 transition-colors hover:text-blue-600">2FA</a>
-            </li>
-        {% endif %}
-        <li>
-            <a href="{{ path("public_contact") }}"
-               class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700"> {{ 'common.contact'|trans }} </a>
-        </li>
-    </ul>
-    <!-- Botão Hambúrguer Mobile -->
-    <button id="hamburger"
-            aria-label="Abrir menu"
-            class="flex h-8 w-8 flex-col items-center justify-center space-y-1.5 focus:outline-none md:hidden">
-        <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
-        <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
-        <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
-    </button>
+<nav class="mx-auto bg-cream flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+   <!-- Logotipo -->
+   <a href="{{ path("public_home") }}"
+      class="text-xl font-bold"> <span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span> </a>
+   <!-- Links Desktop -->
+   <ul class="hidden items-center space-x-8 md:flex">
+      <li>
+         <a href="{{ path("public_home") }}"
+            class="font-medium text-gray-700 transition-colors hover:text-blue-600">{{ 'common.home'|trans }}</a>
+      </li>
+      <li>
+         <a href="{{ path("public_article_list") }}"
+            class="font-medium text-gray-700 transition-colors hover:text-blue-600">{{ 'common.articles'|trans }}</a>
+      </li>
+      <li>
+         <a href="{{ path("public_learn") }}"
+            class="font-medium text-gray-700 transition-colors hover:text-blue-600">{{ 'common.learn'|trans }}</a>
+      </li>
+      {% if app.user %}
+         <li>
+            <a href="{{ path("user_settings") }}"
+               class="font-medium text-gray-700 transition-colors hover:text-blue-600">2FA</a>
+         </li>
+      {% endif %}
+      <li>
+         <a href="{{ path("public_contact") }}"
+            class="rounded-lg bg-rose-700 px-4 py-2 font-medium text-white transition-colors hover:bg-rose-900"> {{ 'common.contact'|trans }} </a>
+      </li>
+   </ul>
+   <!-- Botão Hambúrguer Mobile -->
+   <button type="button"
+           id="hamburger"
+           aria-label="Abrir menu"
+           class="flex h-8 w-8 flex-col items-center justify-center space-y-1.5 focus:outline-none md:hidden">
+      <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
+      <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
+      <span class="bar h-0.5 w-6 bg-gray-800 transition-all duration-300"></span>
+   </button>
 </nav>
 <!-- Menu Drawer Mobile -->
 <div id="nav-menu"
      class="hidden space-y-4 border-t border-gray-100 bg-white px-4 pt-4 pb-6 md:hidden">
-    <a href="{{ path("public_home") }}"
-       class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.home'|trans }} </a>
-    <a href="{{ path("public_article_list") }}"
-       class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.articles'|trans }} </a>
-    <a href="{{ path("public_learn") }}"
-       class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.learn'|trans }} </a>
-    <a href="{{ path("public_contact") }}"
-       class="mobile-link block rounded-lg bg-blue-600 px-4 py-2 text-center font-medium text-white transition-colors hover:bg-blue-700"> {{ 'common.contact'|trans }} </a>
+   <a href="{{ path("public_home") }}"
+      class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.home'|trans }} </a>
+   <a href="{{ path("public_article_list") }}"
+      class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.articles'|trans }} </a>
+   <a href="{{ path("public_learn") }}"
+      class="mobile-link block font-medium text-gray-700 transition-colors hover:text-blue-600"> {{ 'common.learn'|trans }} </a>
+   <a href="{{ path("public_contact") }}"
+      class="mobile-link block rounded-lg bg-rose-700 px-4 py-2 text-center font-medium text-white transition-colors hover:bg-rose-900"> {{ 'common.contact'|trans }} </a>
 </div>

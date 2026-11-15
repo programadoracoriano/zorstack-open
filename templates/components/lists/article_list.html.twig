@@ -12,7 +12,7 @@
                     <option value="">{{ 'public.articles.allCategories'|trans({"default": "All Categories"}) }}</option>
                     {% for category in this.getCategories() %}
                         <option value="{{ category.slug }}"
-                                {% if category.slug = '' = 'this.selectedCategory' %}selected{% endif %}>{{ category.name }}</option>
+                                {% if category.slug == this.selectedCategory %}selected{% endif %}>{{ category.name }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -24,9 +24,9 @@
                         id="sortOrder"
                         class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 shadow-sm transition-all focus:border-transparent focus:ring-2 focus:ring-blue-500">
                     <option value="DESC"
-                            {% if this.sortOrder = '' = 'DESC' %}selected{% endif %}>{{ 'public.articles.newestFirst'|trans({"default": "Newest First"}) }}</option>
+                            {% if this.sortOrder == 'DESC' %}selected{% endif %}>{{ 'public.articles.newestFirst'|trans({"default": "Newest First"}) }}</option>
                     <option value="ASC"
-                            {% if this.sortOrder = '' = 'ASC' %}selected{% endif %}>{{ 'public.articles.oldestFirst'|trans({"default": "Oldest First"}) }}</option>
+                            {% if this.sortOrder == 'ASC' %}selected{% endif %}>{{ 'public.articles.oldestFirst'|trans({"default": "Oldest First"}) }}</option>
                 </select>
             </div>
         </div>
