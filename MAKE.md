@@ -54,8 +54,8 @@ bash make.sh make controller PostController
 | Command | What it does |
 | --- | --- |
 | `phpunit [args]` | Runs PHPUnit. Arguments are passed through. |
-| `twiglint [paths]` | Lints the Twig templates with twig-cs-fixer. |
-| `twigfix [paths]` | Lints and automatically fixes the Twig templates. |
+| `twiglint [paths]` | Checks the Twig templates with djlint, then twig-cs-fixer. Default path: `templates`. |
+| `format [paths]` | Formats the Twig templates with djlint, then fixes them with twig-cs-fixer. |
 | `test` | Runs all checks in order (see below). |
 
 ```bash
@@ -71,6 +71,15 @@ bash make.sh twiglint templates/admin
 4. PHPUnit
 
 It stops at the first failing step.
+
+## Twig formatting
+
+Two tools work together and must run in this order:
+
+1. **djlint** (`.djlintrc`) formats the HTML layout and the `{{ }}` expressions.
+2. **twig-cs-fixer** (`.twig-cs-fixer.php`) handles the remaining Twig rules.
+
+twig-cs-fixer has the quote, hash-key, punctuation-spacing and trailing-comma rules disabled, because they undo djlint's output. Use `format` to apply both tools and `twiglint` to check them.
 
 ## Good to know
 

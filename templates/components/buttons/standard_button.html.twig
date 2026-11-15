@@ -1,0 +1,15 @@
+{% set variant = variant|default('secondary') %} {% set type = type|default('button') %} {# Define shared button styles #} {% set baseClasses = "text-cream px-4 py-2 text-sm font-mono rounded border transition-colors inline-flex items-center justify-center shadow-sm cursor-pointer" %} {% set variantClasses = {"primary": "bg-rose-900 hover:bg-rose-700 text-cream border-cream-border rounded-lg"} %} {% set classes = baseClasses ~ ' ' ~ variantClasses[variant] ?? variantClasses['primary'] %} {# Render as an
+<a>
+    tag if a URL is provided, otherwise as a
+    <button>
+        #} {% if url is defined and url %}
+<a href="{{ url }}" class="{{ classes }}">{{ text }}</a>
+{% else %}
+<button type="{{ type }}" class="{{ classes }}">
+    {{ text }} {% if icon is defined and icon %}
+    <twig:ux:icon name="mdi:{{ icon }}" class="h-4 w-4 shrink-0" />
+{% endif %}
+</button>
+{% endif %}
+</button>
+</a>

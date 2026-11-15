@@ -1,21 +1,6 @@
-{% extends 'admin/base_admin.html.twig' %}
-{% set pageTitle = isCreate ? 'admin.categories.create'|trans : 'admin.categories.edit'|trans %}
-{% block title %}
-    {{ pageTitle }}
-{% endblock %}
-{% block content %}
-    {{ include('components/common/_breadcrumb.html.twig', {
-        items: [
-            {label: 'common.categories'|trans, url: path('admin_post_categories_list')},
-            {label: pageTitle},
-        ],
-    }) }}
-    <div class="bg-cream-card rounded-xl space-y-6 py-6 px-6">
-        <h1 class="text-2xl font-bold font-mono text-stone-700">
-            {{ pageTitle }}
-        </h1>
-        <div class="flex flex-col px-4">
-            {{ include('admin/post-category/_form.html.twig') }}
-        </div>
-    </div>
+{% extends "admin/base_admin.html.twig" %} {% set pageTitle = isCreate ? 'admin.categories.create'|trans : 'admin.categories.edit'|trans %} {% block title %} {{ pageTitle }} {% endblock %} {% block content %} {{ include('components/common/_breadcrumb.html.twig', {items: [{label: 'common.categories'|trans, url: path('admin_post_categories_list')}, {label: pageTitle}]}) }}
+<div class="bg-cream-card space-y-6 rounded-xl px-6 py-6">
+    <h1 class="font-mono text-2xl font-bold text-stone-700">{{ pageTitle }}</h1>
+    <div class="flex flex-col px-4">{{ include("admin/post-category/_form.html.twig") }}</div>
+</div>
 {% endblock %}

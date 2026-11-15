@@ -1,39 +1,28 @@
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col">
-
+<div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
     {# Imagem do Post (caso exista) #}
-
-        {% if vich_uploader_asset(card, 'imageFile') %}
-            <div class="h-48 w-full overflow-hidden bg-gray-100">
-                <img src="{{ vich_uploader_asset(card, 'imageFile')|imagine_filter('web_medium') }}" alt="{{ card.title }}" class="w-full h-full object-cover" />
-            </div>
-        {% endif %}
-
-    <div class="p-5 flex-1 flex flex-col justify-between">
+    {% if vich_uploader_asset(card, "imageFile") %}
+        <div class="h-48 w-full overflow-hidden bg-gray-100">
+            <img src="{{ vich_uploader_asset(card, 'imageFile')|imagine_filter('web_medium') }}"
+                 alt="{{ card.title }}"
+                 class="h-full w-full object-cover" />
+        </div>
+    {% endif %}
+    <div class="flex flex-1 flex-col justify-between p-5">
         <div>
-            <div class="flex items-center justify-between text-xs text-gray-500 mb-2">
-                <span>{{ card.createdAt ? card.createdAt|date('d/m/Y') : '' }}</span>
-
+            <div class="mb-2 flex items-center justify-between text-xs text-gray-500">
+                <span>{{ card.createdAt ? card.createdAt|date("d/m/Y") : '' }}</span>
                 {% if card.author is defined and card.author %}
-                    <span class="bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-medium">
-                        {{ card.author.email }}
-                    </span>
+                    <span class="rounded-full bg-gray-100 px-2.5 py-0.5 font-medium text-gray-700"> {{ card.author.email }} </span>
                 {% endif %}
             </div>
-
-            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
-                {{ card.title }}
-            </h3>
-
-            <p class="text-gray-600 text-sm mb-4 line-clamp-3">
-                {{ card.body|striptags|slice(0, 200) }}
-            </p>
+            <h3 class="mb-2 line-clamp-2 text-lg font-semibold text-gray-900">{{ card.title }}</h3>
+            <p class="mb-4 line-clamp-3 text-sm text-gray-600">{{ card.body|striptags|slice(0, 200) }}</p>
         </div>
-
-        <div class="pt-4 border-t border-gray-100 flex items-center justify-end">
-            <a href="{{ cardUrl }}" class="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center gap-1 transition-colors">
-                Ver post
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        <div class="flex items-center justify-end border-t border-gray-100 pt-4">
+            <a href="{{ cardUrl }}"
+               class="inline-flex items-center gap-1 text-sm font-medium text-blue-600 transition-colors hover:text-blue-800">
+                Ver post<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
             </a>
         </div>

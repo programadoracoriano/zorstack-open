@@ -1,24 +1,26 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-
-            <!-- Logo / Nome -->
-            <div class="text-center md:text-left">
-                <a href="{{ path('public_home') }}" class="text-lg font-bold text-gray-800">
-                    <span class="text-blue-600">Zor</span>Stack
-                </a>
-            </div>
-
-            <!-- Links Rápidos -->
-            <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
-                <li><a href="{{ path('public_home') }}" class="hover:text-blue-600 transition-colors">{{ 'common.home'|trans }}</a></li>
-                <li><a href="{{ path('public_learn') }}" class="hover:text-blue-600 transition-colors">{{ 'common.learn'|trans }}</a></li>
-                <li><a href="{{ path('public_contact') }}" class="hover:text-blue-600 transition-colors">{{ 'common.contact'|trans }}</a></li>
-            </ul>
-
-            <!-- Copyright -->
-            <div class="text-sm text-gray-600 text-center md:text-right">
-                &copy; {{ 'now'|date('Y') }} {{ 'common.copyright'|trans }}.
-            </div>
-
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <!-- Logo / Nome -->
+        <div class="text-center md:text-left">
+            <a href="{{ path("public_home") }}"
+               class="text-lg font-bold text-gray-800"> <span class="text-blue-600">Zor</span>Stack </a>
         </div>
+        <!-- Links Rápidos -->
+        <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
+            <li>
+                <a href="{{ path("public_home") }}"
+                   class="transition-colors hover:text-blue-600">{{ 'common.home'|trans }}</a>
+            </li>
+            <li>
+                <a href="{{ path("public_learn") }}"
+                   class="transition-colors hover:text-blue-600">{{ 'common.learn'|trans }}</a>
+            </li>
+            <li>
+                <a href="{{ path("public_contact") }}"
+                   class="transition-colors hover:text-blue-600">{{ 'common.contact'|trans }}</a>
+            </li>
+        </ul>
+        <!-- Copyright -->
+        <div class="text-center text-sm text-gray-600 md:text-right">© {{ 'now'|date("Y") }} {{ 'common.copyright'|trans }}.</div>
     </div>
+</div>

@@ -1,9 +1,9 @@
 <div class="space-y-6" {{ attributes }}>
     <!-- Table Container -->
-    <div class="overflow-x-auto rounded-lg bg-white shadow-lg border border-gray-200">
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-lg">
         <table class="w-full text-left text-sm text-gray-700">
             <!-- Header with Blue theme -->
-            <thead class="bg-gradient-to-r from-blue-600 to-blue-700 text-xs uppercase tracking-wider text-white font-semibold">
+            <thead class="bg-gradient-to-r from-blue-600 to-blue-700 text-xs font-semibold tracking-wider text-white uppercase">
                 <tr>
                     <th scope="col" class="px-6 py-4">{{ 'admin.common.title'|trans }}</th>
                     <th scope="col" class="px-6 py-4">{{ 'common.createdAt'|trans }}</th>
@@ -13,22 +13,43 @@
             {% set users = this.users %}
             <tbody class="divide-y divide-gray-200">
                 {% for user in users %}
-                    <tr class="hover:bg-blue-50/50 transition-colors even:bg-blue-50/30">
-                        <td class="px-6 py-4 font-semibold text-gray-900">
-                            {{ user.firstName }}
-                        </td>
-                        <td class="px-6 py-4 text-gray-600">
-                            {{ user.createdAt|date('d/m/Y H:i') }}
-                        </td>
+                    <tr class="transition-colors even:bg-blue-50/30 hover:bg-blue-50/50">
+                        <td class="px-6 py-4 font-semibold text-gray-900">{{ user.firstName }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ user.createdAt|date("d/m/Y H:i") }}</td>
                         <td class="px-6 py-4 text-right">
-                            <div class="inline-flex flex-row space-x-2 items-center justify-end">
-                                <a href="{{ path('admin_user_details', {id: user.id}) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" title="{{ 'admin.users.details'|trans }}">
+                            <div class="inline-flex flex-row items-center justify-end space-x-2">
+                                <a href="{{
+                                    path(
+                                        'admin_user_details',
+                                        {
+                                            id: user.id,
+                                        },
+                                    )
+                                    }}"
+                                   class="inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 focus:outline-none"
+                                   title="{{ 'admin.users.details'|trans }}">
                                     {{ ux_icon('tabler:eye', {class: 'w-4 h-4'}) }}
                                 </a>
-                                <a href="{{ path('admin_edit_user', {id: user.id}) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" title="{{ 'admin.common.edit'|trans }}">
+                                <a href="{{
+                                    path(
+                                        'admin_edit_user',
+                                        {
+                                            id: user.id,
+                                        },
+                                    )
+                                    }}"
+                                   class="inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 focus:outline-none"
+                                   title="{{ 'admin.common.edit'|trans }}">
                                     {{ ux_icon('tabler:edit', {class: 'w-4 h-4'}) }}
                                 </a>
-                                <button type="button" onclick="openDeleteModal('', '{{ user.firstName|e('js') }}', '{{ csrf_token('delete' ~ user.id) }}')" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-700 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1" title="{{ 'admin.common.delete'|trans }}">
+                                <button type="button"
+                                        onclick="openDeleteModal('', '{{ user.firstName|e("js") }}', '{{
+                                    csrf_token(
+                                        'delete' ~ user.id,
+                                    )
+                                    }}')"
+                                        class="inline-flex items-center rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-red-700 hover:shadow-md focus:ring-2 focus:ring-red-500 focus:ring-offset-1 focus:outline-none"
+                                        title="{{ 'admin.common.delete'|trans }}">
                                     {{ ux_icon('tabler:trash', {class: 'w-4 h-4'}) }}
                                 </button>
                             </div>
@@ -36,22 +57,14 @@
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="3" class="px-6 py-8 text-center text-gray-500 font-medium">
-                            {{ 'admin.users.noUsers'|trans }}
-                        </td>
+                        <td colspan="3"
+                            class="px-6 py-8 text-center font-medium text-gray-500">{{ 'admin.users.noUsers'|trans }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
-
     <!-- Pagination -->
-    <div class="flex justify-center mt-6">
-        {{ knp_pagination_render(users, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
-    </div>
-
-    {{ include('components/modals/_delete_modal.html.twig', {
-        title: 'admin.users.delete'|trans,
-        description: 'admin.users.deleteConfirmation'|trans,
-    }) }}
+    <div class="mt-6 flex justify-center">{{ knp_pagination_render(users, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
+    {{ include('components/modals/_delete_modal.html.twig', {title: 'admin.users.delete'|trans, description: 'admin.users.deleteConfirmation'|trans}) }}
 </div>

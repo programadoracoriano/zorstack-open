@@ -1,257 +1,260 @@
 public:
-  home:
-    welcomeTitle: 'Welcome to Zorstack'
-    welcomeSubtitle: 'Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey'
-    exploreCourses: 'Explore Courses'
-    readArticles: 'Read Articles'
-    latestCourses: 'Latest Courses'
-    expandYourSkills: 'Expand your skills with our newest learning paths'
-    viewAll: 'View All'
-    viewAllCourses: 'View All Courses'
-    latestArticles: 'Latest Articles'
-    stayUpdated: 'Stay updated with new insights and tips'
-    noCoursesYet: 'No courses available yet'
-    noArticlesYet: 'No articles available yet'
-    noKnowledgeYet: 'No knowledge available yet'
-    courses: 'Courses'
-    articles: 'Articles'
-    knowledge: 'Knowledge'
-    newContent: 'New Content'
-    ctaTitle: 'Start your learning journey'
-    ctaDescription: 'Explore our courses and articles to expand your knowledge'
-    ctaStartLearning: 'Start Learning'
-    ctaBrowseContent: 'Browse Content'
-    startLearning: 'Start Learning'
-    browseContent: 'Browse Content'
-    readMore: 'Read Article'
-    viewAllArticles: 'View All Articles'
-  learn:
-    beginner: 'Beginner'
-    intermediate: 'Intermediate'
-    advanced: 'Advanced'
-    title: 'Learn'
-    description: 'Learn new skills and expand your knowledge with our courses and articles'
-    level: 'Level'
-    allLevels: 'All Levels'
-    searchCourses: 'Search courses by title or category...'
-    showingCourses: 'Showing %count% courses'
-    noResultsFound: 'No courses match your search criteria'
-    noCourses: 'No courses available'
-    noCoursesDescription: 'Check back soon for new courses!'
-    backToCourses: 'Back to Courses'
-    lessons: 'Lessons'
-    exploreCourse: 'Explore Course'
-  course:
-    startCourse: 'Start Course'
-    curriculum: 'Course Curriculum'
-    selfPaced: 'Self-paced'
-    thisCourseIncludes: 'This course includes'
-    fullAccess: 'Free, unlimited access'
-    noLessons: 'No lessons available yet'
-    readyToLearn: 'Ready to Learn?'
-    startLearning: 'Start learning today with our comprehensive lessons'
-  post:
-    backToArticles: 'All Articles'
-    backToCourse: 'Back to course'
-    minRead: '%count% min read'
-    previousLesson: 'Previous lesson'
-    nextLesson: 'Next lesson'
-  contact:
-    title: 'Contact Us'
-    badge: 'Get in Touch'
-    description: 'Have a question, feedback or a partnership inquiry? We would love to hear from you.'
-    infoTitle: 'Contact Information'
-    email: 'Email'
-    responseTime: 'Response Time'
-    responseTimeText: 'Within 24 business hours'
-    exploreTitle: 'Looking for content?'
-    exploreDescription: 'Explore our tutorials, interactive courses and insightful articles.'
-    sentSuccessTitle: 'Message Sent!'
-    successMessage: 'Thank you for reaching out! We have received your message and will respond shortly.'
-    name: 'Your Name'
-    namePlaceholder: 'e.g. John Doe'
-    emailPlaceholder: 'your.email@example.com'
-    subject: 'Subject'
-    subjectPlaceholder: 'How can we help you?'
-    message: 'Message'
-    messagePlaceholder: 'Write your message here...'
-    sendMessage: 'Send Message'
-    nameRequired: 'Please provide your name.'
-    emailRequired: 'Please provide your email.'
-    emailInvalid: 'Please provide a valid email address.'
-    subjectRequired: 'Please provide a subject.'
-    messageRequired: 'Please write a message.'
-  articles:
-    allCategories: 'All Categories'
-    sortBy: 'Sort By'
-    newestFirst: 'Newest First'
-    oldestFirst: 'Oldest First'
-    showing: 'Showing %count% articles'
-    readMore: 'Read Article'
-    noArticles: 'No articles found'
-    noArticlesDescription: 'Try adjusting your filters or check back soon for new content'
-    title: 'Articles'
-    description: 'Read the latest articles and stay informed with our expert content'
+    home:
+        welcomeTitle: "Welcome to Zorstack"
+        welcomeSubtitle: "Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey"
+        exploreCourses: "Explore Courses"
+        readArticles: "Read Articles"
+        latestCourses: "Latest Courses"
+        expandYourSkills: "Expand your skills with our newest learning paths"
+        viewAll: "View All"
+        viewAllCourses: "View All Courses"
+        latestArticles: "Latest Articles"
+        stayUpdated: "Stay updated with new insights and tips"
+        noCoursesYet: "No courses available yet"
+        noArticlesYet: "No articles available yet"
+        noKnowledgeYet: "No knowledge available yet"
+        courses: "Courses"
+        articles: "Articles"
+        knowledge: "Knowledge"
+        newContent: "New Content"
+        ctaTitle: "Start your learning journey"
+        ctaDescription: "Explore our courses and articles to expand your knowledge"
+        ctaStartLearning: "Start Learning"
+        ctaBrowseContent: "Browse Content"
+        startLearning: "Start Learning"
+        browseContent: "Browse Content"
+        readMore: "Read Article"
+        viewAllArticles: "View All Articles"
+    learn:
+        beginner: "Beginner"
+        intermediate: "Intermediate"
+        advanced: "Advanced"
+        title: "Learn"
+        description: "Learn new skills and expand your knowledge with our courses and articles"
+        level: "Level"
+        allLevels: "All Levels"
+        searchCourses: "Search courses by title or category..."
+        showingCourses: "Showing %count% courses"
+        noResultsFound: "No courses match your search criteria"
+        noCourses: "No courses available"
+        noCoursesDescription: "Check back soon for new courses!"
+        backToCourses: "Back to Courses"
+        lessons: "Lessons"
+        exploreCourse: "Explore Course"
+    course:
+        startCourse: "Start Course"
+        curriculum: "Course Curriculum"
+        selfPaced: "Self-paced"
+        thisCourseIncludes: "This course includes"
+        fullAccess: "Free, unlimited access"
+        noLessons: "No lessons available yet"
+        readyToLearn: "Ready to Learn?"
+        startLearning: "Start learning today with our comprehensive lessons"
+    post:
+        backToArticles: "All Articles"
+        backToCourse: "Back to course"
+        minRead: "%count% min read"
+        previousLesson: "Previous lesson"
+        nextLesson: "Next lesson"
+    contact:
+        title: "Contact Us"
+        badge: "Get in Touch"
+        description: "Have a question, feedback or a partnership inquiry? We would love to hear from you."
+        infoTitle: "Contact Information"
+        email: "Email"
+        responseTime: "Response Time"
+        responseTimeText: "Within 24 business hours"
+        exploreTitle: "Looking for content?"
+        exploreDescription: "Explore our tutorials, interactive courses and insightful articles."
+        sentSuccessTitle: "Message Sent!"
+        successMessage: "Thank you for reaching out! We have received your message and will respond shortly."
+        name: "Your Name"
+        namePlaceholder: "e.g. John Doe"
+        emailPlaceholder: "your.email@example.com"
+        subject: "Subject"
+        subjectPlaceholder: "How can we help you?"
+        message: "Message"
+        messagePlaceholder: "Write your message here..."
+        sendMessage: "Send Message"
+        nameRequired: "Please provide your name."
+        emailRequired: "Please provide your email."
+        emailInvalid: "Please provide a valid email address."
+        subjectRequired: "Please provide a subject."
+        messageRequired: "Please write a message."
+    articles:
+        allCategories: "All Categories"
+        sortBy: "Sort By"
+        newestFirst: "Newest First"
+        oldestFirst: "Oldest First"
+        showing: "Showing %count% articles"
+        readMore: "Read Article"
+        noArticles: "No articles found"
+        noArticlesDescription: "Try adjusting your filters or check back soon for new content"
+        title: "Articles"
+        description: "Read the latest articles and stay informed with our expert content"
 feedback:
-  messages:
-    errorOcurred: 'A error ocurred. Try again later.'
-    categorySuccessCreated: 'Category successfully created.'
-    categorySuccessUpdated: 'Category successfully updated.'
-    categorySuccessDeleted: 'Category successfully deleted.'
-    postSuccessCreated: 'Post successfully created.'
-    postSuccessUpdated: 'Post successfully updated.'
-    postSuccessDeleted: 'Post successfully deleted.'
-    commentSuccessCreated: 'Comment successfully created.'
-    commentSuccessUpdated: 'Comment successfully updated.'
-    commentSuccessDeleted: 'Comment successfully deleted.'
-    userSuccessCreated: 'User successfully created.'
-    userSuccessUpdated: 'User successfully updated.'
-    userSuccessDeleted: 'User successfully deleted.'
-    courseSuccessCreated: 'Course successfully created.'
-    courseSuccessUpdated: 'Course successfully updated.'
-    courseSuccessDeleted: 'Course successfully deleted.'
+    messages:
+        errorOcurred: "A error ocurred. Try again later."
+        categorySuccessCreated: "Category successfully created."
+        categorySuccessUpdated: "Category successfully updated."
+        categorySuccessDeleted: "Category successfully deleted."
+        postSuccessCreated: "Post successfully created."
+        postSuccessUpdated: "Post successfully updated."
+        postSuccessDeleted: "Post successfully deleted."
+        commentSuccessCreated: "Comment successfully created."
+        commentSuccessUpdated: "Comment successfully updated."
+        commentSuccessDeleted: "Comment successfully deleted."
+        userSuccessCreated: "User successfully created."
+        userSuccessUpdated: "User successfully updated."
+        userSuccessDeleted: "User successfully deleted."
+        courseSuccessCreated: "Course successfully created."
+        courseSuccessUpdated: "Course successfully updated."
+        courseSuccessDeleted: "Course successfully deleted."
 common:
-  categories: 'Categories'
-  category: 'Category'
-  name: 'Name'
-  createdAt: 'Created At'
-  updatedAt: 'Updated At'
-  actions: 'Actions'
-  edit: 'Edit'
-  create: 'Create'
-  home: 'Home'
-  learn: 'Learn'
-  contact: 'Contact'
-  copyright: 'All rights reserved'
-  metaTitle: 'Home - Zorstack'
-  metaDescription: 'Welcome to Zorstack - A platform to learn and share knowledge about software development'
-  keywords: 'zorstack, home, software, development, portugal, brazil, palop, azores, madeira, programming'
-  beginner: 'Beginner'
-  intermediate: 'Intermediate'
-  advanced: 'Advanced'
-  level: 'Level'
-  courses: 'Courses'
-  email: 'E-mail'
-  username: 'Username'
-  course: 'Course'
-  published: 'Published'
-  draft: 'Draft'
-  logout: 'Logout'
-  articles: 'Articles'
-  allCategories: 'All Categories'
-  security: 'Security'
-  password: 'Password'
-  repeatPassword: 'Repeat Password'
+    categories: "Categories"
+    category: "Category"
+    name: "Name"
+    createdAt: "Created At"
+    updatedAt: "Updated At"
+    actions: "Actions"
+    edit: "Edit"
+    create: "Create"
+    home: "Home"
+    learn: "Learn"
+    contact: "Contact"
+    copyright: "All rights reserved"
+    metaTitle: "Home - Zorstack"
+    metaDescription: "Welcome to Zorstack - A platform to learn and share knowledge about software development"
+    keywords: "zorstack, home, software, development, portugal, brazil, palop, azores, madeira, programming"
+    beginner: "Beginner"
+    intermediate: "Intermediate"
+    advanced: "Advanced"
+    level: "Level"
+    courses: "Courses"
+    email: "E-mail"
+    username: "Username"
+    course: "Course"
+    published: "Published"
+    draft: "Draft"
+    logout: "Logout"
+    articles: "Articles"
+    allCategories: "All Categories"
+    security: "Security"
+    password: "Password"
+    repeatPassword: "Repeat Password"
 admin:
-  common:
-    slug: 'Slug'
-    title: 'Title'
-    content: 'Content'
-    image: 'Image'
-    parentCategory: 'Parent Category'
-    seoOptimization: 'SEO Optimization'
-    metaTitle: 'Meta Title'
-    metaDescription: 'Meta Description'
-    noResults: 'No results found'
-    preview: 'Preview'
-    noPermissions: 'You do not have the necessary permissions to perform this action'
-    submit: 'Submit'
-    published: 'Published'
-    moveUp: 'Move Up'
-    moveDown: 'Move Down'
-    edit: 'Edit'
-    delete: 'Delete'
-    firstName: 'First Name'
-    lastName: 'Last Name'
-    username: 'Username'
-    role: 'Role'
-    users: 'Users'
-  dashboard:
-    title: 'Dashboard'
-    welcome: 'Welcome to Admin Dashboard'
-    subtitle: 'Here is an overview of your platform statistics'
-    totalUsers: 'Total Users'
-    totalPosts: 'Total Posts'
-    totalCourses: 'Total Courses'
-    systemUsers: 'Registered users in the system'
-    publishedContent: 'Content published on the platform'
-    trainingPrograms: 'Training programs available'
-    viewAll: 'View All'
-    quickActions: 'Quick Actions'
-    addNewUser: 'Add a new user to the system'
-    publishNewPost: 'Create and publish new content'
-    startNewCourse: 'Create a new training course'
-    info: 'Platform Information'
-    infoDescription: 'This dashboard provides a quick overview of your platform. Use the quick actions below to manage your content efficiently.'
-  posts:
-    title: 'Posts Management'
-    create: 'Create New Post'
-    edit: 'Edit Post'
-    list: 'Post List'
-    delete: 'Delete Post'
-    preview: 'Preview'
-    deleteConfirmation: 'Are you sure you want to delete the post %item%?'
-    noPosts: 'No posts found'
-    searchPlaceholder: 'Search posts by title...'
-    createDescription: 'Begin creating a new post'
-    editDescription: 'Edit the details of the post'
-  categories:
-    title: 'Post Categories'
-    create: 'Create a new category'
-    edit: 'Edit a Category'
-    list: 'Post Category List'
-    delete: 'Delete Category'
-    deleteConfirmation: 'Are you sure you want to delete the category %item%?'
-    noCategories: 'No categories found'
-    description: 'Organize your content with categories'
-  courses:
-    title: 'Courses Management'
-    create: 'Create New Course'
-    edit: 'Edit Course'
-    list: 'Course List'
-    delete: 'Delete Course'
-    deleteConfirmation: 'Are you sure you want to delete the course %item%?'
-    noCourses: 'No courses found'
-    posts: 'Course Posts'
-    detail: 'Course Detail'
-    noPosts: 'No posts found for this course'
-    courseDescription: 'Course Configuration'
-  users:
-    title: 'Users Management'
-    create: 'Create New User'
-    edit: 'Edit User'
-    list: 'User List'
-    delete: 'Delete User'
-    deleteConfirmation: 'Are you sure you want to delete the user %item%?'
-    noUsers: 'No users found'
-    emailAlreadyExists: 'This email is already registered in the system'
-    details: 'User Details'
-    totalPosts: 'Total Posts'
-    recentPosts: 'Recent Posts'
-    memberSince: 'Member Since'
-    noPosts: 'No posts yet'
-    createDescription: 'Begin creating a new user'
-  role:
-    admin: 'Administrator'
-    user: 'User'
-    staff: 'Staff'
-    editor: 'Editor'
-  form:
-    placeholder:
-      title: 'Enter a title'
-      name: 'Enter a name'
-      slug: 'Enter a slug, e.g., post-name-slug'
-      category: 'Select a category'
-      image: 'Select an image'
-      content: 'Enter the content here...'
-      seoPostTitle: 'Enter a great SEO title'
-      seoPostDescription: 'Enter a great SEO description'
-      search: 'Search here...'
-      email: 'Enter the email'
-      password: 'Enter the password'
-      repeatPassword: 'Repeat the password'
+    common:
+        slug: "Slug"
+        title: "Title"
+        content: "Content"
+        image: "Image"
+        parentCategory: "Parent Category"
+        seoOptimization: "SEO Optimization"
+        metaTitle: "Meta Title"
+        metaDescription: "Meta Description"
+        noResults: "No results found"
+        preview: "Preview"
+        noPermissions: "You do not have the necessary permissions to perform this action"
+        submit: "Submit"
+        published: "Published"
+        moveUp: "Move Up"
+        moveDown: "Move Down"
+        edit: "Edit"
+        delete: "Delete"
+        firstName: "First Name"
+        lastName: "Last Name"
+        username: "Username"
+        role: "Role"
+        users: "Users"
+    dashboard:
+        title: "Dashboard"
+        welcome: "Welcome to Admin Dashboard"
+        subtitle: "Here is an overview of your platform statistics"
+        totalUsers: "Total Users"
+        totalPosts: "Total Posts"
+        totalCourses: "Total Courses"
+        systemUsers: "Registered users in the system"
+        publishedContent: "Content published on the platform"
+        trainingPrograms: "Training programs available"
+        viewAll: "View All"
+        quickActions: "Quick Actions"
+        addNewUser: "Add a new user to the system"
+        publishNewPost: "Create and publish new content"
+        startNewCourse: "Create a new training course"
+        info: "Platform Information"
+        infoDescription: "This dashboard provides a quick overview of your platform. Use the quick actions below to manage your content efficiently."
+    posts:
+        title: "Posts Management"
+        create: "Create New Post"
+        edit: "Edit Post"
+        list: "Post List"
+        delete: "Delete Post"
+        preview: "Preview"
+        deleteConfirmation: "Are you sure you want to delete the post %item%?"
+        noPosts: "No posts found"
+        searchPlaceholder: "Search posts by title..."
+        createDescription: "Begin creating a new post"
+        editDescription: "Edit the details of the post"
+    categories:
+        title: "Post Categories"
+        create: "Create a new category"
+        edit: "Edit a Category"
+        list: "Post Category List"
+        delete: "Delete Category"
+        deleteConfirmation: "Are you sure you want to delete the category %item%?"
+        noCategories: "No categories found"
+        description: "Organize your content with categories"
+    courses:
+        title: "Courses Management"
+        create: "Create New Course"
+        edit: "Edit Course"
+        list: "Course List"
+        delete: "Delete Course"
+        deleteConfirmation: "Are you sure you want to delete the course %item%?"
+        noCourses: "No courses found"
+        posts: "Course Posts"
+        detail: "Course Detail"
+        noPosts: "No posts found for this course"
+        courseDescription: "Course Configuration"
+    users:
+        title: "Users Management"
+        create: "Create New User"
+        edit: "Edit User"
+        list: "User List"
+        delete: "Delete User"
+        deleteConfirmation: "Are you sure you want to delete the user %item%?"
+        noUsers: "No users found"
+        emailAlreadyExists: "This email is already registered in the system"
+        details: "User Details"
+        totalPosts: "Total Posts"
+        recentPosts: "Recent Posts"
+        memberSince: "Member Since"
+        noPosts: "No posts yet"
+        createDescription: "Begin creating a new user"
+    role:
+        admin: "Administrator"
+        user: "User"
+        staff: "Staff"
+        editor: "Editor"
+    form:
+        placeholder:
+            title: "Enter a title"
+            name: "Enter a name"
+            firstName: "Enter a first name"
+            lastName: "Enter a last name"
+            slug: "Enter a slug, e.g., post-name-slug"
+            category: "Select a category"
+            image: "Select an image"
+            content: "Enter the content here..."
+            seoPostTitle: "Enter a great SEO title"
+            seoPostDescription: "Enter a great SEO description"
+            search: "Search here..."
+            email: "Enter the email"
+            password: "Enter the password"
+            repeatPassword: "Repeat the password"
+            parentCategory: "Select a parent category"
 error:
-  noPermission: 'Access Denied'
-  noPermissionDescription: 'Sorry, you do not have permission to access this page. Please contact an administrator if you believe this is an error.'
-  goBack: 'Go Back'
-  contactAdmin: 'If you believe you should have access, please contact an administrator.'
+    noPermission: "Access Denied"
+    noPermissionDescription: "Sorry, you do not have permission to access this page. Please contact an administrator if you believe this is an error."
+    goBack: "Go Back"
+    contactAdmin: "If you believe you should have access, please contact an administrator."

@@ -1,101 +1,89 @@
 {% set isPostsActive = 'posts' in app.request.pathinfo %}
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Admin{% endblock %}</title>
-    {% block stylesheets %}
-        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/themes/prism.min.css">
-    {% endblock %}
-</head>
-<body class="bg-cream text-blue-950 font-sans">
-
-{# Alpine.js state wrapper #}
-<div x-data="{ sidebarOpen: false }" class="min-h-screen flex bg-gray-50 text-blue-950">
-
-    <!-- MOBILE & TABLET BACKDROP -->
-    <div x-show="sidebarOpen"
-         @click="sidebarOpen = false"
-         x-transition.opacity
-         class="fixed inset-0 z-30 bg-black/50 lg:hidden">
-    </div>
-
-    <!-- SIDEBAR / OFFCANVAS -->
-    <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-           class="fixed inset-y-0 left-0 z-40 w-64 bg-cream border-r border-cream-border flex flex-col justify-between shrink-0 transition-transform duration-300 ease-in-out lg:translate-x-0">
-        <div class="p-5">
-            <div class="flex items-center justify-between mb-8">
-                <a href="{{ path('admin_dashboard') }}" class="text-xl font-bold font-mono text-blue-950">
-                    <span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span>
-                </a>
-                <!-- Close button for mobile/tablet drawer -->
-                <button @click="sidebarOpen = false" class="lg:hidden text-blue-900 hover:text-blue-700 p-1 rounded hover:bg-blue-100">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <nav class="space-y-1 font-sans">
-                {{ include('admin/_nav_dropdown.html.twig', {
-                    title: 'admin.posts.title'|trans,
-                    keyword: 'posts',
-                    links: [
-                        {label: 'admin.posts.list'|trans, route: 'admin_post_list'},
-                        {label: 'common.categories'|trans, route: 'admin_post_categories_list'},
-                    ],
-                }) }}
-                <a href="{{ path('admin_courses_list') }}" class="block px-3 py-2 text-sm rounded text-stone-900 hover:bg-cream-subtle hover:text-stone-700">{{ 'admin.courses.title'|trans }}</a>
-                <a href="{{ path('admin_user_list') }}" class="block px-3 py-2 text-sm rounded text-stone-900 hover:bg-cream-subtle hover:text-stone-700">{{ 'admin.users.title'|trans }}</a>
-                <a href="{{ path('user_settings') }}" class="block px-3 py-2 text-sm rounded text-stone-900 hover:bg-cream-subtle hover:text-stone-700">2FA &amp; Security</a>
-            </nav>
-        </div>
-    </aside>
-
-    <!-- CONTENT WRAPPER -->
-    <div class="flex-1 flex flex-col min-w-0 lg:ml-64 w-full">
-
-        <!-- TOPBAR (LOGOTIPO on the left, Menu Button pushed to the right via justify-between) -->
-        <header class="flex items-center justify-between p-4 bg-rose-900 border-b border-cream-border sticky top-0 z-20 w-full">
-            <span class="font-bold font-mono text-white lg:hidden"><span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span></span>
-            <div class="flex items-center gap-4 ml-auto">
-                <!-- User Info (Desktop only) -->
-                <div class="hidden lg:flex items-center gap-3 px-3 py-2 rounded bg-rose-700">
-                    <span class="text-sm text-white">{{ app.user.email }}</span>
-                    <a href="{{ path('app_logout') }}" class="text-stone-100 hover:text-stone-200 transition-colors" title="{{ 'common.logout'|trans }}">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                        </svg>
-                    </a>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %} Admin {% endblock %}</title>
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset("styles/app.css") }}" />
+            <link rel="stylesheet"
+                  href="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/themes/prism.min.css" />
+        {% endblock %}
+    </head>
+    <body class="bg-cream font-sans text-blue-950">
+        {# Alpine.js state wrapper #}
+        <div x-data="{ sidebarOpen: false }"
+             class="flex min-h-screen bg-gray-50 text-blue-950">
+            <!-- MOBILE & TABLET BACKDROP -->
+            <div x-show="sidebarOpen"
+                 @click="sidebarOpen = false"
+                 x-transition.opacity
+                 class="fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+            <!-- SIDEBAR / OFFCANVAS -->
+            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+                   class="bg-cream border-cream-border fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col justify-between border-r transition-transform duration-300 ease-in-out lg:translate-x-0">
+                <div class="p-5">
+                    <div class="mb-8 flex items-center justify-between">
+                        <a href="{{ path("admin_dashboard") }}"
+                           class="font-mono text-xl font-bold text-blue-950"> <span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span> </a>
+                        <!-- Close button for mobile/tablet drawer -->
+                        <button @click="sidebarOpen = false"
+                                class="rounded p-1 text-blue-900 hover:bg-blue-100 hover:text-blue-700 lg:hidden">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                    <nav class="space-y-1 font-sans">
+                        {{ include('admin/_nav_dropdown.html.twig', {title: 'admin.posts.title'|trans, keyword: 'posts', links: [{label: 'admin.posts.list'|trans, route: 'admin_post_list'}, {label: 'common.categories'|trans, route: 'admin_post_categories_list'}]}) }}
+                        <a href="{{ path("admin_courses_list") }}"
+                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'admin.courses.title'|trans }} </a>
+                        <a href="{{ path("admin_user_list") }}"
+                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> {{ 'admin.users.title'|trans }} </a>
+                        <a href="{{ path("user_settings") }}"
+                           class="hover:bg-cream-subtle block rounded px-3 py-2 text-sm text-stone-900 hover:text-stone-700"> 2FA &amp; Security </a>
+                    </nav>
                 </div>
-                <!-- Mobile Menu Button -->
-                <button @click="sidebarOpen = true" class="p-2 text-white hover:text-white rounded bg-blue-800 hover:bg-blue-700 lg:hidden">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+            </aside>
+            <!-- CONTENT WRAPPER -->
+            <div class="flex w-full min-w-0 flex-1 flex-col lg:ml-64">
+                <!-- TOPBAR (LOGOTIPO on the left, Menu Button pushed to the right via justify-between) -->
+                <header class="border-cream-border sticky top-0 z-20 flex w-full items-center justify-between border-b bg-rose-900 p-4">
+                    <span class="font-mono font-bold text-white lg:hidden"> <span class="text-rose-600">Zor</span><span class="text-stone-900">Stack</span> </span>
+                    <div class="ml-auto flex items-center gap-4">
+                        <!-- User Info (Desktop only) -->
+                        <div class="hidden items-center gap-3 rounded bg-rose-700 px-3 py-2 lg:flex">
+                            <span class="text-sm text-white">{{ app.user.email }}</span>
+                            <a href="{{ path("app_logout") }}"
+                               class="text-stone-100 transition-colors hover:text-stone-200"
+                               title="{{ 'common.logout'|trans }}">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                        <!-- Mobile Menu Button -->
+                        <button @click="sidebarOpen = true"
+                                class="rounded bg-blue-800 p-2 text-white hover:bg-blue-700 hover:text-white lg:hidden">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <!-- MAIN CONTENT (Removed max-w constraint so tables/content can use full fluid width) -->
+                <main class="bg-cream w-full flex-1 p-6 md:p-8">{{ include("components/feedback/_flashMessages.html.twig") }} {% block content %} {% endblock %}</main>
             </div>
-        </header>
-
-        <!-- MAIN CONTENT (Removed max-w constraint so tables/content can use full fluid width) -->
-        <main class="flex-1 p-6 md:p-8 w-full bg-cream">
-            {{ include('components/feedback/_flashMessages.html.twig') }}
-            {% block content %}
-            {% endblock %}
-        </main>
-    </div>
-
-</div>
-
-{% block javascripts %}
-    {{ importmap('app') }}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/prism.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script>
-        window.APP_URL = "{{ app.request.getSchemeAndHttpHost() }}";
-    </script>
-{% endblock %}
-</body>
+        </div>
+        {% block javascripts %} {{ importmap("app") }}
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/prism.min.js"></script>
+            <script defer
+                    src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+            <script>window.APP_URL = "{{ app.request.getSchemeAndHttpHost() }}";</script>
+        {% endblock %}
+    </body>
 </html>

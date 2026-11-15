@@ -40,6 +40,12 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
+# Installing djlint (Twig/HTML formatter)
+RUN apk add --no-cache python3 \
+    && python3 -m venv /opt/djlint \
+    && /opt/djlint/bin/pip install --no-cache-dir djlint \
+    && ln -s /opt/djlint/bin/djlint /usr/local/bin/djlint
+
 # Copy project files and set working directory
 WORKDIR /app
 COPY . .

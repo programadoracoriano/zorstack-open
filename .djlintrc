@@ -1,0 +1,8 @@
+{
+    "profile": "nunjucks",
+    "extension": "html.twig",
+    "indent": 4,
+    "max_line_length": 120,
+    "format_attribute_template_tags": false,
+    "preserve_blank_lines": true
+}

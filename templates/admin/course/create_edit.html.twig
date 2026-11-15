@@ -1,22 +1,6 @@
-{% extends 'admin/base_admin.html.twig' %}
-{% set pageTitle = isCreate ? 'admin.courses.create'|trans : 'admin.courses.edit'|trans %}
-{% block title %}
-    {{ pageTitle }}
-{% endblock %}
-{% block content %}
-    {{ include('components/common/Breadcrumb.html.twig', {
-        items: [
-            {label: 'admin.courses.title'|trans, url: path('admin_courses_list')},
-            {label: pageTitle},
-        ],
-    }) }}
-    <div class="space-y-6 bg-white py-6 px-6">
-
-        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ pageTitle }}</h1>
-        <div class="min-h-screen flex flex-col px-4">
-            {{ form_start(form) }}
-                {{ include('admin/course/_form.html.twig', {form: form}) }}
-            {{ form_end(form) }}
-        </div>
-    </div>
+{% extends "admin/base_admin.html.twig" %} {% set pageTitle = isCreate ? 'admin.courses.create'|trans : 'admin.courses.edit'|trans %} {% block title %} {{ pageTitle }} {% endblock %} {% block content %} {{ include('components/common/Breadcrumb.html.twig', {items: [{label: 'admin.courses.title'|trans, url: path('admin_courses_list')}, {label: pageTitle}]}) }}
+<div class="space-y-6 bg-white px-6 py-6">
+    <h1 class="font-mono text-2xl font-bold text-blue-950">{{ pageTitle }}</h1>
+    <div class="flex min-h-screen flex-col px-4">{{ form_start(form) }} {{ include('admin/course/_form.html.twig', {form: form}) }} {{ form_end(form) }}</div>
+</div>
 {% endblock %}

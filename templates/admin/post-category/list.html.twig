@@ -1,27 +1,14 @@
-{% extends 'admin/base_admin.html.twig' %}
-
+{% extends "admin/base_admin.html.twig" %}
 {% block content %}
     <div class="space-y-6">
-        {{ include('components/common/_breadcrumb.html.twig', {
-            items: [
-                {label: 'common.categories'|trans, url: path('admin_post_categories_list')},
-            ],
-        }) }}
+        {{ include('components/common/_breadcrumb.html.twig', {items: [{label: 'common.categories'|trans, url: path('admin_post_categories_list')}]}) }}
         <div class="flex flex-row justify-between">
-            <h1 class="text-2xl font-bold font-mono text-stone-900">{{ 'admin.categories.title'|trans }}</h1>
-            {{ include('components/buttons/_standard_button.html.twig', {
-                text: 'admin.categories.create'|trans,
-                url: path('admin_post_categories_create'),
-                variant: 'primary',
-            }) }}
+            <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'admin.categories.title'|trans }}</h1>
+            {{ include('components/buttons/_standard_button.html.twig', {text: 'admin.categories.create'|trans, url: path('admin_post_categories_create'), variant: 'primary'}) }}
         </div>
-        {{ include('admin/post-category/_table.html.twig') }}
-        <div class="flex justify-center mt-6">
-            {{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
-        </div>
+        {{ include("admin/post-category/_table.html.twig") }}
+        <div class="mt-6 flex justify-center">{{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}</div>
     </div>
-{% endblock %}
-{% block javascripts %}
-    {{ parent() }}
-    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %} {% block javascripts %} {{ parent() }}
+<script src="{{ asset('js/CustomComponents.js') }}"></script>
 {% endblock %}

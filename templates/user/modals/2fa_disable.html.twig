@@ -1,67 +1,29 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Disable Two-Factor Authentication - Zorstack{% endblock %}
-
-{% block body %}
-<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+{% extends "base.html.twig" %} {% block title %}Disable Two-Factor Authentication - Zorstack{% endblock %} {% block body %}
+<div class="min-h-screen bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-md">
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
             <div class="bg-red-600 px-6 py-8 text-center text-white">
-                <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/15 text-white mb-3">
-                    {{ ux_icon('tabler:alert-triangle', {class: 'w-7 h-7'}) }}
-                </span>
+                <span class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white"> {{ ux_icon('tabler:alert-triangle', {class: 'w-7 h-7'}) }} </span>
                 <h1 class="text-2xl font-bold">Disable Two-Factor Authentication</h1>
-                <p class="mt-2 text-sm text-red-100">
-                    Enter your current 6-digit authenticator code to confirm disabling 2FA.
-                </p>
+                <p class="mt-2 text-sm text-red-100">Enter your current 6-digit authenticator code to confirm disabling 2FA.</p>
             </div>
-
-            <div class="p-6 sm:p-8 space-y-6">
+            <div class="space-y-6 p-6 sm:p-8">
                 {% if error %}
-                    <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium">
-                        {{ error }}
-                    </div>
+                    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">{{ error }}</div>
+                {% endif %} {{ form_start(form, {attr: {class: 'space-y-5', novalidate: 'novalidate' }}) }}
+                <div>
+                    {{ form_label(form.code, 'Current Authentication Code', {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.code, {attr: {autocomplete: 'one-time-code', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 6, placeholder: '000000', autofocus: 'autofocus', class: 'w-full px-4 py-3 text-center text-2xl tracking-[0.5em] font-mono border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-900' }}) }} {% if form.code.vars.errors|length > 0 %}
+                    <div class="mt-2 text-sm font-medium text-red-600">{{ form_errors(form.code) }}</div>
                 {% endif %}
-
-                {{ form_start(form, {attr: {class: 'space-y-5', novalidate: 'novalidate'}}) }}
-                    <div>
-                        {{ form_label(form.code, 'Current Authentication Code', {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                        {{ form_widget(form.code, {
-                            attr: {
-                                autocomplete: 'one-time-code',
-                                inputmode: 'numeric',
-                                pattern: '[0-9]*',
-                                maxlength: 6,
-                                placeholder: '000000',
-                                autofocus: 'autofocus',
-                                class: 'w-full px-4 py-3 text-center text-2xl tracking-[0.5em] font-mono border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-900',
-                            },
-                        }) }}
-                        {% if form.code.vars.errors|length > 0 %}
-                            <div class="mt-2 text-sm text-red-600 font-medium">
-                                {{ form_errors(form.code) }}
-                            </div>
-                        {% endif %}
-                    </div>
-
-                    <div>
-                        {{ form_widget(form.submit, {
-                            label: 'Confirm & Disable 2FA',
-                            attr: {
-                                class: 'w-full inline-flex items-center justify-center px-6 py-3.5 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 hover:shadow-lg transition-all cursor-pointer',
-                            },
-                        }) }}
-                    </div>
-                {{ form_end(form) }}
-
-                <div class="pt-4 border-t border-gray-100 text-center">
-                    <a href="{{ path('user_settings') }}" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
-                        {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1.5'}) }}
-                        Cancel &amp; Back to Settings
-                    </a>
-                </div>
             </div>
+            <div>{{ form_widget(form.submit, {label: 'Confirm & Disable 2FA', attr: {class: 'w-full inline-flex items-center justify-center px-6 py-3.5 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 hover:shadow-lg transition-all cursor-pointer' }}) }}</div>
+        {{ form_end(form) }}
+        <div class="border-t border-gray-100 pt-4 text-center">
+            <a href="{{ path("user_settings") }}"
+               class="inline-flex items-center text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"> {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1.5'}) }} Cancel &amp; Back to Settings </a>
         </div>
     </div>
+</div>
+</div>
 </div>
 {% endblock %}

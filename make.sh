@@ -37,8 +37,8 @@ Commands:
   migratetestdb     Run database migrations in the test environment
   clear             Clear the cache (dev and test)
   phpunit [args]    Run PHPUnit, forwarding any arguments
-  twiglint [paths]  Lint Twig templates with twig-cs-fixer
-  twigfix [paths]   Fix Twig templates with twig-cs-fixer
+  twiglint [paths]  Check Twig templates with djlint and twig-cs-fixer
+  format [paths]    Format Twig templates with djlint, then twig-cs-fixer
   test              Run PHPStan, Doctrine schema validation, Twig lint and PHPUnit
   help              Show this help
 EOF
@@ -61,8 +61,19 @@ cmd_cleardb() { console doctrine:database:drop --force; }
 cmd_migrate() { console doctrine:migrations:migrate; }
 cmd_migratetestdb() { console doctrine:migrations:migrate --env=test --no-interaction; }
 cmd_phpunit() { run vendor/bin/phpunit "$@"; }
-cmd_twiglint() { run vendor/bin/twig-cs-fixer lint "$@"; }
-cmd_twigfix() { run vendor/bin/twig-cs-fixer lint --fix "$@"; }
+
+cmd_twiglint() {
+    local paths=("${@:-templates}")
+    run djlint --check "${paths[@]}"
+    run vendor/bin/twig-cs-fixer lint "${paths[@]}"
+}
+
+# djlint runs first: twig-cs-fixer is configured to agree with its output.
+cmd_format() {
+    local paths=("${@:-templates}")
+    run djlint --reformat --quiet "${paths[@]}"
+    run vendor/bin/twig-cs-fixer lint --fix "${paths[@]}"
+}
 
 cmd_clear() {
     console cache:clear
@@ -79,7 +90,7 @@ cmd_test() {
     console doctrine:schema:validate --skip-sync
 
     info "\n>> Linting Twig templates..."
-    run vendor/bin/twig-cs-fixer lint
+    cmd_twiglint
 
     info "\n>> Executing unit tests..."
     run vendor/bin/phpunit
@@ -92,7 +103,7 @@ main() {
     [ $# -gt 0 ] && shift
 
     case "$command" in
-        make | createsuperuser | createdb | cleardb | migrate | migratetestdb | clear | phpunit | twiglint | twigfix | test)
+        make | createsuperuser | createdb | cleardb | migrate | migratetestdb | clear | phpunit | twiglint | format | test)
             "cmd_${command}" "$@"
             ;;
         help | -h | --help)

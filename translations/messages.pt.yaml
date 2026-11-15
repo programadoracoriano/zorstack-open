@@ -251,6 +251,7 @@ admin:
             email: "Introduza o e-mail"
             password: "Introduza a palavra chave"
             repeatPassword: "Repita a palavra chave"
+            parentCategory: "Selecione uma categoria pai"
 error:
     noPermission: "Acesso Negado"
     noPermissionDescription: "Desculpe, você não tem permissão para acessar esta página. Entre em contato com um administrador se acredita que isso é um erro."
