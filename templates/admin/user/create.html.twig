@@ -1,23 +1,20 @@
-{% extends 'admin/base_admin.html.twig' %}
-{% set pageTitle = isCreate ? 'admin.users.create'|trans : 'admin.users.edit'|trans %}
+{% extends "admin/base_admin.html.twig" %}
 {% block title %}
-    {{ pageTitle }}
+    {{ 'button.createUser'|trans }}
 {% endblock %}
+
+{% set breadcrumbItems = [{label: 'admin.users.title'|trans, url: path('admin_user_list')}, {label: 'button.createUser'|trans}] %}
 {% block content %}
-    {% include 'components/common/Breadcrumb.html.twig' with {
-            items: [
-                { label: 'admin.users.title'|trans, url: path('admin_user_list') },
-                { label: pageTitle }
-            ]
-    } %}
-    <div class="space-y-6 bg-white py-6 px-6" data-controller="user-editor">
-        
-        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ pageTitle }}</h1>
-        <div class="min-h-screen flex flex-col items-center px-4">
-            {% include "components/forms/UserCreateForm.html.twig" %}
+    <twig:common:breadcrumb items="{{ breadcrumbItems }}" />
+    <div class="space-y-6 bg-cream-card px-6 py-6"
+         data-controller="user-editor">
+        <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'button.createUser'|trans }}</h1>
+        <div class="flex min-h-screen flex-col items-center px-4">
+            {{ include("admin/user/_create_form.html.twig") }}
         </div>
     </div>
 {% endblock %}
+
 {% block javascripts %}
     {{ parent() }}
     <script src="{{ asset('js/CustomComponents.js') }}"></script>

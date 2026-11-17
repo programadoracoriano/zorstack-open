@@ -1,13 +1,11 @@
 {% extends "admin/base_admin.html.twig" %}
-
 {% block content %}
-    <article class="space-y-6 bg-white py-6 px-6">
-        <h1 class="text-2xl font-bold font-mono text-blue-950">{{ post.title }}</h1>
-        {% if vich_uploader_asset(post, 'imageFile') %}
-            <img src="{{ vich_uploader_asset(post, 'imageFile') | imagine_filter('web_medium') }}" alt="{{ post.title }}" />
+    <article class="space-y-6 bg-white px-6 py-6">
+        <h1 class="font-mono text-2xl font-bold text-blue-950">{{ post.title }}</h1>
+        {% if vich_uploader_asset(post, "imageFile") %}
+            <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('web_medium') }}"
+                 alt="{{ post.title }}" />
         {% endif %}
-        <div class="text-black">
-            {{ post.body | HtmlFilter('web_medium') }}
-        </div>
+        <div class="text-black">{{ post.body|HtmlFilter("web_medium") }}</div>
     </article>
 {% endblock %}

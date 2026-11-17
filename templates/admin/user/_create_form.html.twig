@@ -1,0 +1,95 @@
+{% form_theme form 'components/forms/input_theme.html.twig' %}
+<div class="w-full bg-cream-card min-h-screen py-6 sm:py-12">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-5xl">
+        <!-- Card Container -->
+        <div class="bg-cream-card rounded-lg shadow-lg shadow-cream-subtle overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-rose-700 to-rose-900 px-6 sm:px-8 py-6 sm:py-8">
+                <h1 class="text-2xl sm:text-3xl font-bold text-cream">{{ 'button.createUser'|trans }}</h1>
+                <p class="text-cream text-sm mt-1">{{ 'admin.users.createDescription'|trans }}</p>
+            </div>
+            <!-- Form Content -->
+            <div class="px-6 sm:px-8 py-8 sm:py-10">
+                {{ form_start(form, {attr: { class: 'space-y-8' }}) }}
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Main Content Area -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Email -->
+                            <div class="form-group">
+                                {{ form_label(form.email, 'label.singular.email'|trans) }}
+                                {{ form_widget(form.email, {attr: { placeholder: 'form.placeholder.email'|trans }}) }}
+                                {{ form_errors(form.email) }}
+                            </div>
+                            <!-- Password Group -->
+                            <div class="bg-cream-card p-6 rounded-lg border border-cream-border space-y-6">
+                                <h3 class="text-lg font-semibold text-stone-900 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    {{ 'label.singular.security'|trans }}
+                                </h3>
+                                <div class="form-group">
+                                    {{ form_label(form.password.first, 'label.singular.password'|trans) }}
+                                    {{ form_widget(form.password.first, {attr: {placeholder: 'form.placeholder.password'|trans }}) }}
+                                    {{ form_errors(form.password.first) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(form.password.second, 'label.singular.repeatPassword'|trans) }}
+                                    {{ form_widget(form.password.second, {attr: {placeholder: 'form.placeholder.repeatPassword'|trans }}) }}
+                                    {{ form_errors(form.password.second) }}
+                                </div>
+                            </div>
+                            <!-- User Information Group -->
+                            <div class="bg-cream-card p-6 rounded-lg border border-cream-border space-y-6">
+                                <h3 class="text-lg font-semibold text-stone-900 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    {{ 'label.singular.personalInformation'|trans }}
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        {{ form_label(form.firstName, 'label.singular.firstName'|trans) }}
+                                        {{ form_widget(form.firstName, {attr: {placeholder: 'form.placeholder.firstName'|trans }}) }}
+                                        {{ form_errors(form.firstName) }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form_label(form.lastName, 'label.singular.lastName'|trans) }}
+                                        {{ form_widget(form.lastName, {attr: {placeholder: 'form.placeholder.lastName'|trans }}) }}
+                                        {{ form_errors(form.lastName) }}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(form.username, 'label.singular.username'|trans) }}
+                                    {{ form_widget(form.username, {attr: {placeholder: 'form.placeholder.username'|trans }}) }}
+                                    {{ form_errors(form.username) }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Sidebar: Role Selection -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-cream-card border-l-4 border-cream-border p-6 rounded-lg h-fit sticky top-6">
+                                <h3 class="text-lg font-semibold text-stone-900 mb-6 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                                    </svg>
+                                    {{ 'label.singular.role'|trans }}
+                                </h3>
+                                <div class="form-group">
+                                    {{ form_label(form.role, 'label.singular.role'|trans) }}
+                                    {{ form_widget(form.role, {attr: { placeholder: 'form.placeholder.role'|trans }}) }}
+                                    {{ form_errors(form.role) }}
+                                </div>
+                                <div class="mt-8 flex">
+                                    <twig:buttons:input_button text="{{ 'button.createUser'|trans }}" type="submit" icon="plus" variant="primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ form_row(form._token) }}
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>

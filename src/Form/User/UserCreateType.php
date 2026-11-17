@@ -30,10 +30,10 @@ class UserCreateType extends AbstractType
             ->add('username', TextType::class)
             ->add('role', ChoiceType::class, [
             'choices' => [
-                $this->translator->trans('admin.role.admin') => UserRoleEnum::ADMIN,
-                $this->translator->trans('admin.role.user') => UserRoleEnum::USER,
-                $this->translator->trans('admin.role.editor') => UserRoleEnum::EDITOR,
-                $this->translator->trans('admin.role.staff') => UserRoleEnum::STAFF,
+                $this->translator->trans('role.admin') => UserRoleEnum::ADMIN,
+                $this->translator->trans('role.user') => UserRoleEnum::USER,
+                $this->translator->trans('role.editor') => UserRoleEnum::EDITOR,
+                $this->translator->trans('role.staff') => UserRoleEnum::STAFF,
             ],
             ])
             ->add('email', EmailType::class, [

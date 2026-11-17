@@ -74,33 +74,32 @@ class PostTable
     }
 
     /**
-     * @return SlidingPagination<int, Post>|array<int, Post>
+     * @return SlidingPagination<int, Post>
      */
-    public function getPosts(): SlidingPagination|array
+    public function getPosts(): SlidingPagination
     {
         if (null === $this->courseId) {
             $builder = $this->postRepository->createQueryBuilder('p')->orderBy('p.id', 'DESC');
             if ('' !== trim($this->query)) {
                 $builder->andWhere('p.title LIKE :query')->setParameter('query', '%'.$this->query.'%');
             }
-
-            $pagination = $this->paginator->paginate($builder->getQuery(), max(1, $this->page), 10);
-            if (!$pagination instanceof SlidingPagination) {
-                throw new \LogicException('Expected a sliding pagination for the posts list.');
-            }
-            $pagination->setUsedRoute('admin_post_list');
-            $pagination->setParam('query', '' === $this->query ? null : $this->query);
-
-            return $pagination;
-        }
-
-        if ('' === trim($this->query)) {
-            return $this->postRepository->findBy(
+            $items = $builder->getQuery();
+        } elseif ('' === trim($this->query)) {
+            $items = $this->postRepository->findBy(
                 ['course' => $this->courseId],
                 ['position' => 'ASC', 'id' => 'ASC']
             );
+        } else {
+            $items = $this->postRepository->findBySearchQueryAndCourse($this->query, $this->courseId);
         }
 
-        return $this->postRepository->findBySearchQueryAndCourse($this->query, $this->courseId);
+        $pagination = $this->paginator->paginate($items, max(1, $this->page), 10);
+        if (!$pagination instanceof SlidingPagination) {
+            throw new \LogicException('Expected a sliding pagination for the posts list.');
+        }
+        $pagination->setUsedRoute('admin_post_list');
+        $pagination->setParam('query', '' === $this->query ? null : $this->query);
+
+        return $pagination;
     }
 }

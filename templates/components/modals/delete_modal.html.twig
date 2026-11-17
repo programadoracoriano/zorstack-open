@@ -1,0 +1,25 @@
+<dialog id="global-delete-modal"
+        class="fixed inset-0 m-auto max-h-[calc(100%-2rem)] w-11/12 max-w-sm overflow-y-auto rounded-xl p-0 shadow-2xl backdrop:bg-gray-900/50">
+    <div class="max-w-sm rounded-xl bg-white p-6">
+        <div class="mb-4 flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">{{ ux_icon('tabler:alert-triangle', {class: 'w-5 h-5'}) }}</div>
+            <div>
+                <h3 class="text-lg font-bold text-gray-900">{{ title }}</h3>
+                <p id="modal-description"
+                   data-template="{{ description|e("html_attr") }}"
+                   class="mt-1 text-sm text-gray-500"></p>
+            </div>
+        </div>
+        <form id="global-delete-form"
+              action=""
+              method="post"
+              class="mt-6 flex justify-end gap-3">
+            <input type="hidden" name="_token" id="modal-csrf-token" value="" />
+            <button type="button"
+                    onclick="document.getElementById('global-delete-modal').close()"
+                    class="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200">Cancelar</button>
+            <button type="submit"
+                    class="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700">Sim, eliminar</button>
+        </form>
+    </div>
+</dialog>

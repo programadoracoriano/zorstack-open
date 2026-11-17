@@ -1,0 +1,23 @@
+{% props
+    icon = 'eye',
+    type = 'button',
+    variant = 'primary',
+    url = null,
+    title = null
+    %}
+
+{% set variantClasses = {"primary": "btn-icon", "edit": "btn-icon-edit", "delete": "btn-icon-delete"} %}
+
+{% set classes = 'btn-icon ' ~ (variantClasses[variant] ?? variantClasses.primary) %}
+
+{% if url %}
+    <a href="{{ url }}"
+       {{ attributes.defaults({class: classes, title: title}) }}>
+        <twig:ux:icon name="mdi:{{ icon }}" class="h-4 w-4 shrink-0" />
+    </a>
+{% else %}
+    <button type="{{ type }}"
+            {{ attributes.defaults({class: classes, title: title}) }}>
+        <twig:ux:icon name="mdi:{{ icon }}" class="h-4 w-4 shrink-0" />
+    </button>
+{% endif %}

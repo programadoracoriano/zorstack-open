@@ -1,86 +1,127 @@
 #!/usr/bin/env bash
-cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-CONTAINER="web"
+readonly COMPOSE_FILE="compose.dev.yaml"
+readonly CONTAINER="web"
 
-# 2. Define ANSI Color Codes (so your echo outputs look beautiful)
-BLUE='\033[0;34m'
-GREEN='\033[0;32m'
-NC='\033[0m'
+readonly BLUE='\033[0;34m'
+readonly GREEN='\033[0;32m'
+readonly RED='\033[0;31m'
+readonly NC='\033[0m'
 
-CONTAINER="web"
+info() { echo -e "${BLUE}$*${NC}"; }
+success() { echo -e "${GREEN}$*${NC}"; }
+error() { echo -e "${RED}$*${NC}" >&2; }
 
-if [ "$1" == "make" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
-    shift
+# Run a command inside the app container.
+run() {
+    docker compose -f "$COMPOSE_FILE" exec -T "$CONTAINER" "$@"
+}
 
-    # Check if a command was actually passed (e.g., "user" or "entity")
-    if [ -z "$1" ]; then
-        echo -e "${BLUE}Usage: bash make.sh make [maker-command]${NC} (e.g., bash make.sh make user)"
+# Run a Symfony console command inside the app container.
+console() {
+    run php bin/console "$@"
+}
+
+usage() {
+    cat <<EOF
+Usage: bash make.sh <command> [arguments]
+
+Commands:
+  make <maker>      Run a maker command (e.g., make entity -> make:entity)
+  createsuperuser   Create an admin user
+  createdb          Create the database
+  cleardb           Drop the database
+  migrate           Run database migrations
+  migratetestdb     Run database migrations in the test environment
+  clear             Clear the cache (dev and test)
+  permissions       Make var/ and public/images writable by the PHP user
+  phpunit [args]    Run PHPUnit, forwarding any arguments
+  twiglint [paths]  Check Twig templates with djlint and twig-cs-fixer
+  format [paths]    Format Twig templates with djlint, then twig-cs-fixer
+  test              Run PHPStan, Doctrine schema validation, Twig lint and PHPUnit
+  help              Show this help
+EOF
+}
+
+cmd_make() {
+    if [ $# -eq 0 ]; then
+        error "Missing maker command."
+        info "Usage: bash make.sh make <maker> (e.g., bash make.sh make user)"
         exit 1
     fi
-
-    # shellcheck disable=SC2145
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console make:"$@"
-elif [ "$1" == "createsuperuser" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
+    local maker="$1"
     shift
+    console "make:${maker}" "$@"
+}
 
-    # Check if a command was actually passed (e.g., "user" or "entity")
+cmd_createsuperuser() { console app:create-admin; }
+cmd_createdb() { console doctrine:database:create; }
+cmd_cleardb() { console doctrine:database:drop --force; }
+cmd_migrate() { console doctrine:migrations:migrate; }
+cmd_migratetestdb() { console doctrine:migrations:migrate --env=test --no-interaction; }
+cmd_phpunit() { run vendor/bin/phpunit "$@"; }
 
-    # shellcheck disable=SC2145
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console app:create-admin 
-elif [ "$1" == "cleardb" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
-    shift
+cmd_twiglint() {
+    local paths=("${@:-templates}")
+    run djlint --check "${paths[@]}"
+    run vendor/bin/twig-cs-fixer lint "${paths[@]}"
+}
 
-    # Check if a command was actually passed (e.g., "user" or "entity")
+# djlint runs first: twig-cs-fixer is configured to agree with its output.
+cmd_format() {
+    local paths=("${@:-templates}")
+    run djlint --reformat --quiet "${paths[@]}"
+    run vendor/bin/twig-cs-fixer lint --fix "${paths[@]}"
+}
 
-    # shellcheck disable=SC2145
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:database:drop --force
+# php-fpm runs as www-data (uid 82), which doesn't match the host user that owns the bind mount.
+cmd_permissions() {
+    run mkdir -p public/images public/media
+    run chmod -R a+rwX var public/images public/media
+}
 
-elif [ "$1" == "createdb" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
-    shift
-    
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:database:create
+cmd_clear() {
+    console cache:clear
+    console cache:clear --env=test
+}
 
-elif [ "$1" == "migrate" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
-    shift
-    # Check if a command was actually passed (e.g., "user" or "entity")
-    echo -e "${BLUE}Usage: bash make.sh make [maker-command]${NC} (e.g., bash make.sh make user)"
-    # shellcheck disable=SC2145
-    
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate
-    
-elif [ "$1" == "clear" ]; then
-    # 'shift' removes "make" ($1) so "$@" only contains the actual symfony commands
-    shift
-    # Check if a command was actually passed (e.g., "user" or "entity")
-    echo -e "${BLUE}Usage: bash make.sh clear [clear-cache]${NC} (e.g., bash make.sh clear)"
-    # shellcheck disable=SC2145
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console cache:clear
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console cache:clear --env=test
-elif [ "$1" == "test" ]; then
-    set -e
-    echo -e "${BLUE}=== Beginning verifications ===${NC}"
-    # 1. Running PHPStan
-    echo -e "\n${BLUE}>> Executing PHPStan (Level 9)...${NC}"
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpstan analyse --memory-limit=256M
+cmd_test() {
+    info "=== Beginning verifications ==="
 
-    # 2. Validating Doctrine Schema (avoid blank breaks)
-    echo -e "\n${BLUE}>> Validating Doctrine Mapping...${NC}"
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:schema:validate --skip-sync
+    info "\n>> Executing PHPStan (Level 9)..."
+    run vendor/bin/phpstan analyse --memory-limit=256M
 
-    # 3. Unit Tests
-    echo -e "\n${BLUE}>> Executing unit tests...${NC}"
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit
-    echo -e "\n${GREEN}=== All Done! Passed! ===${NC}"
-elif [ "$1" == "phpunit" ]; then
-    shift
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" vendor/bin/phpunit "$@"
-elif [ "$1" == "migratetestdb" ]; then
-    shift
-    docker compose -f compose.dev.yaml exec -T "$CONTAINER" php bin/console doctrine:migrations:migrate --env=test --no-interaction
-fi
+    info "\n>> Validating Doctrine Mapping..."
+    console doctrine:schema:validate --skip-sync
+
+    info "\n>> Linting Twig templates..."
+    cmd_twiglint
+
+    info "\n>> Executing unit tests..."
+    run vendor/bin/phpunit
+
+    success "\n=== All Done! Passed! ==="
+}
+
+main() {
+    local command="${1:-help}"
+    [ $# -gt 0 ] && shift
+
+    case "$command" in
+        make | createsuperuser | createdb | cleardb | migrate | migratetestdb | clear | permissions | phpunit | twiglint | format | test)
+            "cmd_${command}" "$@"
+            ;;
+        help | -h | --help)
+            usage
+            ;;
+        *)
+            error "Unknown command: ${command}"
+            usage >&2
+            exit 1
+            ;;
+    esac
+}
+
+main "$@"

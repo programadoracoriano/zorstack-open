@@ -41,21 +41,17 @@ class PostController extends AbstractController
         /** @var \App\Entity\User $user */
         $user = $this->getUser();
         $courseId = $request->query->get('courseId');
-        $form = $this->createForm(PostType::class, $post);
+        $form = $this->createForm(PostType::class, $post, ['validation_groups' => ['Default', 'create']]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
-                $imageFile = $form->get('imageFile')->getData();
-                $this->postService->createPost($post, $imageFile, $user, $courseId);
-                $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessCreated'));
-                if ($courseId) {
-                    return $this->redirectToRoute('admin_courses_detail', ['id' => $courseId]);
-                }
-                return $this->redirectToRoute('admin_post_list');
-            } catch (\Exception $e) {
-                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
+            $imageFile = $form->get('imageFile')->getData();
+            $this->postService->createPost($post, $imageFile, $user, $courseId);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessCreated'));
+            if ($courseId) {
+                return $this->redirectToRoute('admin_course_details', ['id' => $courseId]);
             }
+            return $this->redirectToRoute('admin_post_list');
         }
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
@@ -73,19 +69,19 @@ class PostController extends AbstractController
     {
         /** @var \App\Entity\User $user */
         $user = $this->getUser();
+        $courseId = $request->query->get('courseId');
         $mappedPost = $this->objectMapper->map($post, $postInput);
         $form = $this->createForm(PostType::class, $mappedPost);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
-                $imageFile = $form->get('imageFile')->getData();
-                $this->postService->updatePost($post, $mappedPost, $imageFile, $user);
-                $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessUpdated'));
-                return $this->redirectToRoute('admin_post_list');
-            } catch (\Exception $e) {
-                $this->addFlash('error', $this->translator->trans('feedback.messages.errorOcurred'));
+            /** @var \Symfony\Component\HttpFoundation\File\UploadedFile|null $imageFile */
+            $imageFile = $form->get('imageFile')->getData();
+            $this->postService->updatePost($post, $mappedPost, $imageFile, $user);
+            $this->addFlash('success', $this->translator->trans('feedback.messages.postSuccessUpdated'));
+            if ($courseId) {
+                return $this->redirectToRoute('admin_course_details', ['id' => $courseId]);
             }
+            return $this->redirectToRoute('admin_post_list');
         }
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
@@ -124,7 +120,7 @@ class PostController extends AbstractController
         return $this->redirectToRoute('admin_post_list');
     }
 
-    #[Route('/admin/posts/{id}/move/{direction}', name: 'admin_post_move', methods: ['POST'])]
+    #[Route('/admin/posts/{id}/move/{direction}', name: 'admin_post_move', methods: ['POST', 'GET'])]
     #[IsGranted(AdminAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function move(Post $post, string $direction, PostService $postService): Response
     {
@@ -135,7 +131,7 @@ class PostController extends AbstractController
             return $this->redirectToRoute('admin_courses_list');
         }
 
-        return $this->redirectToRoute('admin_courses_detail', ['id' => $course->getId()]);
+        return $this->redirectToRoute('admin_course_details', ['id' => $course->getId()]);
     }
 
 

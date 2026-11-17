@@ -1,22 +1,29 @@
 <?php
 
-$ruleset = new TwigCsFixer\Ruleset\Ruleset();
+use TwigCsFixer\Config\Config;
+use TwigCsFixer\File\Finder;
+use TwigCsFixer\Rules\Literal\HashQuoteRule;
+use TwigCsFixer\Rules\Literal\SingleQuoteRule;
+use TwigCsFixer\Rules\Punctuation\PunctuationSpacingRule;
+use TwigCsFixer\Rules\Punctuation\TrailingCommaMultiLineRule;
+use TwigCsFixer\Ruleset\Ruleset;
+use TwigCsFixer\Standard\TwigCsFixer;
 
-// Carrega as regras padrão (PSR-12 / Twig)
-$ruleset->addStandard(new TwigCsFixer\Standard\TwigCsFixer());
+$ruleset = new Ruleset();
+$ruleset->addStandard(new TwigCsFixer());
 
-// Substitui a regra de indentação (por defeito usa 2 espaços)
-$ruleset->removeRule(TwigCsFixer\Rules\Whitespace\IndentRule::class);
-$ruleset->addRule(new TwigCsFixer\Rules\Whitespace\IndentRule(
-    spaceRatio: 4,      // Número de espaços por nível de indentação (ex: 2 ou 4)
-    useTab: false,      // true se quiser usar tabs em vez de espaços
-));
+// djlint owns the layout and the style of {{ }} expressions. These rules rewrite
+// them back and forth, so they are disabled to avoid fighting with djlint.
+$ruleset->removeRule(SingleQuoteRule::class);
+$ruleset->removeRule(HashQuoteRule::class);
+$ruleset->removeRule(PunctuationSpacingRule::class);
+$ruleset->removeRule(TrailingCommaMultiLineRule::class);
 
-$finder = (new TwigCsFixer\File\Finder())
+$finder = (new Finder())
     ->in(__DIR__.'/templates')
 ;
 
-$config = new TwigCsFixer\Config\Config();
+$config = new Config();
 $config->setRuleset($ruleset);
 $config->setFinder($finder);
 

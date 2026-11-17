@@ -1,32 +1,24 @@
-{% extends 'admin/base_admin.html.twig' %}
+{% extends "admin/base_admin.html.twig" %}
 {% block title %}
     {{ 'admin.posts.list'|trans }}
 {% endblock %}
+{% set breadcrumbItems = [
+    {label: 'label.plural.article'|trans, url: path('admin_post_list')},
+] %}
 {% block content %}
-    <div class="space-y-6">
-        {% include 'components/common/Breadcrumb.html.twig' with {
-            items: [
-                { label: 'Posts', url: path('admin_post_list') },
-                { label: 'admin.posts.title'|trans }
-            ]
-        } %}
+    <div class="space-y-6 py-6 px-6">
+        <twig:common:breadcrumb items="{{ breadcrumbItems }}" />
         <div class="flex flex-row justify-between">
             <div>
-                <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.posts.title'|trans }}</h1>
+                <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'label.plural.article'|trans }}</h1>
             </div>
             <div class="flex flex-col space-y-2">
-                {% include 'components/ui/standard_button.html.twig' with {
-                    text: 'admin.posts.create'|trans,
-                    url: path('admin_create_post'),
-                    variant: 'primary'
-                } %}
+                <twig:buttons:standard_button text="{{ 'button.createNewArticle'|trans }}" url="{{ path("admin_create_post") }}" variant="primary" icon="search" />
                 <twig:Inputs:SearchInput context="post" />
             </div>
         </div>
         <twig:Tables:PostTable />
     </div>
-{% endblock %}
-{% block javascripts %}
-    {{ parent() }}
-    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %} {% block javascripts %} {{ parent() }}
+<script src="{{ asset('js/CustomComponents.js') }}"></script>
 {% endblock %}
