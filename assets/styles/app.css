@@ -89,18 +89,18 @@
     }
 
     .btn-icon-edit {
-        @apply btn-icon bg-stone-700 text-cream hover:bg-stone-900 focus:ring-stone-900;
+        @apply bg-stone-700 text-cream hover:bg-stone-900 focus:ring-stone-900;
     }
 
     .btn-icon-delete {
-        @apply btn-icon bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 cursor-pointer;
+        @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 cursor-pointer;
     }
 
     .btn-primary {
         @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-1 focus:outline-none cursor-pointer bg-rose-700 text-cream hover:bg-rose-900 focus:ring-rose-900;
     }
 
-    .btn-primary {
+    .btn-secondary {
          @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-1 focus:outline-none cursor-pointer;
     }
 }
