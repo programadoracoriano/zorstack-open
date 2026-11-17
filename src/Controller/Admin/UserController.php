@@ -38,7 +38,7 @@ class UserController extends AbstractController
         return $this->render('admin/user/list.html.twig');
     }
 
-    #[Route('/admin/users/create', name: 'admin_create_user')]
+    #[Route('/admin/users/create', name: 'admin_user_create')]
     #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function create(Request $request): Response
     {
@@ -65,7 +65,7 @@ class UserController extends AbstractController
         ], new Response(status: $status));
     }
 
-    #[Route('/admin/users/{id}/edit', name: 'admin_edit_user')]
+    #[Route('/admin/users/{id}/edit', name: 'admin_user_edit')]
     #[IsGranted(AdminAuthVoter::VIEW_ADMIN_ONLY, message: 'admin.common.noPermissions')]
     public function edit(Request $request, UserProfile $userProfile): Response
     {
@@ -89,7 +89,7 @@ class UserController extends AbstractController
         : Response::HTTP_OK;
         return $this->render('admin/user/edit.html.twig', [
             'form' => $form,
-            'isCreate' => false,
+            'user' => $userProfile,
         ], new Response(status: $status));
     }
 

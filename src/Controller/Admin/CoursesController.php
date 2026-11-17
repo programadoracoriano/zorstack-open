@@ -58,7 +58,7 @@ final class CoursesController extends AbstractController
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
         : Response::HTTP_OK;
-        return $this->render('admin/course/create.html.twig', [
+        return $this->render('admin/course/create_edit.html.twig', [
             'controller_name' => 'CoursesController',
             'form' => $form,
             'isCreate' => true
@@ -80,9 +80,10 @@ final class CoursesController extends AbstractController
         $status = $form->isSubmitted() && !$form->isValid()
         ? Response::HTTP_UNPROCESSABLE_ENTITY
         : Response::HTTP_OK;
-        return $this->render('admin/course/create.html.twig', [
+        return $this->render('admin/course/create_edit.html.twig', [
             'controller_name' => 'CoursesController',
             'form' => $form,
+            'course' => $course,
             'isCreate' => false
         ], new Response(status:$status));
     }

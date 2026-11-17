@@ -49,7 +49,7 @@ class SearchInputTest extends WebTestCase
                     'courseId' => (string) $course->getId(),
                 ],
                 'target' => null,
-                'componentName' => 'PostTable',
+                'componentName' => 'Tables:PostTable',
             ],
         ], $events);
         $this->assertStringContainsString('data-model="query"', $searchComponent->render()->toString());
@@ -77,7 +77,7 @@ class SearchInputTest extends WebTestCase
                     'query' => 'admin',
                 ],
                 'target' => null,
-                'componentName' => 'UserTable',
+                'componentName' => 'Tables:UserTable',
             ],
         ], $events);
     }

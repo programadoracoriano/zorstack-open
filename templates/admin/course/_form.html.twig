@@ -1,124 +1,83 @@
-<div class="w-full bg-gray-50 min-h-screen py-6 sm:py-12">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-5xl">
+{% form_theme form 'components/forms/input_theme.html.twig' %}
+<div class="min-h-screen w-full bg-cream-card py-6 sm:py-12">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <!-- Card Container -->
-        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="overflow-hidden rounded-lg bg-cream-card shadow-lg shadow-cream-subtle">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-purple-600 to-purple-700 px-6 sm:px-8 py-6 sm:py-8">
-                <h1 class="text-2xl sm:text-3xl font-bold text-purple-950">{{ 'admin.common.submit'|trans }} {{ 'common.course'|trans }}</h1>
-                <p class="text-purple-600 text-sm mt-1">{{ 'common.level'|trans }} and {{ 'common.category'|trans }} configuration</p>
+            <div class="bg-gradient-to-r from-rose-700 to-rose-900 px-6 py-6 sm:px-8 sm:py-8">
+                <h3 class="text-2xl font-bold text-cream sm:text-3xl">{{ 'button.createNewCourse'|trans }}</h3>
+                <p class="mt-1 text-sm text-cream">{{ 'admin.courses.createDescription'|trans }}</p>
             </div>
-
             <!-- Form Content -->
-            <div class="px-6 sm:px-8 py-8 sm:py-10">
-                {{ form_start(form, {'attr': {'enctype': 'multipart/form-data', 'novalidate': 'novalidate', 'class': 'space-y-8'}}) }}
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Main Content Area -->
-                    <div class="lg:col-span-2 space-y-6">
-                        <!-- Title -->
-                        <div class="form-group">
-                            {{ form_label(form.title, 'admin.common.title'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.title, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'Enter course title'}}) }}
-                            {% if form.title.vars.errors|length > 0 %}
-                                <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.title) }}</p>
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Slug -->
-                        <div class="form-group">
-                            {{ form_label(form.slug, 'admin.common.slug'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.slug, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'course-slug-name'}}) }}
-                            {% if form.slug.vars.errors|length > 0 %}
-                                <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.slug) }}</p>
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Category -->
-                        <div class="form-group">
-                            {{ form_label(form.category, 'common.category'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.category, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
-                            {% if form.category.vars.errors|length > 0 %}
-                                <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.category) }}</p>
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Level -->
-                        <div class="form-group">
-                            {{ form_label(form.level, 'common.level'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                            {{ form_widget(form.level, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all'}}) }}
-                            {% if form.level.vars.errors|length > 0 %}
-                                <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.level) }}</p>
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Published Status -->
-                        <div class="form-group">
-                            <div class="flex items-center gap-3">
-                                {{ form_widget(form.published, {'attr': {'class': 'w-5 h-5 text-purple-600 rounded focus:ring-2 focus:ring-purple-500'}}) }}
-                                {{ form_label(form.published, 'admin.common.published'|trans, {'label_attr': {'class': 'text-sm font-semibold text-gray-700 cursor-pointer'}}) }}
+            <div class="px-6 py-8 sm:px-8 sm:py-10">
+                {{ form_start(form, {attr: {class: 'space-y-8' }}) }}
+                    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                        <!-- Main Content Area -->
+                        <div class="space-y-6 lg:col-span-2">
+                            <!-- Title -->
+                            <div class="form-group">
+                                {{ form_label(form.title, 'label.singular.title'|trans) }}
+                                {{ form_widget(form.title, {attr: { placeholder: 'form.placeholder.title'|trans }}) }}
+                                {{ form_errors(form.title) }}
                             </div>
-                            {% if form.published.vars.errors|length > 0 %}
-                                <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                    <p class="text-sm font-medium text-red-800">{{ form_errors(form.published) }}</p>
-                                </div>
-                            {% endif %}
-                        </div>
+                            <!-- Slug -->
+                            <div class="form-group">
+                                {{ form_label(form.slug, 'label.singular.slug'|trans) }}
+                                {{ form_widget(form.slug, {attr: { placeholder: 'form.placeholder.slug'|trans }}) }}
+                                {{ form_errors(form.slug) }}
+                            </div>
+                            <!-- Category -->
+                            <div class="form-group">
+                                {{ form_label(form.category, 'label.singular.category'|trans) }}
+                                {{ form_widget(form.category, {attr: { placeholder: 'form.placeholder.category'|trans }}) }} {% if form.category.vars.errors|length > 0 %}
+                                {{ form_errors(form.category) }}
+                {% endif %}
+            </div>
+            <!-- Level -->
+            <div class="form-group">
+                {{ form_label(form.level, 'label.singular.level'|trans) }}
+                {{ form_widget(form.level, {attr: { placeholder: 'form.placeholder.level'|trans }}) }}
+                {{ form_errors(form.level) }}
+            </div>
+            <!-- Published Status -->
+            <div class="form-group">
+                <div class="flex items-center gap-3">
+                    {{ form_widget(form.published) }} {{ form_label(form.published, 'label.singular.published'|trans, {label_attr: {class: 'text-sm font-semibold text-gray-700 cursor-pointer' }}) }}
+                </div>
+                {{ form_errors(form.published) }}
+            </div>
+        </div>
+        <!-- Sidebar: SEO Optimization -->
+        <div class="lg:col-span-1">
+            <div class="sticky top-6 h-fit rounded-lg border border-cream-border bg-gradient-to-br from-cream-card to-cream-subtle p-6">
+                <h3 class="mb-6 flex items-center gap-2 text-lg font-semibold text-gray-800">
+                    <svg class="h-5 w-5 text-rose-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    {{ 'label.singular.seoOptimization'|trans }}
+                </h3>
+                <div class="space-y-6">
+                    <div class="form-group">
+                        {{ form_label(form.metaTitle, 'label.singular.metaTitle'|trans) }}
+                        {{ form_widget(form.metaTitle, {attr: { placeholder: 'form.placeholder.metaTitle'|trans }}) }}
+                        {{ form_errors(form.metaTitle) }}
                     </div>
-
-                    <!-- Sidebar: SEO Optimization -->
-                    <div class="lg:col-span-1">
-                        <div class="bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 p-6 rounded-lg h-fit sticky top-6">
-                            <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center gap-2">
-                                <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                SEO Optimization
-                            </h3>
-
-                            <div class="space-y-6">
-                                <!-- Meta Title -->
-                                <div class="form-group">
-                                    {{ form_label(form.metaTitle, 'admin.common.metaTitle'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                                    {{ form_widget(form.metaTitle, {'attr': {'class': 'w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'placeholder': 'Page title for search engines'}}) }}
-                                    {% if form.metaTitle.vars.errors|length > 0 %}
-                                        <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                            <p class="text-sm font-medium text-red-800">{{ form_errors(form.metaTitle) }}</p>
-                                        </div>
-                                    {% endif %}
-                                </div>
-
-                                <!-- Meta Description -->
-                                <div class="form-group">
-                                    {{ form_label(form.metaDescription, 'admin.common.metaDescription'|trans, {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
-                                    {{ form_widget(form.metaDescription, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all', 'rows': '4', 'placeholder': 'Brief description for search results'}}) }}
-                                    {% if form.metaDescription.vars.errors|length > 0 %}
-                                        <div class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                            <p class="text-sm font-medium text-red-800">{{ form_errors(form.metaDescription) }}</p>
-                                        </div>
-                                    {% endif %}
-                                </div>
-                            </div>
-
-                            <!-- Submit Button -->
-                            <div class="mt-8">
-                                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 active:bg-purple-800 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                    {{ 'admin.common.submit'|trans }}
-                                </button>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        {{ form_label(form.metaDescription, 'label.singular.metaDescription'|trans) }}
+                        {{ form_widget(form.metaDescription, {attr: { rows: '4', placeholder: 'form.placeholder.metaDescription'|trans }}) }}
+                        {{ form_errors(form.metaDescription) }}
                     </div>
                 </div>
 
-                {{ form_row(form._token) }}
-                {{ form_end(form) }}
+                <div class="mt-8">
+                    <twig:buttons:input_button text="{{ isCreate ? 'button.createCourse'|trans : 'button.editCourse'|trans }}" type="submit" variant="primary_full_width" icon="plus" />
+                </div>
             </div>
         </div>
     </div>
+    {{ form_row(form._token) }}
+{{ form_end(form) }}
+</div>
+</div>
+</div>
 </div>

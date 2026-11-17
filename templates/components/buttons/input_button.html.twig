@@ -1,0 +1,26 @@
+{% set variant = variant|default('secondary') %}
+{% set type = type|default('button') %}
+{% set icon = icon|default('plus') %}
+{% set baseClasses = "text-cream px-4 py-2 text-sm font-mono rounded border transition-colors inline-flex items-center justify-center shadow-sm cursor-pointer" %} {% set variantClasses = {
+     "primary": "flex-1 bg-rose-700 hover:bg-rose-900 active:bg-rose-900 text-cream font-semibold py-3 px-4 rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2 shadow-md hover:shadow-lg shadow-cream-subtle",
+     "secondary": "flex-1 bg-stone-700 hover:bg-stone-900 text-cream border-cream-border rounded-lg font-semibold py-3 px-4 rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2 shadow-md hover:shadow-lg shadow-cream-subtle",
+     "primary_full_width": "w-full bg-rose-700 hover:bg-rose-900 active:bg-rose-900 text-cream font-semibold py-3 px-4 rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2 shadow-md hover:shadow-lg shadow-cream-subtle"
+ } %}
+{% set classes = baseClasses ~ ' ' ~ variantClasses[variant] ?? variantClasses['primary'] %}
+{% if url is defined and url %}
+    <a href="{{ url }}" class="{{ classes }}">
+        {% if icon == "plus" %}
+            <twig:ux:icon name="mdi:add" class="h-4 w-4 shrink-0" />
+        {% elseif icon == 'cancel' %}
+            <twig:ux:icon name="mdi:cancel" class="h-4 w-4 shrink-0" />
+        {% endif %} {{ text|trans }}
+    </a>
+{% else %}
+    <button type="{{ type }}" class="{{ classes }}">
+        {% if icon == "plus" %}
+            <twig:ux:icon name="mdi:add" class="h-4 w-4 shrink-0" />
+        {% elseif icon == 'cancel' %}
+            <twig:ux:icon name="mdi:cancel" class="h-4 w-4 shrink-0" />
+        {% endif %} {{ text|trans }}
+    </button>
+{% endif %}

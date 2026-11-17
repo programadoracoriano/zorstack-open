@@ -13,7 +13,8 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
     entityClass: Post::class,
     fields: ['slug'],
     errorPath: 'slug',
-    message: 'post.slug.unique'
+    message: 'post.slug.unique',
+    groups: ['create']
 )]
 #[Vich\Uploadable]
 class PostInput

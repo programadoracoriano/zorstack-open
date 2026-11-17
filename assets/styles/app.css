@@ -1,5 +1,106 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-body {
-  background-color: 'none';
+@theme {
+    --color-cream: #faf7f2;
+    --color-cream-card: #fffdf9;
+    --color-cream-subtle: #f2ece1;
+    --color-cream-border: #e6dfd3;
+    --color-ink: #1c1917;
+    --color-ink-muted: #57534e;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+    }
+
+    p {
+        color: var(--color-ink);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--color-ink);
+    }
+
+    select {
+        appearance: base-select;
+    }
+
+    select::picker(select) {
+        appearance: base-select;
+        background-color: var(--color-cream-card);
+        border: 1px solid var(--color-cream-border);
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 15px -3px rgb(28 25 23 / 0.1);
+        padding: 0.25rem;
+    }
+
+    select option {
+        background-color: var(--color-cream-card);
+        color: var(--color-ink);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    select option:hover,
+    select option:focus {
+        background-color: var(--color-cream-subtle);
+    }
+
+    select option:checked {
+        background-color: var(--color-rose-700);
+        color: #ffffff;
+    }
+}
+
+@layer components {
+    .admin-table-wrapper {
+        @apply overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-lg;
+    }
+
+    .admin-table {
+        @apply w-full text-left text-sm text-gray-700;
+    }
+
+    .admin-table thead {
+        @apply text-cream bg-gradient-to-r from-rose-700 to-rose-900 text-xs font-semibold tracking-wider uppercase;
+    }
+
+    .admin-table th {
+        @apply px-6 py-4;
+    }
+
+    .admin-table tbody {
+        @apply divide-y divide-gray-200;
+    }
+
+    .admin-table tbody tr {
+        @apply transition-colors even:bg-rose-50/30 hover:bg-rose-50/50;
+    }
+
+    .admin-table td {
+        @apply px-6 py-4;
+    }
+
+    .btn-icon-edit {
+        @apply bg-stone-700 text-cream hover:bg-stone-900 focus:ring-stone-900;
+    }
+
+    .btn-icon-delete {
+        @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 cursor-pointer;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-1 focus:outline-none cursor-pointer bg-rose-700 text-cream hover:bg-rose-900 focus:ring-rose-900;
+    }
+
+    .btn-secondary {
+         @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-1 focus:outline-none cursor-pointer;
+    }
 }

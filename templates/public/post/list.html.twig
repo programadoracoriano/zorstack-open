@@ -1,20 +1,18 @@
-{% extends 'base.html.twig' %}
-
+{% extends "base.html.twig" %}
 {% block body %}
-<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <!-- Header Section -->
-        <div class="mb-12">
-            <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-                {{ 'public.articles.title'|trans({'default': 'Articles & Insights'}) }}
-            </h1>
-            <p class="text-lg text-gray-600 max-w-2xl">
-                {{ 'public.articles.description'|trans({'default': 'Explore our collection of articles and stay updated with fresh insights'}) }}
-            </p>
+    <div class="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="mb-12">
+                <h1 class="mb-4 text-4xl font-bold text-gray-900 sm:text-5xl">{{ 'public.articles.title'|trans({"default": "Articles & Insights"}) }}</h1>
+                <p class="max-w-2xl text-lg text-gray-600">
+                    {{ 'public.articles.description'|trans({
+                        "default": "Explore our collection of articles and stay updated with fresh insights"
+                    }) }}
+                </p>
+            </div>
+            <!-- Article List Live Component -->
+            <twig:Lists:ArticleList />
         </div>
-
-        <!-- Article List Live Component -->
-        <twig:Lists:ArticleList />
     </div>
-</div>
 {% endblock %}

@@ -1,0 +1,27 @@
+{% use 'form_div_layout.html.twig' %}
+{# Standard styling for all form labels #}
+{% block form_label -%}
+    {% set label_attr = label_attr|merge({
+            class: (label_attr.class|default('') ~ ' block text-sm font-semibold text-stone-700 mb-2')|trim,
+        }) %}
+    {{- parent() -}}
+{%- endblock form_label %}
+{# Standard styling for all form widgets #}
+{% block widget_attributes -%}
+    {% set attr = attr|merge({
+            class: (attr.class|default('') ~ ' w-full px-4 py-2.5 border border-cream-border bg-cream rounded-lg text-stone-700 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent transition-all')|trim,
+        }) %}
+    {{- parent() -}}
+{%- endblock widget_attributes %}
+{# Automatically renders your error component whenever you call form_errors() #}
+{% block form_errors -%}
+    {% if errors|length > 0 -%}
+        <twig:feedback:errors errors="{{ errors }}" />
+    {%- endif %}
+{%- endblock form_errors %}
+{% block checkbox_widget -%}
+    {% set attr = attr|merge({
+            class: (attr.class|default('') ~ ' mt-0.5 h-4 w-4 rounded border-cream-border bg-cream text-rose-700 focus:ring-2 focus:ring-stone-900 transition-all cursor-pointer')|trim,
+        }) %}
+    {{- parent() -}}
+{%- endblock checkbox_widget %}

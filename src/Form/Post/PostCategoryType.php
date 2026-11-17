@@ -41,6 +41,7 @@ class PostCategoryType extends AbstractType
 
                     return $qb->orderBy('c.name', 'ASC');
                 },
+                'choice_attr' => fn () => ['class' => 'bg-cream-card text-ink checked:bg-rose-700 checked:text-white'],
             ]);
         ;
     }

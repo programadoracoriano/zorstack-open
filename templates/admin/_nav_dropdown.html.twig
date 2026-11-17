@@ -1,0 +1,36 @@
+{# templates/admin/components/_nav_dropdown.html.twig #} {% set isActive = keyword in app.request.pathinfo %}
+<div x-data="{ open: {{ isActive ? 'true' : 'false' }} }"
+     class="space-y-1">
+    <!-- Main Toggle Button -->
+    <button @click="open = !open"
+            class="flex w-full items-center justify-between rounded px-3 py-2 text-sm transition-colors {{
+        isActive
+            ? 'bg-cream-subtle font-medium text-stone-700'
+            : 'text-stone-900 hover:bg-cream-subtle hover:text-stone-700'
+        }}">
+        <span>{{ title|trans }}</span>
+        <svg :class="open ? 'rotate-90' : ''"
+             class="h-4 w-4 transition-transform duration-200"
+             fill="none"
+             stroke="currentColor"
+             viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    <!-- Submenu Links -->
+    <ul x-show="open"
+        x-transition.origin.top
+        class="mt-1 space-y-1 border-l border-blue-200 pl-4 text-sm">
+        {% for link in links %}
+            {% set isRouteActive = app.request.attributes.get('_route') == link.route %}
+            <li>
+                <a href="{{ path(link.route) }}"
+                   class="block rounded px-3 py-1.5 {{
+                    isRouteActive
+                        ? 'text-stone-900 bg-cream-subtle font-semibold'
+                        : 'text-stone-900 hover:bg-cream-subtle hover:text-stone-700'
+                    }}">{{ link.label|trans }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

@@ -1,224 +1,187 @@
-{% extends 'base.html.twig' %}
-
-{% block meta %}
-    {{ meta_tags(title: 'public.home.welcomeTitle'|trans, description: 'public.home.welcomeDescription'|trans) }}
-{% endblock %}
-
-{% block body %}
+{% extends "base.html.twig" %} {% block meta %} {{ meta_tags(title: 'public.home.welcomeTitle'|trans, description: 'public.home.welcomeDescription'|trans) }} {% endblock %} {% block body %}
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-20 sm:py-28 overflow-hidden">
+<section class="relative overflow-hidden bg-gradient-to-br from-stone-900 via-rose-900 to-stone-900 py-20 text-white sm:py-28">
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        <div class="animate-blob absolute top-0 left-0 h-96 w-96 rounded-full bg-rose-700 mix-blend-multiply blur-3xl filter">
+        </div>
+        <div class="animate-blob animation-delay-2000 absolute top-0 right-0 h-96 w-96 rounded-full bg-cream mix-blend-multiply blur-3xl filter">
+        </div>
+        <div class="animate-blob animation-delay-4000 absolute bottom-0 left-1/2 h-96 w-96 rounded-full bg-cream-subtle mix-blend-multiply blur-3xl filter">
+        </div>
     </div>
-
     <!-- Content -->
-    <div class="relative mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div class="text-center mb-12">
-            <div class="inline-block mb-6">
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-medium">
-                    {{ ux_icon('tabler:sparkles', {class: 'w-4 h-4'}) }}
-                    {{ 'public.home.newContent'|trans({default: 'Fresh Content Every Week'}) }}
-                </span>
-            </div>
-
-            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black mb-6 leading-tight">
-                {{ 'public.home.welcomeTitle'|trans({default: 'Welcome to Zorstack'}) }}
-            </h1>
-
-            <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-                {{ 'public.home.welcomeSubtitle'|trans({default: 'Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey'}) }}
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 text-center">
+            <h1 class="mb-6 text-cream text-5xl leading-tight font-black sm:text-6xl lg:text-7xl">{{ 'public.home.welcomeTitle'|trans({"default": "Welcome to Zorstack"}) }}</h1>
+            <p class="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-cream sm:text-2xl">
+                {{ 'public.home.welcomeSubtitle'|trans({
+                    "default": "Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey"
+                }) }}
             </p>
-
             <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="{{ path('public_learn') }}"
-                   class="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold rounded-lg hover:shadow-2xl hover:shadow-blue-600/50 transition-all transform hover:scale-105">
-                    {{ ux_icon('tabler:book', {class: 'w-5 h-5 inline mr-2'}) }}
-                    {{ 'public.home.exploreCourses'|trans({default: 'Explore Courses'}) }}
-                </a>
-                <a href="{{ path('public_article_list') }}"
-                   class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-bold rounded-lg hover:bg-white/20 transition-all">
-                    {{ ux_icon('tabler:article', {class: 'w-5 h-5 inline mr-2'}) }}
-                    {{ 'public.home.readArticles'|trans({default: 'Read Articles'}) }}
-                </a>
+            <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <a href="{{ path("public_learn") }}"
+                   class="transform rounded-lg bg-gradient-to-r from-stone-700 to-stone-900 px-8 py-4 font-bold text-cream transition-all hover:scale-105 hover:shadow-2xl hover:shadow-cream-subtle"> {{ ux_icon('tabler:book', {class: 'w-5 h-5 inline mr-2'}) }} {{ 'public.home.exploreCourses'|trans({"default": "Explore Courses"}) }} </a>
+                <a href="{{ path("public_article_list") }}"
+                   class="rounded-lg border border-cream/20 bg-rose-900/10 px-8 py-4 font-bold text-cream backdrop-blur-sm transition-all hover:bg-rose-700/20"> {{ ux_icon('tabler:article', {class: 'w-5 h-5 inline mr-2'}) }} {{ 'public.home.readArticles'|trans({"default": "Read Articles"}) }} </a>
             </div>
         </div>
-
         <!-- Stats Bar -->
-        <div class="grid grid-cols-3 gap-8 mt-16 pt-12 border-t border-white/10">
+        <div class="mt-16 grid grid-cols-3 gap-8 border-t border-white/10 pt-12">
             <div class="text-center">
-                <div class="text-4xl font-bold text-blue-400 mb-2">{{ latestCourses|length }}+</div>
-                <div class="text-gray-300">{{ 'public.home.courses'|trans({default: 'Courses'}) }}</div>
+                <div class="mb-2 text-4xl font-bold text-cream">{{ latestCourses|length }}+</div>
+                <div class="text-gray-300">{{ 'public.home.courses'|trans({"default": "Courses"}) }}</div>
             </div>
             <div class="text-center">
-                <div class="text-4xl font-bold text-cyan-400 mb-2">{{ latestPosts|length }}+</div>
-                <div class="text-gray-300">{{ 'public.home.articles'|trans({default: 'Articles'}) }}</div>
+                <div class="mb-2 text-4xl font-bold text-cream">{{ latestPosts|length }}+</div>
+                <div class="text-gray-300">{{ 'public.home.articles'|trans({"default": "Articles"}) }}</div>
             </div>
             <div class="text-center">
-                <div class="text-4xl font-bold text-blue-300 mb-2">∞</div>
-                <div class="text-gray-300">{{ 'public.home.knowledge'|trans({default: 'Knowledge'}) }}</div>
+                <div class="mb-2 text-4xl font-bold text-cream">∞</div>
+                <div class="text-gray-300">{{ 'public.home.knowledge'|trans({"default": "Knowledge"}) }}</div>
             </div>
         </div>
     </div>
 </section>
-
 <!-- Latest Courses Section -->
-<section class="py-16 sm:py-20 bg-white">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div class="flex items-center justify-between mb-12">
+<section class="bg-cream py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 flex items-center justify-between">
             <div>
-                <h2 class="text-4xl font-bold text-gray-900 mb-2">{{ 'public.home.latestCourses'|trans({default: 'Latest Courses'}) }}</h2>
-                <p class="text-gray-600">{{ 'public.home.expandYourSkills'|trans({default: 'Expand your skills with our newest learning paths'}) }}</p>
+                <h2 class="mb-2 text-4xl font-bold text-stone-900">{{ 'public.home.latestCourses'|trans({"default": "Latest Courses"}) }}</h2>
+                <p class="text-stone-700">{{ 'public.home.expandYourSkills'|trans({"default": "Expand your skills with our newest learning paths"}) }}</p>
             </div>
-            <a href="{{ path('public_learn') }}"
-               class="hidden sm:inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
-                {{ 'public.home.viewAll'|trans({default: 'View All'}) }}
-                {{ ux_icon('tabler:arrow-right', {class: 'w-5 h-5 ml-2'}) }}
-            </a>
+            <a href="{{ path("public_learn") }}"
+               class="hidden items-center rounded-lg bg-rose-700 px-6 py-3 font-semibold text-cream transition-colors hover:bg-rose-900 sm:inline-flex"> {{ 'public.home.viewAll'|trans({"default": "View All"}) }} {{ ux_icon('tabler:arrow-right', {class: 'w-5 h-5 ml-2'}) }} </a>
         </div>
-
-        {% if latestCourses|length > 0 %}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% if (latestCourses|length) > 0 %}
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {% for course in latestCourses %}
                     {{ include('public/course/_course_card.html.twig', {course: course}) }}
                 {% endfor %}
             </div>
-
             <div class="mt-12 sm:hidden">
-                <a href="{{ path('public_learn') }}"
-                   class="block w-full text-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
-                    {{ 'public.home.viewAllCourses'|trans({default: 'View All Courses'}) }}
-                </a>
+                <a href="{{ path("public_learn") }}"
+                   class="block w-full rounded-lg bg-rose-700 px-6 py-3 text-center font-semibold text-cream transition-colors hover:bg-rose-900"> {{ 'public.home.viewAllCourses'|trans({"default": "View All Courses"}) }} </a>
             </div>
         {% else %}
-            <div class="text-center py-16">
-                <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            <div class="py-16 text-center">
+                <svg class="mx-auto mb-4 h-12 w-12 text-gray-400"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+                    </path>
                 </svg>
-                <p class="text-gray-600">{{ 'public.home.noCoursesYet'|trans({default: 'No courses available yet'}) }}</p>
+                <p class="text-gray-600">{{ 'public.home.noCoursesYet'|trans({"default": "No courses available yet"}) }}</p>
             </div>
         {% endif %}
     </div>
 </section>
-
 <!-- Latest Posts Section -->
-<section class="py-16 sm:py-20 bg-gray-50">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div class="flex items-center justify-between mb-12">
+<section class="bg-cream-subtle py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 flex items-center justify-between">
             <div>
-                <h2 class="text-4xl font-bold text-gray-900 mb-2">{{ 'public.home.latestArticles'|trans({default: 'Latest Articles'}) }}</h2>
-                <p class="text-gray-600">{{ 'public.home.stayUpdated'|trans({default: 'Stay updated with fresh insights and tips'}) }}</p>
+                <h2 class="mb-2 text-4xl font-bold text-stone-900">{{ 'public.home.latestArticles'|trans({"default": "Latest Articles"}) }}</h2>
+                <p class="text-stone-700">{{ 'public.home.stayUpdated'|trans({"default": "Stay updated with fresh insights and tips"}) }}</p>
             </div>
-            <a href="{{ path('public_article_list') }}"
-               class="hidden sm:inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
-                {{ 'public.home.viewAll'|trans({default: 'View All'}) }}
-                {{ ux_icon('tabler:arrow-right', {class: 'w-5 h-5 ml-2'}) }}
-            </a>
+            <a href="{{ path("public_article_list") }}"
+               class="hidden items-center rounded-lg bg-rose-700 px-6 py-3 font-semibold text-cream transition-colors hover:bg-rose-900 sm:inline-flex"> {{ 'public.home.viewAll'|trans({"default": "View All"}) }} {{ ux_icon('tabler:arrow-right', {class: 'w-5 h-5 ml-2'}) }} </a>
         </div>
-
-        {% if latestPosts|length > 0 %}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% if (latestPosts|length) > 0 %}
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {% for post in latestPosts %}
-                    <article class="flex flex-col h-full bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-200 overflow-hidden group">
+                    <article class="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-xl">
                         <!-- Image -->
-                        <div class="relative w-full h-48 bg-gradient-to-br from-blue-600 to-blue-700 overflow-hidden shrink-0">
+                        <div class="relative h-48 w-full shrink-0 overflow-hidden bg-gradient-to-br from-blue-600 to-blue-700">
                             {% if post.imageName %}
                                 <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('home_card') }}"
                                      alt="{{ post.title }}"
-                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110" />
                             {% else %}
-                                <div class="w-full h-full flex items-center justify-center">
-                                    {{ ux_icon('tabler:image-off', {class: 'w-12 h-12 text-blue-300'}) }}
-                                </div>
+                                <div class="flex h-full w-full items-center justify-center">{{ ux_icon('tabler:image-off', {class: 'w-12 h-12 text-blue-300'}) }}</div>
                             {% endif %}
-
                             <!-- Overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            </div>
                         </div>
-
                         <!-- Body -->
-                        <div class="p-6 flex flex-col flex-1">
+                        <div class="flex flex-1 flex-col p-6">
                             <!-- Meta -->
                             {% if post.category %}
-                                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full mb-3 w-fit">
-                                    {{ post.category.name }}
-                                </span>
+                                <span class="mb-3 inline-block w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800"> {{ post.category.name }} </span>
                             {% endif %}
-
-                            <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
-                                {{ post.title }}
-                            </h3>
-
+                            <h3 class="mb-2 line-clamp-2 text-lg font-bold text-gray-900">{{ post.title }}</h3>
                             {% if post.metaDescription %}
-                                <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-grow">
-                                    {{ post.metaDescription }}
-                                </p>
+                                <p class="mb-4 line-clamp-2 flex-grow text-sm text-gray-600">{{ post.metaDescription }}</p>
                             {% endif %}
-
                             <!-- Date -->
-                            <div class="flex items-center text-xs text-gray-500 mb-4 pt-4 mt-auto border-t border-gray-200">
-                                {{ ux_icon('tabler:calendar', {class: 'w-4 h-4 mr-2'}) }}
-                                {{ post.createdAt|date('M d, Y') }}
-                            </div>
-
+                            <div class="mt-auto mb-4 flex items-center border-t border-gray-200 pt-4 text-xs text-gray-500">{{ ux_icon('tabler:calendar', {class: 'w-4 h-4 mr-2'}) }} {{ post.createdAt|date("M d, Y") }}</div>
                             <!-- CTA -->
-                            <a href="{{ path('public_article_details', {slug: post.slug}) }}"
-                               class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:shadow-lg transition-all group-hover:scale-105 transform duration-200 text-sm">
-                                {{ 'public.home.readMore'|trans({default: 'Read Article'}) }}
-                                {{ ux_icon('tabler:arrow-right', {class: 'w-4 h-4 ml-2'}) }}
+                            <a href="{{
+                                    path(
+                                        'public_article_details',
+                                        {
+                                            slug: post.slug,
+                                        },
+                                    )
+                                    }}"
+                               class="inline-flex w-full transform items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 group-hover:scale-105 hover:shadow-lg">
+                                {{ 'public.home.readMore'|trans({"default": "Read Article"}) }} {{ ux_icon('tabler:arrow-right', {class: 'w-4 h-4 ml-2'}) }}
                             </a>
                         </div>
                     </article>
                 {% endfor %}
             </div>
-
             <div class="mt-12 sm:hidden">
-                <a href="{{ path('public_article_list') }}"
-                   class="block w-full text-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
-                    {{ 'public.home.viewAllArticles'|trans({default: 'View All Articles'}) }}
-                </a>
+                <a href="{{ path("public_article_list") }}"
+                   class="block w-full rounded-lg bg-blue-600 px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-700"> {{ 'public.home.viewAllArticles'|trans({"default": "View All Articles"}) }} </a>
             </div>
         {% else %}
-            <div class="text-center py-16">
-                <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            <div class="py-16 text-center">
+                <svg class="mx-auto mb-4 h-12 w-12 text-gray-400"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+                    </path>
                 </svg>
-                <p class="text-gray-600">{{ 'public.home.noArticlesYet'|trans({default: 'No articles available yet'}) }}</p>
+                <p class="text-gray-600">{{ 'public.home.noArticlesYet'|trans({"default": "No articles available yet"}) }}</p>
             </div>
         {% endif %}
     </div>
 </section>
-
 <!-- CTA Section -->
-<section class="py-16 sm:py-20 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
-        <h2 class="text-4xl sm:text-5xl font-bold mb-6">
-            {{ 'public.home.ctaTitle'|trans({default: 'Ready to Start Learning?'}) }}
-        </h2>
-        <p class="text-xl text-white/90 mb-8">
-            {{ 'public.home.ctaDescription'|trans({default: 'Join thousands of learners who are growing their skills with Zorstack'}) }}
+<section class="bg-gradient-to-r from-purple-600 to-blue-600 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="mb-6 text-4xl font-bold sm:text-5xl">{{ 'public.home.ctaTitle'|trans({"default": "Ready to Start Learning?"}) }}</h2>
+        <p class="mb-8 text-xl text-white/90">
+            {{ 'public.home.ctaDescription'|trans({
+                "default": "Join thousands of learners who are growing their skills with Zorstack"
+            }) }}
         </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="{{ path('public_learn') }}"
-               class="px-8 py-4 bg-white text-purple-600 font-bold rounded-lg hover:bg-gray-100 transition-colors">
-                {{ 'public.home.startLearning'|trans({default: 'Start Learning Today'}) }}
-            </a>
-            <a href="{{ path('public_article_list') }}"
-               class="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors">
-                {{ 'public.home.browseContent'|trans({default: 'Browse Content'}) }}
-            </a>
+        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="{{ path("public_learn") }}"
+               class="rounded-lg bg-white px-8 py-4 font-bold text-purple-600 transition-colors hover:bg-gray-100"> {{ 'public.home.startLearning'|trans({"default": "Start Learning Today"}) }} </a>
+            <a href="{{ path("public_article_list") }}"
+               class="rounded-lg border-2 border-white px-8 py-4 font-bold text-white transition-colors hover:bg-white/10"> {{ 'public.home.browseContent'|trans({"default": "Browse Content"}) }} </a>
         </div>
     </div>
 </section>
-
 <style>
     @keyframes blob {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        33% { transform: translate(30px, -50px) scale(1.1); }
-        66% { transform: translate(-20px, 20px) scale(0.9); }
+        0%,
+        100% {
+            transform: translate(0, 0) scale(1);
+        }
+        33% {
+            transform: translate(30px, -50px) scale(1.1);
+        }
+        66% {
+            transform: translate(-20px, 20px) scale(0.9);
+        }
     }
     .animate-blob {
         animation: blob 7s infinite;

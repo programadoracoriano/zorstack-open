@@ -27,7 +27,7 @@ class CourseTypeTest extends KernelTestCase
             array_map(static fn ($choice) => $choice->value, $view->vars['choices']),
         );
         self::assertSame(
-            ['common.beginner', 'common.intermediate', 'common.advanced'],
+            ['level.beginner', 'level.intermediate', 'level.advanced'],
             array_map(static fn ($choice) => $choice->label, $view->vars['choices']),
         );
 

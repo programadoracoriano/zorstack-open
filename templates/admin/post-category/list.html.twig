@@ -1,27 +1,14 @@
-{% extends 'admin/base_admin.html.twig' %}
-
+{% extends "admin/base_admin.html.twig" %}
+{% set breadcrumbItems = [{label: 'label.plural.category'|trans, url: path('admin_post_categories_list')}] %}
 {% block content %}
-    <div class="space-y-6">
-        {% include 'components/common/Breadcrumb.html.twig' with {
-            items: [
-                { label: 'common.categories'|trans, url: path('admin_post_categories_list') },
-            ]
-        } %}
+    <div class="space-y-6 py-6 px-6">
+        <twig:common:breadcrumb items="{{ breadcrumbItems }}" />
         <div class="flex flex-row justify-between">
-            <h1 class="text-2xl font-bold font-mono text-blue-950">{{ 'admin.categories.title'|trans }}</h1>
-            {% include 'components/ui/standard_button.html.twig' with {
-                text: 'admin.categories.create'|trans,
-                url: path('admin_post_categories_create'),
-                variant: 'primary'
-            } %}
+            <h1 class="font-mono text-2xl font-bold text-stone-900">{{ 'label.plural.category'|trans }}</h1>
+            <twig:buttons:standard_button text="{{ 'button.createNewCategory'|trans }}" url="{{ path("admin_post_categories_create") }}" />
         </div>
-        {% include "admin/post-category/_table.html.twig" %}
-        <div class="flex justify-center mt-6">
-            {{ knp_pagination_render(categories, '@KnpPaginator/Pagination/tailwindcss_pagination.html.twig') }}
-        </div>
+        {{ include("admin/post-category/_table.html.twig") }}
     </div>
-{% endblock %}
-{% block javascripts %}
-    {{ parent() }}
-    <script src="{{ asset('js/CustomComponents.js') }}"></script>
+{% endblock %} {% block javascripts %} {{ parent() }}
+<script src="{{ asset('js/CustomComponents.js') }}"></script>
 {% endblock %}
