@@ -134,9 +134,14 @@ public:
     post:
         backToArticles: "All Articles"
         backToCourse: "Back to course"
+        breadcrumb: "Breadcrumb"
+        category: "Category"
+        course: "Course"
         minRead: "%count% min read"
+        postNavigation: "Post navigation"
         previousLesson: "Previous lesson"
         nextLesson: "Next lesson"
+        readTime: "Read time"
     contact:
         title: "Contact Us"
         badge: "Get in Touch"
