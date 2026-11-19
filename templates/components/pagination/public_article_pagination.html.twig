@@ -1,0 +1,54 @@
+{% if pageCount > 1 %}
+    <nav class="inline-flex items-center overflow-hidden rounded-lg border border-cream-border bg-cream-card shadow-sm"
+         aria-label="{{ 'public.articles.pagination'|trans({'default': 'Article pagination'}) }}">
+        {% if first is defined and current != first %}
+            <a href="{{ path(route, knp_pagination_query(query, first, options)) }}"
+               rel="first"
+               class="inline-flex h-10 items-center border-r border-cream-border px-3 text-sm font-bold text-stone-700 transition-colors hover:bg-cream-subtle hover:text-rose-900"
+               aria-label="{{ 'public.articles.firstPage'|trans({'default': 'First page'}) }}">
+                &laquo;
+            </a>
+        {% endif %}
+
+        {% if previous is defined %}
+            <a href="{{ path(route, knp_pagination_query(query, previous, options)) }}"
+               rel="prev"
+               class="inline-flex h-10 items-center border-r border-cream-border px-3 text-sm font-bold text-stone-700 transition-colors hover:bg-cream-subtle hover:text-rose-900"
+               aria-label="{{ 'public.articles.previousPage'|trans({'default': 'Previous page'}) }}">
+                &lsaquo;
+            </a>
+        {% endif %}
+
+        {% for page in pagesInRange %}
+            {% if page != current %}
+                <a href="{{ path(route, knp_pagination_query(query, page, options)) }}"
+                   class="inline-flex h-10 min-w-10 items-center justify-center border-r border-cream-border px-3 text-sm font-bold text-stone-700 transition-colors hover:bg-cream-subtle hover:text-rose-900">
+                    {{ page }}
+                </a>
+            {% else %}
+                <span class="inline-flex h-10 min-w-10 items-center justify-center border-r border-cream-border bg-rose-900 px-3 text-sm font-bold text-cream"
+                      aria-current="page">
+                    {{ page }}
+                </span>
+            {% endif %}
+        {% endfor %}
+
+        {% if next is defined %}
+            <a href="{{ path(route, knp_pagination_query(query, next, options)) }}"
+               rel="next"
+               class="inline-flex h-10 items-center border-r border-cream-border px-3 text-sm font-bold text-stone-700 transition-colors hover:bg-cream-subtle hover:text-rose-900"
+               aria-label="{{ 'public.articles.nextPage'|trans({'default': 'Next page'}) }}">
+                &rsaquo;
+            </a>
+        {% endif %}
+
+        {% if last is defined and current != last %}
+            <a href="{{ path(route, knp_pagination_query(query, last, options)) }}"
+               rel="last"
+               class="inline-flex h-10 items-center px-3 text-sm font-bold text-stone-700 transition-colors hover:bg-cream-subtle hover:text-rose-900"
+               aria-label="{{ 'public.articles.lastPage'|trans({'default': 'Last page'}) }}">
+                &raquo;
+            </a>
+        {% endif %}
+    </nav>
+{% endif %}
