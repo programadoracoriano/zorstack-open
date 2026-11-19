@@ -7,6 +7,8 @@ use App\Entity\PostCategory;
 use App\Enum\CourseLevelEnum;
 use App\Repository\CourseRepository;
 use App\Repository\PostCategoryRepository;
+use Knp\Bundle\PaginatorBundle\Pagination\SlidingPagination;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
@@ -16,32 +18,41 @@ class CourseList
 {
     use DefaultActionTrait;
 
-    #[LiveProp(writable: true)]
+    #[LiveProp(writable: true, url: true, onUpdated: 'resetPage')]
     public string $search = '';
 
-    #[LiveProp(writable: true)]
+    #[LiveProp(writable: true, url: true, onUpdated: 'resetPage')]
     public string $selectedCategory = '';
 
-    #[LiveProp(writable: true)]
+    #[LiveProp(writable: true, url: true, onUpdated: 'resetPage')]
     public string $selectedLevel = '';
+
+    #[LiveProp(url: true)]
+    public int $page = 1;
 
     public function __construct(
         private CourseRepository $courseRepository,
         private PostCategoryRepository $categoryRepository,
+        private PaginatorInterface $paginator,
     ) {
     }
 
+    public function resetPage(): void
+    {
+        $this->page = 1;
+    }
+
     /**
-     * @return list<Course>
+     * @return SlidingPagination<int, Course>
      */
-    public function getCourses(): array
+    public function getCourses(): SlidingPagination
     {
         $queryBuilder = $this->courseRepository->createQueryBuilder('c')
             ->where('c.published = true');
 
         if ('' !== trim($this->search)) {
             $queryBuilder
-                ->andWhere('LOWER(c.title) LIKE :search')
+                ->andWhere('LOWER(c.title) LIKE :search OR LOWER(c.metaDescription) LIKE :search')
                 ->setParameter('search', '%'.mb_strtolower(trim($this->search)).'%');
         }
 
@@ -58,10 +69,21 @@ class CourseList
                 ->setParameter('level', $level);
         }
 
-        /** @var list<Course> $result */
-        $result = $queryBuilder->orderBy('c.createdAt', 'DESC')->getQuery()->getResult();
+        $pagination = $this->paginator->paginate(
+            $queryBuilder->orderBy('c.createdAt', 'DESC')->getQuery(),
+            max(1, $this->page),
+            9
+        );
+        if (!$pagination instanceof SlidingPagination) {
+            throw new \LogicException('Expected a sliding pagination for the public course list.');
+        }
 
-        return $result;
+        $pagination->setUsedRoute('public_learn');
+        $pagination->setParam('search', '' === trim($this->search) ? null : trim($this->search));
+        $pagination->setParam('selectedCategory', '' === $this->selectedCategory ? null : $this->selectedCategory);
+        $pagination->setParam('selectedLevel', '' === $this->selectedLevel ? null : $this->selectedLevel);
+
+        return $pagination;
     }
 
     /**
