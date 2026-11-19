@@ -137,9 +137,14 @@ public:
     post:
         backToArticles: "Todos os Artigos"
         backToCourse: "Voltar ao curso"
+        breadcrumb: "Navegação estrutural"
+        category: "Categoria"
+        course: "Curso"
         minRead: "%count% min de leitura"
+        postNavigation: "Navegação entre artigos"
         previousLesson: "Lição anterior"
         nextLesson: "Próxima lição"
+        readTime: "Tempo de leitura"
     contact:
         title: "Contacte-nos"
         badge: "Entre em Contacto"

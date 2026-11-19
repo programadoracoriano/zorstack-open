@@ -6,71 +6,150 @@
     {{ meta_tags(title: metaTitle, description: post.metaDescription) }}
 {% endblock %}
 {% block body %}
-
     {% set readingTime = max(1, ((post.body|striptags|split(' ')|length) / 200)|round(0, 'ceil')) %}
     {% set profile = post.author ? post.author.userProfile : null %}
     {% set authorName = profile ? (((profile.firstName ~ ' ' ~ profile.lastName)|trim) ?: profile.username) : null %}
-    <article class="min-h-screen bg-gray-50 pb-16">
-        <!-- Header -->
-        <header class="bg-gradient-to-br from-rose-700 to-rose-900 text-cream">
-            <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-                <nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-cream">
+
+    <article class="min-h-screen bg-cream pb-12 sm:pb-16">
+        <header class="border-b border-cream-border bg-cream-card">
+            <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+                <nav class="mb-7 flex items-center gap-2 text-sm font-medium text-stone-600"
+                     aria-label="{{ 'public.post.breadcrumb'|trans({'default': 'Breadcrumb'}) }}">
                     {% if course %}
                         <a href="{{ path('public_course_details', {slug: course.slug}) }}"
-                           class="inline-flex items-center hover:text-cream-subtle"> {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ course.title }} </a>
+                           class="inline-flex items-center rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
+                            {{ course.title }}
+                        </a>
                     {% else %}
                         <a href="{{ path("public_article_list") }}"
-                           class="inline-flex items-center hover:text-cream-subtle"> {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }} </a>
+                           class="inline-flex items-center rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
+                            {{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }}
+                        </a>
                     {% endif %}
                 </nav>
-                {% if post.category %}
-                    <span class="mb-4 inline-block rounded-full bg-cream-card text-stone-900 px-3 py-1 text-xs font-semibold">{{ post.category.name }}</span>
-                {% endif %}
-                <h1 class="mb-5 text-3xl leading-tight font-extrabold sm:text-5xl text-cream">{{ post.title }}</h1>
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-cream">
-                    {% if authorName %}
-                        <span class="inline-flex items-center">{{ ux_icon('tabler:user', {class: 'w-4 h-4 mr-2'}) }}{{ authorName }}</span>
+
+                <div class="max-w-4xl">
+                    {% if post.category %}
+                        <span class="mb-4 inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold tracking-wide text-rose-900 uppercase">
+                            {{ post.category.name }}
+                        </span>
                     {% endif %}
-                    <span class="inline-flex items-center">{{ ux_icon('tabler:calendar', {class: 'w-4 h-4 mr-2'}) }}{{ post.createdAt|date("M d, Y") }}</span>
-                    <span class="inline-flex items-center">{{ ux_icon('tabler:clock', {class: 'w-4 h-4 mr-2'}) }}{{ 'public.post.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}</span>
+                    <h1 class="text-4xl leading-[1.08] font-extrabold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.5rem]">
+                        {{ post.title }}
+                    </h1>
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-cream-border pt-5 text-sm text-stone-600">
+                    {% if authorName %}
+                        <span class="inline-flex items-center font-medium text-stone-900">
+                            {{ ux_icon('tabler:user', {class: 'mr-2 h-4 w-4 text-rose-700'}) }}
+                            {{ authorName }}
+                        </span>
+                    {% endif %}
+                    <span class="inline-flex items-center">
+                        {{ ux_icon('tabler:calendar', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
+                        {{ post.createdAt|date("M d, Y") }}
+                    </span>
+                    <span class="inline-flex items-center">
+                        {{ ux_icon('tabler:clock', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
+                        {{ 'public.post.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
+                    </span>
                 </div>
             </div>
         </header>
-        <div class="mx-auto -mt-6 max-w-5xl px-4 sm:px-6 space-y-6">
-            <div class="rounded-2xl border border-cream-border bg-cream-subtle p-6 shadow-lg sm:p-10">
+
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:px-8 lg:py-12">
+            <main class="min-w-0">
                 {% if post.imageName %}
                     <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('web_medium') }}"
                          alt="{{ post.title }}"
-                         class="mb-8 w-full rounded-xl" />
+                         class="mb-8 aspect-[16/9] w-full rounded-xl border border-cream-border object-cover shadow-sm" />
                 {% endif %}
-                <div class="prose prose-lg max-w-none leading-relaxed text-stone-900 bg-cream-subtle">{{ post.body|HtmlFilter("web_medium") }}</div>
-            </div>
-            {% if previous or next %}
-                <nav class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        {% if previous %}
-                            <a href="{{ path('public_article_details', {slug: previous.slug}) }}"
-                               class="group flex h-full flex-col justify-center rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-lg">
-                                <span class="text-xs tracking-wide text-gray-500 uppercase">{{ 'public.post.previousLesson'|trans({"default": "Previous lesson"}) }}</span>
-                                <span class="mt-1 block font-semibold text-gray-900 group-hover:text-indigo-700">{{ previous.title }}</span>
+                <div class="post-content">
+                    {{ post.body|HtmlFilter("web_medium") }}
+                </div>
+            </main>
+
+            <aside class="lg:order-last">
+                <div class="space-y-4 lg:sticky lg:top-6">
+                    {% if course %}
+                        <section class="rounded-xl border border-cream-border bg-cream-card p-5">
+                            <p class="text-xs font-bold tracking-[0.16em] text-rose-900 uppercase">
+                                {{ 'public.post.course'|trans({'default': 'Course'}) }}
+                            </p>
+                            <a href="{{ path('public_course_details', {slug: course.slug}) }}"
+                               class="mt-2 block text-base font-bold leading-snug text-stone-900 transition-colors hover:text-rose-700">
+                                {{ course.title }}
                             </a>
+                        </section>
+                    {% endif %}
+
+                    <dl class="overflow-hidden rounded-xl border border-cream-border bg-cream-card">
+                        <div class="px-5 py-4">
+                            <dt class="flex items-center text-xs font-semibold text-stone-500 uppercase">
+                                {{ ux_icon('tabler:clock', {class: 'mr-2 h-4 w-4 text-rose-700'}) }}
+                                {{ 'public.post.readTime'|trans({'default': 'Read time'}) }}
+                            </dt>
+                            <dd class="mt-1 pl-6 text-sm font-bold text-stone-900">
+                                {{ 'public.post.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
+                            </dd>
+                        </div>
+                        {% if post.category %}
+                            <div class="border-t border-cream-border px-5 py-4">
+                                <dt class="text-xs font-semibold text-stone-500 uppercase">
+                                    {{ 'public.post.category'|trans({'default': 'Category'}) }}
+                                </dt>
+                                <dd class="mt-1 text-sm font-bold text-stone-900">{{ post.category.name }}</dd>
+                            </div>
                         {% endif %}
-                    </div>
-                    <div>
-                        {% if next %}
-                            <a href="{{ path('public_article_details', {slug: next.slug}) }}"
-                               class="group flex h-full flex-col justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 p-5 text-white transition-all hover:shadow-lg sm:text-right">
-                                <span class="text-xs tracking-wide text-blue-100 uppercase">{{ 'public.post.nextLesson'|trans({"default": "Next lesson"}) }}</span>
-                                <span class="mt-1 block font-semibold">{{ next.title }}</span>
-                            </a>
-                        {% endif %}
-                    </div>
+                    </dl>
+                </div>
+            </aside>
+        </div>
+
+        {% if previous or next %}
+            <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+                <nav class="grid grid-cols-1 gap-4 border-t border-cream-border pt-8 sm:grid-cols-2"
+                     aria-label="{{ 'public.post.postNavigation'|trans({'default': 'Post navigation'}) }}">
+                    {% if previous %}
+                        <a href="{{ path('public_article_details', {slug: previous.slug}) }}"
+                           class="group flex min-h-28 flex-col justify-center rounded-xl border border-cream-border bg-cream-card p-5 transition-all hover:border-rose-300 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            <span class="inline-flex items-center text-xs font-bold tracking-wide text-stone-500 uppercase">
+                                {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
+                                {{ 'public.post.previousLesson'|trans({"default": "Previous lesson"}) }}
+                            </span>
+                            <span class="mt-2 font-bold leading-snug text-stone-900 group-hover:text-rose-700">{{ previous.title }}</span>
+                        </a>
+                    {% else %}
+                        <div aria-hidden="true"></div>
+                    {% endif %}
+
+                    {% if next %}
+                        <a href="{{ path('public_article_details', {slug: next.slug}) }}"
+                           class="group flex min-h-28 flex-col justify-center rounded-xl bg-rose-900 p-5 text-right transition-all hover:bg-rose-700 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            <span class="inline-flex items-center justify-end text-xs font-bold tracking-wide text-cream/80 uppercase">
+                                {{ 'public.post.nextLesson'|trans({"default": "Next lesson"}) }}
+                                {{ ux_icon('tabler:arrow-right', {class: 'ml-1.5 h-4 w-4'}) }}
+                            </span>
+                            <span class="mt-2 font-bold leading-snug text-cream">{{ next.title }}</span>
+                        </a>
+                    {% endif %}
                 </nav>
-            {% endif %}
-            <div class="mt-8 text-center">
-                <a href="{{ course ? path('public_course_details', {slug: course.slug}) : path('public_article_list') }}"
-                   class="inline-flex items-center font-semibold text-indigo-700 hover:underline"> {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-2'}) }} {% if course %}{{ 'public.post.backToCourse'|trans({"default": "Back to course"}) }}{% else %}{{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }}{% endif %} </a>
             </div>
+        {% endif %}
+
+        <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <a href="{{ course ? path('public_course_details', {slug: course.slug}) : path('public_article_list') }}"
+               class="inline-flex items-center rounded-md px-2 py-1 font-semibold text-rose-700 transition-colors hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                {{ ux_icon('tabler:arrow-left', {class: 'mr-2 h-4 w-4'}) }}
+                {% if course %}
+                    {{ 'public.post.backToCourse'|trans({"default": "Back to course"}) }}
+                {% else %}
+                    {{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }}
+                {% endif %}
+            </a>
         </div>
     </article>
 {% endblock %}
