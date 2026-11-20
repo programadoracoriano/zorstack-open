@@ -1,4 +1,8 @@
 {% extends "base.html.twig" %}
+{% block meta %}
+    {{ parent() }}
+    {{ meta_tags(title: 'public.articles.metaTitle'|trans, description: 'public.articles.metaDescription'|trans) }}
+{% endblock %}
 {% block body %}
     <section class="min-h-screen bg-cream pb-16">
         <header class="border-b border-cream-border bg-cream-card">

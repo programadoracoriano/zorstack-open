@@ -1,10 +1,5 @@
 {% extends "base.html.twig" %}
 {% set course = post.course ?? null %}
-{% set metaTitle = post.metaTitle %}
-{% set metaTitle = course ? metaTitle ~ ' - ' ~ course.title ~ ' - Zorstack' : metaTitle ~ ' - Zorstack' %}
-{% block meta %}
-    {{ meta_tags(title: metaTitle, description: post.metaDescription) }}
-{% endblock %}
 {% block body %}
     {% set readingTime = max(1, ((post.body|striptags|split(' ')|length) / 200)|round(0, 'ceil')) %}
     {% set profile = post.author ? post.author.userProfile : null %}
@@ -14,7 +9,7 @@
         <header class="border-b border-cream-border bg-cream-card">
             <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
                 <nav class="mb-7 flex items-center gap-2 text-sm font-medium text-stone-600"
-                     aria-label="{{ 'public.post.breadcrumb'|trans({'default': 'Breadcrumb'}) }}">
+                     aria-label="{{ 'public.post.breadcrumb'|trans({"default": "Breadcrumb"}) }}">
                     {% if course %}
                         <a href="{{ path('public_course_details', {slug: course.slug}) }}"
                            class="inline-flex items-center rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
@@ -25,7 +20,7 @@
                         <a href="{{ path("public_article_list") }}"
                            class="inline-flex items-center rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                             {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
-                            {{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }}
+                            {{ 'public.articles.backToArticles'|trans }}
                         </a>
                     {% endif %}
                 </nav>
@@ -54,7 +49,7 @@
                     </span>
                     <span class="inline-flex items-center">
                         {{ ux_icon('tabler:clock', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
-                        {{ 'public.post.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
+                        {{ 'public.articles.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
                     </span>
                 </div>
             </div>
@@ -67,9 +62,7 @@
                          alt="{{ post.title }}"
                          class="mb-8 aspect-[16/9] w-full rounded-xl border border-cream-border object-cover shadow-sm" />
                 {% endif %}
-                <div class="post-content">
-                    {{ post.body|HtmlFilter("web_medium") }}
-                </div>
+                <div class="post-content">{{ post.body|HtmlFilter("web_medium") }}</div>
             </main>
 
             <aside class="lg:order-last">
@@ -77,7 +70,7 @@
                     {% if course %}
                         <section class="rounded-xl border border-cream-border bg-cream-card p-5">
                             <p class="text-xs font-bold tracking-[0.16em] text-rose-900 uppercase">
-                                {{ 'public.post.course'|trans({'default': 'Course'}) }}
+                                {{ 'label.singular.course'|trans({"default": "Course"}) }}
                             </p>
                             <a href="{{ path('public_course_details', {slug: course.slug}) }}"
                                class="mt-2 block text-base font-bold leading-snug text-stone-900 transition-colors hover:text-rose-700">
@@ -90,18 +83,20 @@
                         <div class="px-5 py-4">
                             <dt class="flex items-center text-xs font-semibold text-stone-500 uppercase">
                                 {{ ux_icon('tabler:clock', {class: 'mr-2 h-4 w-4 text-rose-700'}) }}
-                                {{ 'public.post.readTime'|trans({'default': 'Read time'}) }}
+                                {{ 'public.articles.readTime'|trans({"default": "Read time"}) }}
                             </dt>
                             <dd class="mt-1 pl-6 text-sm font-bold text-stone-900">
-                                {{ 'public.post.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
+                                {{ 'public.articles.minRead'|trans({'%count%': readingTime, default: '%count% min read'}) }}
                             </dd>
                         </div>
                         {% if post.category %}
                             <div class="border-t border-cream-border px-5 py-4">
                                 <dt class="text-xs font-semibold text-stone-500 uppercase">
-                                    {{ 'public.post.category'|trans({'default': 'Category'}) }}
+                                    {{ 'public.post.category'|trans({"default": "Category"}) }}
                                 </dt>
-                                <dd class="mt-1 text-sm font-bold text-stone-900">{{ post.category.name }}</dd>
+                                <dd class="mt-1 text-sm font-bold text-stone-900">
+                                    {{ post.category.name }}
+                                </dd>
                             </div>
                         {% endif %}
                     </dl>
@@ -112,7 +107,7 @@
         {% if previous or next %}
             <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
                 <nav class="grid grid-cols-1 gap-4 border-t border-cream-border pt-8 sm:grid-cols-2"
-                     aria-label="{{ 'public.post.postNavigation'|trans({'default': 'Post navigation'}) }}">
+                     aria-label="{{ 'public.post.postNavigation'|trans({"default": "Post navigation"}) }}">
                     {% if previous %}
                         <a href="{{ path('public_article_details', {slug: previous.slug}) }}"
                            class="group flex min-h-28 flex-col justify-center rounded-xl border border-cream-border bg-cream-card p-5 transition-all hover:border-rose-300 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
@@ -145,9 +140,9 @@
                class="inline-flex items-center rounded-md px-2 py-1 font-semibold text-rose-700 transition-colors hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                 {{ ux_icon('tabler:arrow-left', {class: 'mr-2 h-4 w-4'}) }}
                 {% if course %}
-                    {{ 'public.post.backToCourse'|trans({"default": "Back to course"}) }}
+                    {{ 'public.articles.backToCourse'|trans }}
                 {% else %}
-                    {{ 'public.post.backToArticles'|trans({"default": "All Articles"}) }}
+                    {{ 'public.articles.backToArticles'|trans }}
                 {% endif %}
             </a>
         </div>

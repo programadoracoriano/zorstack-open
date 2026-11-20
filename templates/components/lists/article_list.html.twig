@@ -26,9 +26,7 @@
                 <select data-model="selectedCategory"
                         id="selectedCategory"
                         class="w-full rounded-lg border border-cream-border bg-cream px-4 py-2.5 text-stone-900 shadow-sm transition-all focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none">
-                    <option value="">
-                        {{ 'public.articles.allCategories'|trans({"default": "All Categories"}) }}
-                    </option>
+                    <option value="">{{ 'label.plural.allCategory'|trans({"default": "All Categories"}) }}</option>
                     {% for category in this.getCategories() %}
                         <option value="{{ category.slug }}"
                                 {% if category.slug == this.selectedCategory %}selected{% endif %}>{{ category.name }}</option>
