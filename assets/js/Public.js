@@ -39,4 +39,17 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.focus();
   });
+
+  const noPermissionBack = document.getElementById('no-permission-back');
+
+  if (noPermissionBack) {
+    noPermissionBack.addEventListener('click', () => {
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+
+      window.location.assign(noPermissionBack.dataset.fallbackUrl);
+    });
+  }
 });
