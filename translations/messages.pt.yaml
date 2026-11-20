@@ -1,4 +1,31 @@
 
+auth:
+    login:
+        badge: "Acesso à conta"
+        title: "Entrar"
+        description: "Entre para gerir a sua conta Zorstack"
+        backToHome: "Página inicial da Zorstack"
+        email: "E-mail"
+        password: "Palavra-passe"
+        twoFactor: "Código de dois fatores"
+        twoFactorOptional: "(opcional)"
+        submit: "Entrar"
+        noAccount: "Ainda não tem conta?"
+        createAccount: "Criar conta"
+    signup:
+        badge: "Crie a sua conta"
+        title: "Criar conta"
+        description: "Crie uma conta Zorstack"
+        backToHome: "Página inicial da Zorstack"
+        email: "E-mail"
+        emailPlaceholder: "o.seu.email@exemplo.com"
+        password: "Palavra-passe"
+        passwordPlaceholder: "Pelo menos 8 caracteres"
+        repeatPassword: "Repetir palavra-passe"
+        repeatPasswordPlaceholder: "Repita a sua palavra-passe"
+        submit: "Criar conta"
+        hasAccount: "Já tem conta?"
+        login: "Entrar"
 common:
     home: "Início"
     articles: "Artigos"
