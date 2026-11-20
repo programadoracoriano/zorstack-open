@@ -1,26 +1,32 @@
-<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <!-- Logo / Nome -->
         <div class="text-center md:text-left">
             <a href="{{ path("public_home") }}"
-               class="text-lg font-bold text-gray-800"> <span class="text-blue-600">Zor</span>Stack </a>
+               class="rounded-md text-lg font-extrabold tracking-tight text-stone-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none"
+               aria-label="{{ 'common.home'|trans({"default": "Home"}) }} - Zorstack">
+                <span class="text-rose-700">Zor</span>Stack
+            </a>
         </div>
-        <!-- Links Rápidos -->
-        <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
+        <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-stone-600">
             <li>
                 <a href="{{ path("public_home") }}"
-                   class="transition-colors hover:text-blue-600">{{ 'common.home'|trans }}</a>
+                   class="rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'common.home'|trans({"default": "Home"}) }}</a>
+            </li>
+            <li>
+                <a href="{{ path("public_article_list") }}"
+                   class="rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'common.articles'|trans({"default": "Articles"}) }}</a>
             </li>
             <li>
                 <a href="{{ path("public_learn") }}"
-                   class="transition-colors hover:text-blue-600">{{ 'common.learn'|trans }}</a>
+                   class="rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'common.learn'|trans({"default": "Learn"}) }}</a>
             </li>
             <li>
                 <a href="{{ path("public_contact") }}"
-                   class="transition-colors hover:text-blue-600">{{ 'common.contact'|trans }}</a>
+                   class="rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'common.contact'|trans({"default": "Contact"}) }}</a>
             </li>
         </ul>
-        <!-- Copyright -->
-        <div class="text-center text-sm text-gray-600 md:text-right">© {{ 'now'|date("Y") }} {{ 'common.copyright'|trans }}.</div>
+        <div class="text-center text-sm text-stone-600 md:text-right">
+            © {{ 'now'|date("Y") }} Zorstack. {{ 'common.copyright'|trans({"default": "All rights reserved."}) }}
+        </div>
     </div>
 </div>

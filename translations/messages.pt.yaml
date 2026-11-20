@@ -1,4 +1,23 @@
 
+common:
+    home: "Início"
+    articles: "Artigos"
+    learn: "Aprender"
+    contact: "Contacto"
+    copyright: "Todos os direitos reservados."
+    primaryNavigation: "Navegação principal"
+    openMenu: "Abrir menu"
+    email: "Email"
+    username: "Nome de utilizador"
+    course: "Curso"
+    createdAt: "Criado em"
+    published: "Publicado"
+    draft: "Rascunho"
+    edit: "Editar"
+    logout: "Terminar sessão"
+default:
+    metaTitle: "Zorstack"
+    metaDescription: "Descubra cursos e artigos para expandir os seus conhecimentos"
 level:
     beginner: "Iniciante"
     intermediate: "Intermediário"
@@ -86,7 +105,9 @@ form:
 public:
     home:
         welcomeTitle: "Bem-vindo ao Zorstack"
-        welcomeSubtitle: "Descubra cursos premium, artigos perspicazes e conhecimento especializado para acelerar sua jornada de aprendizado"
+        welcomeSubtitle: "Descubra cursos, artigos perspicazes e conhecimentos especializados para acelerar a sua jornada de aprendizagem"
+        metaTitle: "Zorstack"
+        metaDescription: "Descubra cursos e artigos para expandir os seus conhecimentos"
         exploreCourses: "Explorar Cursos"
         readArticles: "Ler Artigos"
         latestCourses: "Últimos Cursos"
