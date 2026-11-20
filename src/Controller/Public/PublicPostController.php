@@ -6,14 +6,18 @@ use App\Entity\Post;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 class PublicPostController extends AbstractController
 {
     #[Route('/articles', name: 'public_article_list', methods: ['GET'])]
-    public function listPosts(): Response
+    public function listPosts(TranslatorInterface $translator): Response
     {
-        return $this->render('public/post/list.html.twig');
+        return $this->render('public/post/list.html.twig', [
+        'metaTitle' => $translator->trans('public.articles.metaTitle', [], 'messages') . ' - Zorstack',
+        'metaDescription' => $translator->trans('public.articles.metaDescription', [], 'messages'),
+    ]);
     }
 
     #[Route('/article/{slug}', name: 'public_article_details', methods: ['GET'])]
@@ -37,12 +41,15 @@ class PublicPostController extends AbstractController
                 }
             }
         }
-
+        $metaTitle = $post->getMetaTitle() . ' - Zorstack';
+        $metaDescription = $post->getMetaDescription() . ' - Zorstack';
         return $this->render('public/post/details.html.twig', [
             'post' => $post,
             'course' => $course,
             'previous' => $previous,
             'next' => $next,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
         ]);
     }
 }

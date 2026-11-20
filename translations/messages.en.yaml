@@ -46,7 +46,7 @@ label:
         action: "Actions"
         totalPosts: "Total Posts"
         recentPosts: "Recent Posts"
-        allCategories: "All Categories"
+        allCategory: "All Categories"
 button:
     submit: "Submit"
     cancel: "Cancel"
@@ -139,6 +139,8 @@ public:
         noLessons: "No lessons available yet"
         readyToLearn: "Ready to Learn?"
         startLearning: "Start learning today with our comprehensive lessons"
+        metaTitle: "Courses - Zorstack"
+        metaDescription: "Here you have the courses that organizes all articles by topic. You can grow your skills by reading set's of articles."
     post:
         backToArticles: "All Articles"
         backToCourse: "Back to course"
@@ -174,7 +176,7 @@ public:
         subjectRequired: "Please provide a subject."
         messageRequired: "Please write a message."
     articles:
-        allCategories: "All Categories"
+        allArticles: "All Articles"
         searchLabel: "Search articles"
         searchPlaceholder: "Search by title or description..."
         pagination: "Article pagination"
@@ -190,8 +192,15 @@ public:
         readMore: "Read Article"
         noArticles: "No articles found"
         noArticlesDescription: "Try adjusting your filters or check back soon for new content"
-        title: "Articles"
+        title: "Articles - Zorstack"
         description: "Read the latest articles and stay informed with our expert content"
+        viewAllArticles: "View All Articles"
+        metaTitle: "Articles - Zorstack"
+        metaDescription: "Read the latest articles and stay informed with our expert content. Get boosted with new knowledge"
+        minRead: "%count% min read"
+        readTime: "Read time"
+        backToCourse: "Back to course"
+        backToArticles: "Back to articles"
 feedback:
     messages:
         errorOcurred: "A error ocurred. Try again later."

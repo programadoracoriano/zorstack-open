@@ -21,14 +21,12 @@
             <div>
                 <label for="selectedCategory"
                        class="mb-2 block text-sm font-bold text-stone-900">
-                    {{ 'common.category'|trans({"default": "Category"}) }}
+                    {{ 'label.singular.category'|trans({"default": "Category"}) }}
                 </label>
                 <select data-model="selectedCategory"
                         id="selectedCategory"
                         class="w-full rounded-lg border border-cream-border bg-cream-card px-4 py-2.5 text-stone-900 shadow-sm transition-all focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none">
-                    <option value="">
-                            {{ 'public.learn.allCategories'|trans({"default": "All Categories"}) }}
-                    </option>
+                    <option value="">{{ 'public.learn.allCategories'|trans({"default": "All Categories"}) }}</option>
                     {% for category in this.categories %}
                         <option value="{{ category.slug }}"
                                 {% if category.slug == this.selectedCategory %}selected{% endif %}>{{ category.name }}</option>
@@ -43,9 +41,7 @@
                 <select data-model="selectedLevel"
                         id="selectedLevel"
                         class="w-full rounded-lg border border-cream-border bg-cream-card px-4 py-2.5 text-stone-900 shadow-sm transition-all focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none">
-                    <option value="">
-                        {{ 'public.learn.allLevels'|trans({"default": "All Levels"}) }}
-                    </option>
+                    <option value="">{{ 'public.learn.allLevels'|trans({"default": "All Levels"}) }}</option>
                     {% for level in this.levels %}
                         <option value="{{ level.value }}"
                                 {% if level.value == this.selectedLevel %}selected{% endif %}>
