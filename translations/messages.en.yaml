@@ -1,3 +1,22 @@
+common:
+    home: "Home"
+    articles: "Articles"
+    learn: "Learn"
+    contact: "Contact"
+    copyright: "All rights reserved."
+    primaryNavigation: "Primary navigation"
+    openMenu: "Open menu"
+    email: "Email"
+    username: "Username"
+    course: "Course"
+    createdAt: "Created At"
+    published: "Published"
+    draft: "Draft"
+    edit: "Edit"
+    logout: "Log out"
+default:
+    metaTitle: "Zorstack"
+    metaDescription: "Discover courses and articles to expand your knowledge"
 level:
     beginner: "Beginner"
     intermediate: "Intermediate"
@@ -86,6 +105,8 @@ public:
     home:
         welcomeTitle: "Welcome to Zorstack"
         welcomeSubtitle: "Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey"
+        metaTitle: "Zorstack"
+        metaDescription: "Discover courses and articles to expand your knowledge"
         exploreCourses: "Explore Courses"
         readArticles: "Read Articles"
         latestCourses: "Latest Courses"

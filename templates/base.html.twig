@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app.request.locale|default("pt") }}">
     <head>
         {% block meta %}
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             {{ meta_tags(
-                title: metaTitle ?? 'public.home.metaTitle'|trans,
-                description: metaDescription ?? 'public.home.metaDescription'|trans
+                title: metaTitle ?? 'public.home.metaTitle'|trans({"default": "Zorstack"}),
+                description: metaDescription ?? 'public.home.metaDescription'|trans({"default": "Courses and articles to support your learning journey"}),
+                canonical: canonicalUrl ?? url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params'))
             ) }}
-            {# Open Graph (Facebook, LinkedIn, WhatsApp, Discord) #}
             {{ open_graph(
                 title: metaTitle ?? 'default.metaTitle'|trans,
                 description: metaDescription ?? 'default.metaDescription'|trans,
@@ -16,7 +16,7 @@
                 image_url: metaImage ?? asset('images/og-default.png'),
                 type: 'website'
             ) }}
-            <title>{{ metaTitle ?? 'public.home.metaTitle'|trans ~ ' - Zorstack' }}</title>
+            <title>{{ metaTitle ?? 'public.home.metaTitle'|trans({"default": "Zorstack"}) ~ ' - Zorstack' }}</title>
         {% endblock %}
         <link rel="icon"
               href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>" />
@@ -37,14 +37,14 @@
               content="{{ frankenphp_hot_reload }}" />
     {% endif %}
 </head>
-<body>
-    <header>
+<body class="bg-cream text-stone-900">
+    <header class="border-b border-cream-border bg-cream-card">
         {{ include("Navbar.html.twig") }}
     </header>
     <main>
         {% block body %}{% endblock %}
     </main>
-    <footer class="mt-auto border-t border-gray-200 bg-white">
+    <footer class="mt-auto border-t border-cream-border bg-cream-card">
         {{ include("Footer.html.twig") }}
     </footer>
 </body>
