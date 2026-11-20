@@ -269,10 +269,11 @@ feedback:
         courseSuccessCreated: "Course successfully created."
         courseSuccessUpdated: "Course successfully updated."
         courseSuccessDeleted: "Course successfully deleted."
-        noPermission: "Access Denied"
-        noPermissionDescription: "Sorry, you do not have permission to access this page. Please contact an administrator if you believe this is an error."
-        goBack: "Go Back"
-        contactAdmin: "If you believe you should have access, please contact an administrator."
+error:
+    noPermission: "Access denied"
+    noPermissionDescription: "Sorry, you do not have permission to access this page."
+    goBack: "Go back"
+    contactAdmin: "If you believe you should have access, please contact an administrator."
 admin:
     dashboard:
         welcome: "Welcome to Admin Dashboard"

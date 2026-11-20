@@ -263,6 +263,11 @@ feedback:
         courseSuccessCreated: "Curso criado com sucesso."
         courseSuccessUpdated: "Curso atualizado com sucesso."
         courseSuccessDeleted: "Curso eliminado com sucesso."
+error:
+    noPermission: "Acesso não autorizado"
+    noPermissionDescription: "Não tem autorização para aceder a esta página."
+    goBack: "Voltar"
+    contactAdmin: "Se acredita que deveria ter acesso, contacte um administrador."
 admin:
     dashboard:
         title: "Painel de Controlo"

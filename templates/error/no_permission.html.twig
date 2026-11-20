@@ -1,20 +1,64 @@
-{% extends "base.html.twig" %} {% block title %}{{ 'error.noPermission'|trans }}{% endblock %} {% block body %}
-<div class="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-    <div class="w-full max-w-md text-center">
-        <div class="mb-8">
-            <div class="mb-4 text-6xl font-bold text-red-600">🔒</div>
-            <h1 class="mb-2 text-3xl font-bold text-gray-900">{{ 'error.noPermission'|trans }}</h1>
-            <p class="text-gray-600">{{ 'error.noPermissionDescription'|trans }}</p>
-        </div>
-        <div class="space-y-3">
-            <a href="{{ path("admin_user_list") }}"
-               class="inline-block w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700"> {{ 'common.home'|trans }} </a>
-            <a href="javascript:history.back()"
-               class="inline-block w-full rounded-lg bg-gray-200 px-4 py-2 font-semibold text-gray-800 transition-colors hover:bg-gray-300"> {{ 'error.goBack'|trans }} </a>
-        </div>
-        <div class="mt-8 rounded-lg border border-blue-200 bg-blue-50 p-4">
-            <p class="text-sm text-gray-600">{{ 'error.contactAdmin'|trans }}</p>
+{% extends "base.html.twig" %}
+
+{% block meta %}
+    {{ parent() }}
+    {{ meta_tags(title: 'error.noPermission'|trans, description: 'error.noPermissionDescription'|trans) }}
+{% endblock %}
+
+{% block body %}
+    <div class="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-cream px-4 py-12 sm:px-6">
+        <div class="w-full max-w-lg">
+            <section class="rounded-xl border border-cream-border bg-cream-card p-6 text-center shadow-md sm:p-10"
+                     aria-labelledby="no-permission-title">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-900">
+                    {{ ux_icon('tabler:lock', {class: 'h-8 w-8'}) }}
+                </div>
+
+                <p class="mt-6 text-xs font-bold tracking-[0.18em] text-rose-700 uppercase">
+                    {{ 'error.noPermission'|trans({"default": "Access denied"}) }}
+                </p>
+                <h1 id="no-permission-title"
+                    class="mt-3 text-3xl leading-tight font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+                    {{ 'error.noPermission'|trans({"default": "Access denied"}) }}
+                </h1>
+                <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-stone-600">
+                    {{ 'error.noPermissionDescription'|trans({
+                        "default": "You do not have permission to access this page."
+                    }) }}
+                </p>
+
+                <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                    {% if app.user %}
+                        <a href="{{ path('public_home') }}"
+                           class="inline-flex items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            {{ ux_icon('tabler:home', {class: 'mr-2 h-4 w-4'}) }}
+                            {{ 'common.home'|trans({"default": "Home"}) }}
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}"
+                           class="inline-flex items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            {{ ux_icon('mdi:login', {class: 'mr-2 h-4 w-4'}) }}
+                            {{ 'auth.login.submit'|trans({"default": "Log in"}) }}
+                        </a>
+                    {% endif %}
+
+                    <button type="button"
+                            id="no-permission-back"
+                            data-fallback-url="{{ path('public_home') }}"
+                            class="inline-flex items-center justify-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-stone-900 transition-colors hover:border-rose-300 hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                        {{ ux_icon('tabler:arrow-left', {class: 'mr-2 h-4 w-4'}) }}
+                        {{ 'error.goBack'|trans({"default": "Go back"}) }}
+                    </button>
+                </div>
+
+                <div class="mt-8 rounded-lg border border-cream-border bg-cream p-4">
+                    <p class="text-sm leading-relaxed text-stone-600">
+                        {{ 'error.contactAdmin'|trans({
+                            "default": "If you believe you should have access, please contact an administrator."
+                        }) }}
+                    </p>
+                </div>
+            </section>
         </div>
     </div>
-</div>
 {% endblock %}
