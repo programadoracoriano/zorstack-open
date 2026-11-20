@@ -1,131 +1,166 @@
-{% extends "base.html.twig" %} {% block title %} {{ course.metaTitle ?? course.title }} - {{ parent() }} {% endblock %} {% block body %} {% set lessons = course.posts|filter(p => p.published) %} {% set firstLesson = lessons|first %} {% set levelLabel = course.level ? course.level.value == 'BEGINNER' ? 'public.learn.beginner'|trans({default: 'Beginner'}) : course.level.value == 'INTERMEDIATE' ? 'public.learn.intermediate'|trans({default: 'Intermediate'}) : 'public.learn.advanced'|trans({default: 'Advanced'}) : null %}
-<div class="min-h-screen bg-gray-50">
-    <!-- Hero -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-800 text-white">
-        <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
-        <div class="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-indigo-500/30 blur-3xl"></div>
-        <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-            <nav class="mb-6 flex items-center gap-2 text-sm text-blue-200">
-                <a href="{{ path("public_learn") }}"
-                   class="inline-flex items-center hover:text-white"> {{ ux_icon('tabler:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'public.learn.backToCourses'|trans({"default": "Back to Courses"}) }} </a>
-                {% if course.category %}
-                    <span>/</span>
-                    <span>{{ course.category.name }}</span>
-                {% endif %}
-            </nav>
-            <div class="max-w-3xl">
-                <div class="mb-5 flex flex-wrap items-center gap-3">
-                    {% if course.category %}
-                        <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur"> {{ course.category.name }} </span>
-                    {% endif %}
-                    {% if levelLabel %}
-                        <span class="rounded-full border border-cyan-300/30 bg-cyan-400/20 px-3 py-1 text-xs font-semibold text-cyan-100"> {{ levelLabel }} </span>
-                    {% endif %}
-                </div>
-                <h1 class="mb-5 text-4xl leading-tight font-extrabold sm:text-5xl">{{ course.title }}</h1>
-                {% if course.metaDescription %}
-                    <p class="mb-8 text-lg text-blue-100">{{ course.metaDescription }}</p>
-                {% endif %}
-                <div class="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-blue-100">
-                    <span class="inline-flex items-center"> {{ ux_icon('tabler:book', {class: 'w-5 h-5 mr-2'}) }} {{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }} </span>
-                    <span class="inline-flex items-center"> {{ ux_icon('tabler:calendar', {class: 'w-5 h-5 mr-2'}) }} {{ course.createdAt|date("M d, Y") }} </span>
-                    <span class="inline-flex items-center"> {{ ux_icon('tabler:certificate', {class: 'w-5 h-5 mr-2'}) }} {{ 'public.course.selfPaced'|trans({"default": "Self-paced"}) }} </span>
-                </div>
-                {% if firstLesson %}
-                    <a href="{{
-                            path(
-                                'public_article_details',
-                                {
-                                    slug: firstLesson.slug,
-                                },
-                            )
-                            }}"
-                       class="inline-flex items-center rounded-xl bg-white px-8 py-4 font-bold text-indigo-700 shadow-lg transition-all hover:scale-105 hover:shadow-2xl">
-                        {{ ux_icon('tabler:player-play-filled', {class: 'w-5 h-5 mr-2'}) }} {{ 'public.course.startCourse'|trans({"default": "Start Course"}) }}
+{% extends "base.html.twig" %}
+
+{% block body %}
+    {% set lessons = course.posts|filter(p => p.published) %}
+    {% set firstLesson = lessons|first %}
+    {% set levelLabel = course.level ? course.level.value == 'BEGINNER' ? 'public.learn.beginner'|trans({"default": "Beginner"}) : course.level.value == 'INTERMEDIATE' ? 'public.learn.intermediate'|trans({"default": "Intermediate"}) : 'public.learn.advanced'|trans({"default": "Advanced"}) : null %}
+
+    <article class="min-h-screen bg-cream pb-12 sm:pb-16">
+        <header class="border-b border-cream-border bg-cream-card">
+            <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+                <nav class="mb-7 flex items-center gap-2 text-sm font-medium text-stone-600"
+                     aria-label="{{ 'public.post.breadcrumb'|trans({"default": "Breadcrumb"}) }}">
+                    <a href="{{ path('public_learn') }}"
+                       class="inline-flex items-center rounded-md transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                        {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
+                        {{ 'public.learn.backToCourses'|trans({"default": "Back to Courses"}) }}
                     </a>
-                {% endif %}
-            </div>
-        </div>
-    </section>
-    <!-- Content -->
-    <section class="py-12">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-                <!-- Curriculum -->
-                <div class="lg:col-span-2">
-                    <div class="mb-6 flex items-end justify-between">
-                        <h2 class="text-2xl font-bold text-gray-900">{{ 'public.course.curriculum'|trans({"default": "Course Curriculum"}) }}</h2>
-                        <span class="text-sm text-gray-500"> {{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }} </span>
+                </nav>
+
+                <div class="max-w-4xl">
+                    <div class="mb-4 flex flex-wrap items-center gap-2">
+                        {% if course.category %}
+                            <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold tracking-wide text-rose-900 uppercase">
+                                {{ course.category.name }}
+                            </span>
+                        {% endif %}
+                        {% if levelLabel %}
+                            <span class="inline-flex items-center rounded-full border border-cream-border bg-cream px-3 py-1 text-xs font-bold text-stone-700">
+                                {{ levelLabel }}
+                            </span>
+                        {% endif %}
                     </div>
-                    {% if (lessons|length) > 0 %}
-                        <ol class="relative space-y-4">
-                            {% for post in lessons %}
-                                <li>
-                                    <a href="{{
-                                            path(
-                                                'public_article_details',
-                                                {
-                                                    slug: post.slug,
-                                                },
-                                            )
-                                            }}"
-                                       class="group flex items-center gap-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-indigo-300 hover:shadow-lg">
-                                        <span class="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-blue-500 text-lg font-bold text-white"> {{ loop.index }} </span>
-                                        <div class="min-w-0 flex-1">
-                                            <h3 class="text-lg font-semibold text-gray-900 transition-colors group-hover:text-indigo-700">{{ post.title }}</h3>
-                                            {% if post.metaDescription %}
-                                                <p class="mt-1 line-clamp-2 text-sm text-gray-600">{{ post.metaDescription }}</p>
-                                            {% endif %}
-                                        </div>
-                                        <span class="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white"> {{ ux_icon('tabler:player-play-filled', {class: 'w-4 h-4'}) }} </span>
-                                    </a>
-                                </li>
-                            {% endfor %}
-                        </ol>
-                    {% else %}
-                        <div class="rounded-xl border border-gray-200 bg-white px-8 py-14 text-center">
-                            {{ ux_icon('tabler:books', {class: 'mx-auto w-12 h-12 text-gray-400 mb-4'}) }}
-                            <p class="text-gray-600">{{ 'public.course.noLessons'|trans({"default": "No lessons available yet"}) }}</p>
-                        </div>
+                    <h1 class="text-4xl leading-[1.08] font-extrabold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.5rem]">
+                        {{ course.title }}
+                    </h1>
+                    {% if course.metaDescription %}
+                        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-stone-600">
+                            {{ course.metaDescription }}
+                        </p>
                     {% endif %}
                 </div>
-                <!-- Sidebar -->
-                <aside class="lg:col-span-1">
-                    <div class="sticky top-6 space-y-6">
-                        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
-                            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white">
-                                <h3 class="mb-1 text-xl font-bold">{{ 'public.course.readyToLearn'|trans({"default": "Ready to Learn?"}) }}</h3>
-                                <p class="text-sm text-blue-100">{{ 'public.course.startLearning'|trans({"default": "Start learning today with our comprehensive lessons"}) }}</p>
-                            </div>
-                            <div class="p-6">
-                                {% if firstLesson %}
-                                    <a href="{{
-                                            path(
-                                                'public_article_details',
-                                                {
-                                                    slug: firstLesson.slug,
-                                                },
-                                            )
-                                            }}"
-                                       class="mb-6 inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-3 font-semibold text-white transition-all hover:shadow-lg">
-                                        {{ ux_icon('tabler:player-play-filled', {class: 'w-4 h-4 mr-2'}) }} {{ 'public.course.startCourse'|trans({"default": "Start Course"}) }}
-                                    </a>
-                                {% endif %}
-                                <h4 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase">{{ 'public.course.thisCourseIncludes'|trans({"default": "This course includes"}) }}</h4>
-                                <ul class="space-y-3 text-sm text-gray-700">
-                                    <li class="flex items-center">{{ ux_icon('tabler:book', {class: 'w-5 h-5 mr-3 text-indigo-600'}) }}{{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }}</li>
-                                    {% if levelLabel %}
-                                        <li class="flex items-center">{{ ux_icon('tabler:chart-bar', {class: 'w-5 h-5 mr-3 text-indigo-600'}) }}{{ levelLabel }}</li>
-                                    {% endif %}
-                                    <li class="flex items-center">{{ ux_icon('tabler:infinity', {class: 'w-5 h-5 mr-3 text-indigo-600'}) }}{{ 'public.course.fullAccess'|trans({"default": "Free, unlimited access"}) }}</li>
-                                    <li class="flex items-center">{{ ux_icon('tabler:calendar', {class: 'w-5 h-5 mr-3 text-indigo-600'}) }}{{ course.createdAt|date("M d, Y") }}</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </aside>
+
+                <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-cream-border pt-5 text-sm text-stone-600">
+                    <span class="inline-flex items-center">
+                        {{ ux_icon('tabler:book', {class: 'mr-2 h-4 w-4 text-rose-700'}) }}
+                        {{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }}
+                    </span>
+                    <span class="inline-flex items-center">
+                        {{ ux_icon('tabler:calendar', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
+                        {{ course.createdAt|date("M d, Y") }}
+                    </span>
+                    <span class="inline-flex items-center">
+                        {{ ux_icon('tabler:certificate', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
+                        {{ 'public.course.selfPaced'|trans({"default": "Self-paced"}) }}
+                    </span>
+                </div>
             </div>
+        </header>
+
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:px-8 lg:py-12">
+            <main class="min-w-0">
+                <div class="mb-6 flex items-end justify-between gap-4">
+                    <h2 class="text-2xl font-bold text-stone-900">
+                        {{ 'public.course.curriculum'|trans({"default": "Course Curriculum"}) }}
+                    </h2>
+                    <span class="shrink-0 text-sm text-stone-500">
+                        {{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }}
+                    </span>
+                </div>
+
+                {% if lessons|length > 0 %}
+                    <ol class="space-y-4">
+                        {% for post in lessons %}
+                            <li>
+                                <a href="{{ path('public_article_details', {slug: post.slug}) }}"
+                                   class="group flex items-center gap-4 rounded-xl border border-cream-border bg-cream-card p-4 shadow-sm transition-all hover:border-rose-300 hover:shadow-md sm:gap-5 sm:p-5">
+                                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-900 text-sm font-bold text-cream sm:h-12 sm:w-12 sm:text-base">
+                                        {{ loop.index }}
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-base font-bold leading-snug text-stone-900 transition-colors group-hover:text-rose-700 sm:text-lg">
+                                            {{ post.title }}
+                                        </h3>
+                                        {% if post.metaDescription %}
+                                            <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-stone-600">
+                                                {{ post.metaDescription }}
+                                            </p>
+                                        {% endif %}
+                                    </div>
+                                    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cream-border text-rose-700 transition-colors group-hover:border-rose-700 group-hover:bg-rose-700 group-hover:text-cream">
+                                        {{ ux_icon('tabler:arrow-right', {class: 'h-4 w-4'}) }}
+                                    </span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <div class="rounded-xl border border-cream-border bg-cream-card px-8 py-14 text-center">
+                        {{ ux_icon('tabler:books', {class: 'mx-auto mb-4 h-12 w-12 text-stone-400'}) }}
+                        <p class="text-stone-600">
+                            {{ 'public.course.noLessons'|trans({"default": "No lessons available yet"}) }}
+                        </p>
+                    </div>
+                {% endif %}
+            </main>
+
+            <aside>
+                <div class="space-y-4 lg:sticky lg:top-6">
+                    <section class="overflow-hidden rounded-xl border border-cream-border bg-cream-card">
+                        {% if firstLesson %}
+                            <div class="p-5">
+                                <h2 class="text-xl font-bold text-stone-900">
+                                    {{ 'public.course.readyToLearn'|trans({"default": "Ready to Learn?"}) }}
+                                </h2>
+                                <p class="mt-2 text-sm leading-relaxed text-stone-600">
+                                    {{ 'public.course.startLearning'|trans({"default": "Start learning today with our comprehensive lessons"}) }}
+                                </p>
+                                <a href="{{ path('public_article_details', {slug: firstLesson.slug}) }}"
+                                   class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-4 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                                    {{ ux_icon('tabler:player-play-filled', {class: 'mr-2 h-4 w-4'}) }}
+                                    {{ 'public.course.startCourse'|trans({"default": "Start Course"}) }}
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        <dl class="border-t border-cream-border">
+                            <div class="px-5 py-4">
+                                <dt class="text-xs font-semibold uppercase text-stone-500">
+                                    {{ 'public.course.thisCourseIncludes'|trans({"default": "This course includes"}) }}
+                                </dt>
+                                <dd class="mt-3 space-y-3 text-sm text-stone-700">
+                                    <span class="flex items-center">
+                                        {{ ux_icon('tabler:book', {class: 'mr-3 h-5 w-5 text-rose-700'}) }}
+                                        {{ lessons|length }} {{ 'public.learn.lessons'|trans({"default": "Lessons"}) }}
+                                    </span>
+                                    {% if levelLabel %}
+                                        <span class="flex items-center">
+                                            {{ ux_icon('tabler:chart-bar', {class: 'mr-3 h-5 w-5 text-rose-700'}) }}
+                                            {{ levelLabel }}
+                                        </span>
+                                    {% endif %}
+                                    <span class="flex items-center">
+                                        {{ ux_icon('tabler:infinity', {class: 'mr-3 h-5 w-5 text-rose-700'}) }}
+                                        {{ 'public.course.fullAccess'|trans({"default": "Free, unlimited access"}) }}
+                                    </span>
+                                    <span class="flex items-center">
+                                        {{ ux_icon('tabler:calendar', {class: 'mr-3 h-5 w-5 text-rose-700'}) }}
+                                        {{ course.createdAt|date("M d, Y") }}
+                                    </span>
+                                </dd>
+                            </div>
+                        </dl>
+                    </section>
+                </div>
+            </aside>
         </div>
-    </section>
-</div>
+
+        <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <a href="{{ path('public_learn') }}"
+               class="inline-flex items-center rounded-md px-2 py-1 font-semibold text-rose-700 transition-colors hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                {{ ux_icon('tabler:arrow-left', {class: 'mr-2 h-4 w-4'}) }}
+                {{ 'public.learn.backToCourses'|trans({"default": "Back to Courses"}) }}
+            </a>
+        </div>
+    </article>
 {% endblock %}

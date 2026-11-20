@@ -8,6 +8,14 @@
                 title: metaTitle ?? 'public.home.metaTitle'|trans,
                 description: metaDescription ?? 'public.home.metaDescription'|trans
             ) }}
+            {# Open Graph (Facebook, LinkedIn, WhatsApp, Discord) #}
+            {{ open_graph(
+                title: metaTitle ?? 'default.metaTitle'|trans,
+                description: metaDescription ?? 'default.metaDescription'|trans,
+                url: app.request.uri,
+                image_url: metaImage ?? asset('images/og-default.png'),
+                type: 'website'
+            ) }}
             <title>{{ metaTitle ?? 'public.home.metaTitle'|trans ~ ' - Zorstack' }}</title>
         {% endblock %}
         <link rel="icon"
