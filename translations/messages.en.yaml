@@ -196,6 +196,8 @@ public:
         emailInvalid: "Please provide a valid email address."
         subjectRequired: "Please provide a subject."
         messageRequired: "Please write a message."
+        turnstileMissing: "Please complete the security check."
+        turnstileFailed: "The security check failed. Please try again."
     articles:
         allArticles: "All Articles"
         searchLabel: "Search articles"

@@ -191,6 +191,8 @@ public:
         emailInvalid: "Por favor, indique um endereço de e-mail válido."
         subjectRequired: "Por favor, indique o assunto."
         messageRequired: "Por favor, escreva a sua mensagem."
+        turnstileMissing: "Complete a verificação de segurança."
+        turnstileFailed: "A verificação de segurança falhou. Tente novamente."
     articles:
         allArticles: "Todos os Artigos"
         searchLabel: "Pesquisar artigos"

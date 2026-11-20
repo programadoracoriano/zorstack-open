@@ -43,7 +43,7 @@ class PublicContactTest extends WebTestCase
         $client->followRedirect();
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('.bg-green-50');
+        $this->assertSelectorExists('.bg-rose-50');
     }
 
     public function testContactFormShowsValidationErrorsOnEmptySubmit(): void
@@ -66,6 +66,6 @@ class PublicContactTest extends WebTestCase
         $client->submit($form);
 
         $this->assertResponseStatusCodeSame(422);
-        $this->assertSelectorExists('.text-red-600');
+        $this->assertSelectorExists('.text-rose-700');
     }
 }

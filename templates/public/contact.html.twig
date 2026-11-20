@@ -1,120 +1,168 @@
 {% extends "base.html.twig" %}
+
 {% block meta %}
     {{ parent() }}
     {{ meta_tags(title: 'public.contact.title'|trans, description: 'public.contact.description'|trans) }}
 {% endblock %}
 
 {% block body %}
-    <div class="min-h-screen bg-gray-50 pb-20">
-        <!-- Hero Header -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-800 text-white">
-            <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
-            <div class="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-indigo-500/30 blur-3xl"></div>
-            <div class="relative mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8">
-                <span class="mb-4 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100 backdrop-blur"> {{ ux_icon('tabler:sparkles', {class: 'w-4 h-4 mr-1.5 text-cyan-300'}) }} {{ 'public.contact.badge'|trans({"default": "Get in Touch"}) }} </span>
-                <h1 class="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ 'public.contact.title'|trans({"default": "Contact Us"}) }}</h1>
-                <p class="mx-auto max-w-2xl text-lg text-blue-100">
+    <article class="min-h-screen bg-cream pb-12 sm:pb-16">
+        <header class="border-b border-cream-border bg-cream-card">
+            <div class="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14 lg:px-8">
+                <p class="mb-3 inline-flex items-center text-xs font-bold tracking-[0.18em] text-rose-700 uppercase">
+                    {{ ux_icon('tabler:sparkles', {class: 'mr-1.5 h-4 w-4'}) }}
+                    {{ 'public.contact.badge'|trans({"default": "Get in Touch"}) }}
+                </p>
+                <h1 class="mx-auto max-w-4xl text-4xl leading-[1.08] font-extrabold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.5rem]">
+                    {{ 'public.contact.title'|trans({"default": "Contact Us"}) }}
+                </h1>
+                <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-600">
                     {{ 'public.contact.description'|trans({
                         "default": "Have a question, feedback or a partnership inquiry? We would love to hear from you."
                     }) }}
                 </p>
             </div>
-        </section>
-        <!-- Main Content Grid -->
-        <div class="mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-                <!-- Left: Contact Information Cards -->
-                <div class="space-y-6 lg:col-span-1">
-                    <!-- Info Card -->
-                    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8">
-                        <h2 class="mb-6 text-xl font-bold text-gray-900">{{ 'public.contact.infoTitle'|trans({"default": "Contact Information"}) }}</h2>
-                        <div class="space-y-6 text-sm">
-                            <div class="flex items-start gap-4">
-                                <span class="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"> {{ ux_icon('tabler:mail', {class: 'w-5 h-5'}) }} </span>
-                                <div>
-                                    <span class="block text-xs font-semibold tracking-wider text-gray-500 uppercase"> {{ 'public.contact.email'|trans({"default": "Email"}) }} </span>
-                                    <a href="mailto:contact@zorstack.com"
-                                       class="text-base font-medium text-blue-600 hover:underline">contact@zorstack.com</a>
+        </header>
+
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:px-8 lg:py-12">
+            <aside>
+                <div class="space-y-4 lg:sticky lg:top-6">
+                    <section class="rounded-xl border border-cream-border bg-cream-card p-5 sm:p-6">
+                        <h2 class="text-lg font-bold text-stone-900">
+                            {{ 'public.contact.infoTitle'|trans({"default": "Contact Information"}) }}
+                        </h2>
+                        <dl class="mt-5 space-y-5 text-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700">
+                                    {{ ux_icon('tabler:mail', {class: 'h-5 w-5'}) }}
+                                </span>
+                                <div class="min-w-0">
+                                    <dt class="text-xs font-semibold text-stone-500 uppercase">
+                                        {{ 'public.contact.email'|trans({"default": "Email"}) }}
+                                    </dt>
+                                    <dd class="mt-1">
+                                        <a href="mailto:contact@zorstack.com"
+                                           class="break-all font-semibold text-rose-700 transition-colors hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                                            contact@zorstack.com
+                                        </a>
+                                    </dd>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-4">
-                                <span class="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> {{ ux_icon('tabler:clock', {class: 'w-5 h-5'}) }} </span>
+                            <div class="flex items-start gap-3">
+                                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cream-border bg-cream text-stone-700">
+                                    {{ ux_icon('tabler:clock', {class: 'h-5 w-5 text-rose-700'}) }}
+                                </span>
                                 <div>
-                                    <span class="block text-xs font-semibold tracking-wider text-gray-500 uppercase"> {{ 'public.contact.responseTime'|trans({"default": "Response Time"}) }} </span>
-                                    <span class="font-medium text-gray-700"> {{ 'public.contact.responseTimeText'|trans({"default": "Within 24 business hours"}) }} </span>
+                                    <dt class="text-xs font-semibold text-stone-500 uppercase">
+                                        {{ 'public.contact.responseTime'|trans({"default": "Response Time"}) }}
+                                    </dt>
+                                    <dd class="mt-1 font-semibold text-stone-700">
+                                        {{ 'public.contact.responseTimeText'|trans({"default": "Within 24 business hours"}) }}
+                                    </dd>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <!-- Explore Links Card -->
-                    <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 p-6 text-white shadow-lg sm:p-8">
-                        <h3 class="mb-2 text-lg font-bold">{{ 'public.contact.exploreTitle'|trans({"default": "Looking for content?"}) }}</h3>
-                        <p class="mb-6 text-sm text-blue-100">
+                        </dl>
+                    </section>
+
+                    <section class="rounded-xl bg-rose-900 p-5 text-cream sm:p-6">
+                        <h2 class="text-lg font-bold">
+                            {{ 'public.contact.exploreTitle'|trans({"default": "Looking for content?"}) }}
+                        </h2>
+                        <p class="mt-2 text-sm leading-relaxed text-cream/80">
                             {{ 'public.contact.exploreDescription'|trans({
                                 "default": "Explore our tutorials, interactive courses and insightful articles."
                             }) }}
                         </p>
-                        <div class="space-y-3">
-                            <a href="{{ path("public_learn") }}"
-                               class="inline-flex w-full items-center justify-between rounded-lg bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20">
-                                <span class="inline-flex items-center"> {{ ux_icon('tabler:school', {class: 'w-4 h-4 mr-2'}) }} {{ 'common.learn'|trans({"default": "Courses"}) }} </span>
-                                {{ ux_icon('tabler:arrow-right', {class: 'w-4 h-4'}) }}
+                        <div class="mt-5 space-y-2">
+                            <a href="{{ path('public_learn') }}"
+                               class="group flex items-center justify-between rounded-lg border border-cream/30 px-4 py-3 text-sm font-bold transition-colors hover:border-cream hover:bg-rose-700 focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none">
+                                <span class="inline-flex items-center">
+                                    {{ ux_icon('tabler:school', {class: 'mr-2 h-4 w-4'}) }}
+                                    {{ 'common.learn'|trans({"default": "Learn"}) }}
+                                </span>
+                                {{ ux_icon('tabler:arrow-right', {class: 'h-4 w-4 transition-transform group-hover:translate-x-1'}) }}
                             </a>
-                            <a href="{{ path("public_article_list") }}"
-                               class="inline-flex w-full items-center justify-between rounded-lg bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20">
-                                <span class="inline-flex items-center"> {{ ux_icon('tabler:book', {class: 'w-4 h-4 mr-2'}) }} {{ 'common.articles'|trans({"default": "Articles"}) }} </span>
-                                {{ ux_icon('tabler:arrow-right', {class: 'w-4 h-4'}) }}
+                            <a href="{{ path('public_article_list') }}"
+                               class="group flex items-center justify-between rounded-lg border border-cream/30 px-4 py-3 text-sm font-bold transition-colors hover:border-cream hover:bg-rose-700 focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none">
+                                <span class="inline-flex items-center">
+                                    {{ ux_icon('tabler:article', {class: 'mr-2 h-4 w-4'}) }}
+                                    {{ 'common.articles'|trans({"default": "Articles"}) }}
+                                </span>
+                                {{ ux_icon('tabler:arrow-right', {class: 'h-4 w-4 transition-transform group-hover:translate-x-1'}) }}
                             </a>
                         </div>
-                    </div>
+                    </section>
                 </div>
-                <!-- Right: Contact Form -->
-                <div class="lg:col-span-2">
-                    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg sm:p-10">
-                        <!-- Flash Message -->
-                        {% for message in app.flashes('success') %}
-                            <div class="mb-8 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-900">
-                                <span class="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-green-200 text-green-800"> {{ ux_icon('tabler:check', {class: 'w-4 h-4'}) }} </span>
-                                <div>
-                                    <h4 class="text-sm font-bold">{{ 'public.contact.sentSuccessTitle'|trans({"default": "Message Sent!"}) }}</h4>
-                                    <p class="mt-0.5 text-sm text-green-800">{{ message }}</p>
-                                </div>
-                            </div>
-                        {% endfor %} {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-6' }}) }}
-                        <!-- Name & Email -->
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            </aside>
+
+            <main class="min-w-0">
+                <div class="rounded-xl border border-cream-border bg-cream-card p-5 shadow-sm sm:p-8">
+                    {% for message in app.flashes('success') %}
+                        <div class="mb-7 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900"
+                             role="status">
+                            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-900 text-cream">
+                                {{ ux_icon('tabler:check', {class: 'h-4 w-4'}) }}
+                            </span>
                             <div>
-                                {{ form_label(form.name, null, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.name) }} {% if form.name.vars.errors|length > 0 %}
-                                <div class="mt-2 text-sm font-medium text-red-600">{{ form_errors(form.name) }}</div>
-{% endif %}
-</div>
-<div>
-    {{ form_label(form.email, null, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.email) }} {% if form.email.vars.errors|length > 0 %}
-    <div class="mt-2 text-sm font-medium text-red-600">{{ form_errors(form.email) }}</div>
-{% endif %}
-</div>
-</div>
-<!-- Subject -->
-<div>
-    {{ form_label(form.subject, null, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.subject) }} {% if form.subject.vars.errors|length > 0 %}
-    <div class="mt-2 text-sm font-medium text-red-600">{{ form_errors(form.subject) }}</div>
-{% endif %}
-</div>
-<!-- Message -->
-<div>
-    {{ form_label(form.message, null, {label_attr: {class: 'block text-sm font-semibold text-gray-700 mb-2' }}) }} {{ form_widget(form.message) }} {% if form.message.vars.errors|length > 0 %}
-    <div class="mt-2 text-sm font-medium text-red-600">{{ form_errors(form.message) }}</div>
-{% endif %}
-</div>
-<!-- Submit Button -->
-<div class="pt-2">
-    <button type="submit"
-            class="inline-flex w-full transform items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-8 py-3.5 font-semibold text-white transition-all duration-200 hover:from-indigo-700 hover:to-blue-700 hover:shadow-lg sm:w-auto">{{ ux_icon('tabler:send', {class: 'w-4 h-4 mr-2'}) }} {{ 'public.contact.sendMessage'|trans({"default": "Send Message"}) }}</button>
-</div>
-{{ form_end(form) }}
-</div>
-</div>
-</div>
-</div>
-</div>
+                                <h2 class="text-sm font-bold">
+                                    {{ 'public.contact.sentSuccessTitle'|trans({"default": "Message Sent!"}) }}
+                                </h2>
+                                <p class="mt-0.5 text-sm text-rose-700">{{ message }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-6'}}) }}
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div>
+                            {{ form_label(form.name, null, {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
+                            {{ form_widget(form.name) }}
+                            {% if form.name.vars.errors|length > 0 %}
+                                <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.name) }}</div>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {{ form_label(form.email, null, {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
+                            {{ form_widget(form.email) }}
+                            {% if form.email.vars.errors|length > 0 %}
+                                <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.email) }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        {{ form_label(form.subject, null, {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
+                        {{ form_widget(form.subject) }}
+                        {% if form.subject.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.subject) }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {{ form_label(form.message, null, {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
+                        {{ form_widget(form.message) }}
+                        {% if form.message.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.message) }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {{ form_widget(form.captcha) }}
+                        {% if form.captcha.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.captcha) }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="submit"
+                                class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none sm:w-auto">
+                            {{ ux_icon('tabler:send', {class: 'mr-2 h-4 w-4'}) }}
+                            {{ 'public.contact.sendMessage'|trans({"default": "Send Message"}) }}
+                        </button>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            </main>
+        </div>
+    </article>
 {% endblock %}
