@@ -9,6 +9,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use VuillaumeAgency\TurnstileBundle\Type\TurnstileType;
 
 /**
  * @extends AbstractType<ContactInput>
@@ -24,7 +25,7 @@ class ContactType extends AbstractType
                 'attr' => [
                     'placeholder' => 'public.contact.namePlaceholder',
                     'autocomplete' => 'name',
-                    'class' => 'w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-900',
+                    'class' => 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none',
                 ],
             ])
             ->add('email', EmailType::class, [
@@ -33,7 +34,7 @@ class ContactType extends AbstractType
                 'attr' => [
                     'placeholder' => 'public.contact.emailPlaceholder',
                     'autocomplete' => 'email',
-                    'class' => 'w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-900',
+                    'class' => 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none',
                 ],
             ])
             ->add('subject', TextType::class, [
@@ -41,7 +42,7 @@ class ContactType extends AbstractType
                 'empty_data' => '',
                 'attr' => [
                     'placeholder' => 'public.contact.subjectPlaceholder',
-                    'class' => 'w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-900',
+                    'class' => 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none',
                 ],
             ])
             ->add('message', TextareaType::class, [
@@ -50,8 +51,18 @@ class ContactType extends AbstractType
                 'attr' => [
                     'rows' => 5,
                     'placeholder' => 'public.contact.messagePlaceholder',
-                    'class' => 'w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-900 resize-y',
+                    'class' => 'w-full resize-y rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none',
                 ],
+            ])
+            ->add('captcha', TurnstileType::class, [
+                'label' => false,
+                'attr' => [
+                    'class' => 'cf-turnstile',
+                    'data-action' => 'contact',
+                    'data-theme' => 'light',
+                ],
+                'missing_response_message' => 'public.contact.turnstileMissing',
+                'verification_failed_message' => 'public.contact.turnstileFailed',
             ]);
     }
 
