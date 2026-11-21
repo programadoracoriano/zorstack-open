@@ -50,9 +50,6 @@
             ".php-cs-fixer.dist.php"
         ]
     },
-    "friendsofsymfony/ckeditor-bundle": {
-        "version": "2.8.0"
-    },
     "knplabs/knp-paginator-bundle": {
         "version": "v6.11.0"
     },

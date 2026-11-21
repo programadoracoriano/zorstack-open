@@ -21,12 +21,12 @@
                     }) }}
                 </p>
                 <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ path('public_learn') }}"
+                    <a href="{{ path("public_learn") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none sm:w-auto">
                         {{ ux_icon('tabler:book', {class: 'mr-2 h-5 w-5'}) }}
                         {{ 'public.home.exploreCourses'|trans({"default": "Explore Courses"}) }}
                     </a>
-                    <a href="{{ path('public_article_list') }}"
+                    <a href="{{ path("public_article_list") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg border border-cream-border bg-cream px-6 py-3 text-sm font-bold text-stone-900 transition-colors hover:border-rose-300 hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none sm:w-auto">
                         {{ ux_icon('tabler:article', {class: 'mr-2 h-5 w-5 text-rose-700'}) }}
                         {{ 'public.home.readArticles'|trans({"default": "Read Articles"}) }}
@@ -35,15 +35,21 @@
 
                 <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-3 border-t border-cream-border pt-6">
                     <div>
-                        <dd class="text-2xl font-extrabold text-rose-900">{{ latestCourses|length }}</dd>
+                        <dd class="text-2xl font-extrabold text-rose-900">
+                            {{ latestCourses|length }}
+                        </dd>
                         <dt class="mt-1 text-xs font-semibold text-stone-500 uppercase">{{ 'public.home.courses'|trans({"default": "Courses"}) }}</dt>
                     </div>
                     <div class="border-x border-cream-border">
-                        <dd class="text-2xl font-extrabold text-rose-900">{{ latestPosts|length }}</dd>
+                        <dd class="text-2xl font-extrabold text-rose-900">
+                            {{ latestPosts|length }}
+                        </dd>
                         <dt class="mt-1 text-xs font-semibold text-stone-500 uppercase">{{ 'public.home.articles'|trans({"default": "Articles"}) }}</dt>
                     </div>
                     <div>
-                        <dd class="text-2xl font-extrabold text-rose-900">∞</dd>
+                        <dd class="text-2xl font-extrabold text-rose-900">
+                            ∞
+                        </dd>
                         <dt class="mt-1 text-xs font-semibold text-stone-500 uppercase">{{ 'public.home.knowledge'|trans({"default": "Knowledge"}) }}</dt>
                     </div>
                 </dl>
@@ -64,7 +70,7 @@
                             {{ 'public.home.expandYourSkills'|trans({"default": "Expand your skills with our newest learning paths"}) }}
                         </p>
                     </div>
-                    <a href="{{ path('public_learn') }}"
+                    <a href="{{ path("public_learn") }}"
                        class="hidden shrink-0 items-center rounded-lg border border-cream-border bg-cream-card px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 sm:inline-flex">
                         {{ 'public.home.viewAll'|trans({"default": "View All"}) }}
                         {{ ux_icon('tabler:arrow-right', {class: 'ml-2 h-4 w-4'}) }}
@@ -77,7 +83,7 @@
                             {{ include('public/course/_course_card.html.twig', {course: course}) }}
                         {% endfor %}
                     </div>
-                    <a href="{{ path('public_learn') }}"
+                    <a href="{{ path("public_learn") }}"
                        class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 sm:hidden">
                         {{ 'public.home.viewAllCourses'|trans({"default": "View All Courses"}) }}
                     </a>
@@ -104,7 +110,7 @@
                             {{ 'public.home.stayUpdated'|trans({"default": "Stay updated with fresh insights and tips"}) }}
                         </p>
                     </div>
-                    <a href="{{ path('public_article_list') }}"
+                    <a href="{{ path("public_article_list") }}"
                        class="hidden shrink-0 items-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 sm:inline-flex">
                         {{ 'public.home.viewAll'|trans({"default": "View All"}) }}
                         {{ ux_icon('tabler:arrow-right', {class: 'ml-2 h-4 w-4'}) }}
@@ -154,7 +160,7 @@
                             </article>
                         {% endfor %}
                     </div>
-                    <a href="{{ path('public_article_list') }}"
+                    <a href="{{ path("public_article_list") }}"
                        class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 sm:hidden">
                         {{ 'public.home.viewAllArticles'|trans({"default": "View All Articles"}) }}
                     </a>
@@ -173,16 +179,14 @@
                     {{ 'public.home.ctaTitle'|trans({"default": "Ready to Start Learning?"}) }}
                 </h2>
                 <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-cream/80">
-                    {{ 'public.home.ctaDescription'|trans({
-                        "default": "Explore our courses and articles to expand your knowledge"
-                    }) }}
+                    {{ 'public.home.ctaDescription'|trans({"default": "Explore our courses and articles to expand your knowledge"}) }}
                 </p>
                 <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ path('public_learn') }}"
+                    <a href="{{ path("public_learn") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg bg-cream-card px-6 py-3 text-sm font-bold text-rose-900 transition-colors hover:bg-cream focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none sm:w-auto">
                         {{ 'public.home.startLearning'|trans({"default": "Start Learning Today"}) }}
                     </a>
-                    <a href="{{ path('public_article_list') }}"
+                    <a href="{{ path("public_article_list") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg border border-cream/50 px-6 py-3 text-sm font-bold text-cream transition-colors hover:border-cream hover:bg-rose-700 focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none sm:w-auto">
                         {{ 'public.home.browseContent'|trans({"default": "Browse Content"}) }}
                     </a>
