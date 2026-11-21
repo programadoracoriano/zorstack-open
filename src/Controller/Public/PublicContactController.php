@@ -15,7 +15,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PublicContactController extends AbstractController
 {
-    #[Route('/contact', name: 'public_contact', methods: ['GET', 'POST'])]
+    #[Route('/contact', name: 'public_contact', methods: ['GET', 'POST'], options: ['sitemap' => ['priority' => 1.0, 'changefreq' => 'daily']])]
     public function contact(
         Request $request,
         MailerInterface $mailer,

@@ -133,8 +133,8 @@ public:
     home:
         welcomeTitle: "Bem-vindo ao Zorstack"
         welcomeSubtitle: "Descubra cursos, artigos perspicazes e conhecimentos especializados para acelerar a sua jornada de aprendizagem"
-        metaTitle: "Zorstack"
-        metaDescription: "Descubra cursos e artigos para expandir os seus conhecimentos"
+        metaTitle: "Zorstack — Melhore as suas Habilidades de Programação"
+        metaDescription: "Cursos e artigos diretos para ajudá-lo a aprender desenvolvimento de software, melhorar suas habilidades de programação e se tornar um programador mestre."
         exploreCourses: "Explorar Cursos"
         readArticles: "Ler Artigos"
         latestCourses: "Últimos Cursos"
