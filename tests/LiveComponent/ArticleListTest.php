@@ -59,6 +59,15 @@ class ArticleListTest extends WebTestCase
 
     public function testChangingSearchTextResetsPagination(): void
     {
+        $em = $this->getEntityManager();
+        for ($i = 1; $i <= 25; $i++) {
+            $article = $this->createTestPost(
+                title: "Article {$i}",
+                slug: "article-{$i}",
+                published: true,
+            );
+        }
+        $em->flush();
         $component = $this->createLiveComponent('Lists:ArticleList', ['page' => 3], $this->client);
         $component->set('search', 'Symfony');
 

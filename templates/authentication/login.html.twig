@@ -9,7 +9,7 @@
     <div class="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-cream px-4 py-12 sm:px-6">
         <div class="w-full max-w-md">
             <div class="mb-6 text-center">
-                <a href="{{ path('public_home') }}"
+                <a href="{{ path("public_home") }}"
                    class="inline-block rounded-md text-2xl font-extrabold tracking-tight focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none"
                    aria-label="{{ 'auth.login.backToHome'|trans }}">
                     <span class="text-rose-700">Zor</span><span class="text-stone-900">Stack</span>
@@ -36,7 +36,8 @@
 
                 <div class="space-y-5">
                     <div>
-                        <label for="username" class="mb-2 block text-sm font-semibold text-stone-900">
+                        <label for="username"
+                               class="mb-2 block text-sm font-semibold text-stone-900">
                             {{ 'auth.login.email'|trans({"default": "Email"}) }}
                         </label>
                         <input type="email"
@@ -50,7 +51,8 @@
                     </div>
 
                     <div>
-                        <label for="password" class="mb-2 block text-sm font-semibold text-stone-900">
+                        <label for="password"
+                               class="mb-2 block text-sm font-semibold text-stone-900">
                             {{ 'auth.login.password'|trans({"default": "Password"}) }}
                         </label>
                         <input type="password"
@@ -62,7 +64,8 @@
                     </div>
 
                     <div>
-                        <label for="totp_code" class="mb-2 block text-sm font-semibold text-stone-900">
+                        <label for="totp_code"
+                               class="mb-2 block text-sm font-semibold text-stone-900">
                             {{ 'auth.login.twoFactor'|trans({"default": "Two-factor code"}) }}
                             <span class="ml-1 font-normal text-stone-500">
                                 {{ 'auth.login.twoFactorOptional'|trans({"default": "(optional)"}) }}
@@ -99,7 +102,7 @@
                     <p class="mb-3 text-sm text-stone-600">
                         {{ 'auth.login.noAccount'|trans({"default": "Don't have an account yet?"}) }}
                     </p>
-                    <a href="{{ path('app_signup') }}"
+                    <a href="{{ path("app_signup") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                         {{ ux_icon('mdi:account-plus', {class: 'mr-2 h-4 w-4'}) }}
                         {{ 'auth.login.createAccount'|trans({"default": "Create account"}) }}

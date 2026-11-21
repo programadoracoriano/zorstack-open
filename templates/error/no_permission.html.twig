@@ -22,20 +22,18 @@
                     {{ 'error.noPermission'|trans({"default": "Access denied"}) }}
                 </h1>
                 <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-stone-600">
-                    {{ 'error.noPermissionDescription'|trans({
-                        "default": "You do not have permission to access this page."
-                    }) }}
+                    {{ 'error.noPermissionDescription'|trans({"default": "You do not have permission to access this page."}) }}
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
                     {% if app.user %}
-                        <a href="{{ path('public_home') }}"
+                        <a href="{{ path("public_home") }}"
                            class="inline-flex items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                             {{ ux_icon('tabler:home', {class: 'mr-2 h-4 w-4'}) }}
                             {{ 'common.home'|trans({"default": "Home"}) }}
                         </a>
                     {% else %}
-                        <a href="{{ path('app_login') }}"
+                        <a href="{{ path("app_login") }}"
                            class="inline-flex items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                             {{ ux_icon('mdi:login', {class: 'mr-2 h-4 w-4'}) }}
                             {{ 'auth.login.submit'|trans({"default": "Log in"}) }}
@@ -44,7 +42,7 @@
 
                     <button type="button"
                             id="no-permission-back"
-                            data-fallback-url="{{ path('public_home') }}"
+                            data-fallback-url="{{ path("public_home") }}"
                             class="inline-flex items-center justify-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-stone-900 transition-colors hover:border-rose-300 hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
                         {{ ux_icon('tabler:arrow-left', {class: 'mr-2 h-4 w-4'}) }}
                         {{ 'error.goBack'|trans({"default": "Go back"}) }}
