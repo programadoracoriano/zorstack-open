@@ -1,25 +1,39 @@
+{% set currentRoute = app.request.attributes.get('_route') %}
+{% set defaultCanonical = currentRoute
+    ? url(currentRoute, app.request.attributes.get('_route_params', {}))
+    : app.request.schemeAndHttpHost ~ app.request.pathInfo %}
 <!DOCTYPE html>
 <html lang="{{ app.request.locale|default("pt") }}">
     <head>
         {% block meta %}
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <link rel="icon" href="{{ asset("images/icon.png") }}">
             {{ meta_tags(
                 title: metaTitle ?? 'public.home.metaTitle'|trans({"default": "Zorstack"}),
                 description: metaDescription ?? 'public.home.metaDescription'|trans({"default": "Courses and articles to support your learning journey"}),
-                canonical: canonicalUrl ?? url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params'))
+                canonical: canonicalUrl ?? defaultCanonical,
             ) }}
+            <meta name="image"
+                  content="{{ metaImage ?? absolute_url(asset('images/logo.png')) }}">
             {{ open_graph(
                 title: metaTitle ?? 'default.metaTitle'|trans,
                 description: metaDescription ?? 'default.metaDescription'|trans,
                 url: app.request.uri,
-                image_url: metaImage ?? asset('images/og-default.png'),
+                image_url: metaImage ?? absolute_url(asset('images/logo.png')),
                 type: 'website'
             ) }}
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title"
+                  content="{{ metaTitle ?? 'public.home.metaTitle'|trans({"default": "Zorstack"}) }}">
+            <meta name="twitter:description"
+                  content="{{ metaDescription ?? 'public.home.metaDescription'|trans({
+    "default": "Courses and articles to support your learning journey"
+}) }}">
+            <meta name="twitter:image"
+                  content="{{ metaImage ?? absolute_url(asset('images/logo.png')) }}">
             <title>{{ metaTitle ?? 'public.home.metaTitle'|trans({"default": "Zorstack"}) ~ ' - Zorstack' }}</title>
         {% endblock %}
-        <link rel="icon"
-              href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>" />
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset("styles/app.css") }}" />
             <link rel="stylesheet"

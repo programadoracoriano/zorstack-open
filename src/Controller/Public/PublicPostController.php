@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class PublicPostController extends AbstractController
 {
-    #[Route('/articles', name: 'public_article_list', methods: ['GET'])]
+    #[Route('/articles', name: 'public_article_list', methods: ['GET'], options: ['sitemap' => ['priority' => 1.0, 'changefreq' => 'daily']])]
     public function listPosts(TranslatorInterface $translator): Response
     {
         return $this->render('public/post/list.html.twig', [

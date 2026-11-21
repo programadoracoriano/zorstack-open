@@ -12,3 +12,7 @@ controllers:
 
 _liip_imagine:
   resource: '@LiipImagineBundle/Resources/config/routing.yaml'
+
+presta_sitemap:
+    resource: "@PrestaSitemapBundle/config/routing.php"
+    prefix: /

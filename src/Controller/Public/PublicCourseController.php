@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class PublicCourseController extends AbstractController
 {
-    #[Route('/learn', name: 'public_learn', methods: ['GET'])]
+    #[Route('/learn', name: 'public_learn', methods: ['GET'], options: ['sitemap' => ['priority' => 1.0, 'changefreq' => 'daily']])]
     public function learnPage(TranslatorInterface $translator): Response
     {
         return $this->render('public/course/list.html.twig', [
