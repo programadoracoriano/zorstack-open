@@ -9,7 +9,7 @@
     <div class="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-cream px-4 py-12 sm:px-6">
         <div class="w-full max-w-md">
             <div class="mb-6 text-center">
-                <a href="{{ path('public_home') }}"
+                <a href="{{ path("public_home") }}"
                    class="inline-block rounded-md text-2xl font-extrabold tracking-tight focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none"
                    aria-label="{{ 'auth.signup.backToHome'|trans }}">
                     <span class="text-rose-700">Zor</span><span class="text-stone-900">Stack</span>
@@ -20,64 +20,64 @@
             </div>
 
             <div class="rounded-xl border border-cream-border bg-cream-card p-6 shadow-md sm:p-8">
-                {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-6'}}) }}
-                <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">
-                    {{ 'auth.signup.title'|trans({"default": "Create account"}) }}
-                </h1>
+                {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-6' }}) }}
+                    <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">
+                        {{ 'auth.signup.title'|trans({"default": "Create account"}) }}
+                    </h1>
 
-                <div>
-                    {{ form_label(form.email, 'auth.signup.email'|trans({"default": "Email"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
-                    {{ form_widget(form.email, {attr: {
-                        autocomplete: 'email',
-                        placeholder: 'auth.signup.emailPlaceholder'|trans({"default": "your.email@example.com"}),
-                        class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
-                    }}) }}
-                    {% if form.email.vars.errors|length > 0 %}
-                        <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.email) }}</div>
-                    {% endif %}
-                </div>
+                    <div>
+                        {{ form_label(form.email, 'auth.signup.email'|trans({"default": "Email"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900' }}) }}
+                        {{ form_widget(form.email, {attr: {
+                            autocomplete: 'email',
+                            placeholder: 'auth.signup.emailPlaceholder'|trans({"default": "your.email@example.com"}),
+                            class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
+                        }}) }}
+                        {% if form.email.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.email) }}</div>
+                        {% endif %}
+                    </div>
 
-                <div>
-                    {{ form_label(form.password.first, 'auth.signup.password'|trans({"default": "Password"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
-                    {{ form_widget(form.password.first, {attr: {
-                        autocomplete: 'new-password',
-                        placeholder: 'auth.signup.passwordPlaceholder'|trans({"default": "At least 8 characters"}),
-                        class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
-                    }}) }}
-                    {% if form.password.first.vars.errors|length > 0 %}
-                        <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.password.first) }}</div>
-                    {% endif %}
-                </div>
+                    <div>
+                        {{ form_label(form.password.first, 'auth.signup.password'|trans({"default": "Password"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900' }}) }}
+                        {{ form_widget(form.password.first, {attr: {
+                            autocomplete: 'new-password',
+                            placeholder: 'auth.signup.passwordPlaceholder'|trans({"default": "At least 8 characters"}),
+                            class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
+                        }}) }}
+                        {% if form.password.first.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.password.first) }}</div>
+                        {% endif %}
+                    </div>
 
-                <div>
-                    {{ form_label(form.password.second, 'auth.signup.repeatPassword'|trans({"default": "Repeat password"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900'}}) }}
-                    {{ form_widget(form.password.second, {attr: {
-                        autocomplete: 'new-password',
-                        placeholder: 'auth.signup.repeatPasswordPlaceholder'|trans({"default": "Repeat your password"}),
-                        class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
-                    }}) }}
-                    {% if form.password.second.vars.errors|length > 0 %}
-                        <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.password.second) }}</div>
-                    {% endif %}
-                </div>
+                    <div>
+                        {{ form_label(form.password.second, 'auth.signup.repeatPassword'|trans({"default": "Repeat password"}), {label_attr: {class: 'mb-2 block text-sm font-semibold text-stone-900' }}) }}
+                        {{ form_widget(form.password.second, {attr: {
+                            autocomplete: 'new-password',
+                            placeholder: 'auth.signup.repeatPasswordPlaceholder'|trans({"default": "Repeat your password"}),
+                            class: 'w-full rounded-lg border border-cream-border bg-cream-card px-4 py-3 text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none'
+                        }}) }}
+                        {% if form.password.second.vars.errors|length > 0 %}
+                            <div class="mt-2 text-sm font-medium text-rose-700">{{ form_errors(form.password.second) }}</div>
+                        {% endif %}
+                    </div>
 
-                <button type="submit"
-                        class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
-                    {{ ux_icon('mdi:account-plus', {class: 'mr-2 h-4 w-4'}) }}
-                    {{ 'auth.signup.submit'|trans({"default": "Create account"}) }}
-                </button>
+                    <button type="submit"
+                            class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                        {{ ux_icon('mdi:account-plus', {class: 'mr-2 h-4 w-4'}) }}
+                        {{ 'auth.signup.submit'|trans({"default": "Create account"}) }}
+                    </button>
 
-                <div class="border-t border-cream-border pt-6 text-center">
-                    <p class="mb-3 text-sm text-stone-600">
-                        {{ 'auth.signup.hasAccount'|trans({"default": "Already have an account?"}) }}
-                    </p>
-                    <a href="{{ path('app_login') }}"
-                       class="inline-flex w-full items-center justify-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
-                        {{ ux_icon('mdi:login', {class: 'mr-2 h-4 w-4'}) }}
-                        {{ 'auth.signup.login'|trans({"default": "Log in"}) }}
-                    </a>
-                </div>
-                {{ form_row(form._token) }}
+                    <div class="border-t border-cream-border pt-6 text-center">
+                        <p class="mb-3 text-sm text-stone-600">
+                            {{ 'auth.signup.hasAccount'|trans({"default": "Already have an account?"}) }}
+                        </p>
+                        <a href="{{ path("app_login") }}"
+                           class="inline-flex w-full items-center justify-center rounded-lg border border-cream-border bg-cream px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                            {{ ux_icon('mdi:login', {class: 'mr-2 h-4 w-4'}) }}
+                            {{ 'auth.signup.login'|trans({"default": "Log in"}) }}
+                        </a>
+                    </div>
+                    {{ form_row(form._token) }}
                 {{ form_end(form) }}
             </div>
         </div>
