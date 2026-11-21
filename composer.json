@@ -16,6 +16,7 @@
         "liip/imagine-bundle": "^2.19",
         "phpdocumentor/reflection-docblock": "^6.0",
         "phpstan/phpdoc-parser": "^2.4.1",
+        "presta/sitemap-bundle": "^4.3",
         "rami/seo-bundle": "^1.2",
         "scheb/2fa-bundle": "8.7",
         "scheb/2fa-totp": "8.7",
