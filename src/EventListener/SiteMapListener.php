@@ -35,6 +35,7 @@ final readonly class SiteMapListener
     private function populateArticles(SitemapPopulateEvent $event): void
     {
         $urls = $event->getUrlContainer();
+        /** @var iterable<array{slug: string, updatedAt: \DateTimeInterface|null}> $rows */
         $rows = $this->postRepository->createQueryBuilder('a')
             ->select('a.slug', 'a.updatedAt')
             ->where('a.published = :published')
@@ -58,6 +59,7 @@ final readonly class SiteMapListener
     private function populateCourses(SitemapPopulateEvent $event): void
     {
         $urls = $event->getUrlContainer();
+        /** @var iterable<array{slug: string, updatedAt: \DateTimeInterface|null}> $rows */
         $rows = $this->courseRepository->createQueryBuilder('c')
             ->select('c.slug', 'c.updatedAt')
             ->where('c.published = :published')

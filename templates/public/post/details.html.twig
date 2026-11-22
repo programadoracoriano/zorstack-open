@@ -67,14 +67,14 @@
         </header>
 
         <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:px-8 lg:py-12">
-            <main class="min-w-0">
+            <article class="min-w-0">
                 {% if post.imageName %}
                     <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('web_medium') }}"
                          alt="{{ post.title }}"
                          class="mb-8 aspect-[16/9] w-full rounded-xl border border-cream-border object-cover shadow-sm" />
                 {% endif %}
                 <div class="post-content line-numbers">{{ post.body|HtmlFilter("web_medium") }}</div>
-            </main>
+            </article>
 
             <aside class="lg:order-last">
                 <div class="space-y-4 lg:sticky lg:top-6">
