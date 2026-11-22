@@ -36,38 +36,34 @@
         {% endblock %}
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset("styles/app.css") }}" />
-            <link rel="stylesheet"
-                  href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" />
-        {% endblock %} {% block javascripts %} {% block importmap %}{{ importmap("app") }}{% endblock %}
-        <script src="{{ asset('js/Public.js') }}"></script>
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm"
-                type="module"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/prism.min.js"></script>
-    {% endblock %}
-    {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-    {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url"
-              content="{{ frankenphp_hot_reload }}" />
-    {% endif %}
-    {% if app.environment == "prod" %}
-        <script async
-                src="https://analytics.zorstack.dev/js/pa-xufLKPLRNrUITCCiif7wc.js"></script>
-        <script>
+        {% endblock %}
+        {% block importmap %}
+            {{ importmap("app") }}
+        {% endblock %}
+        {% if app.environment == "prod" %}
+            <script async
+                    src="https://analytics.zorstack.dev/js/pa-xufLKPLRNrUITCCiif7wc.js"></script>
+            <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
-        </script>
-    {% endif %}
-</head>
-<body class="bg-cream text-stone-900">
-    <header class="border-b border-cream-border bg-cream-card">
-        {{ include("Navbar.html.twig") }}
-    </header>
-    <main>
-        {% block body %}{% endblock %}
-    </main>
-    <footer class="mt-auto border-t border-cream-border bg-cream-card">
-        {{ include("Footer.html.twig") }}
-    </footer>
-</body>
+            </script>
+        {% endif %}
+    </head>
+    <body class="bg-cream text-stone-900">
+        <header class="border-b border-cream-border bg-cream-card">
+            {{ include("Navbar.html.twig") }}
+        </header>
+        <main>
+            {% block body %}{% endblock %}
+        </main>
+        <footer class="mt-auto border-t border-cream-border bg-cream-card">
+            {{ include("Footer.html.twig") }}
+        </footer>
+        {% block javascripts %}
+
+            <script src="{{ asset('js/Public.js') }}"></script>
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+
+        {% endblock %}
+    </body>
 </html>

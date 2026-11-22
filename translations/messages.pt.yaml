@@ -130,6 +130,14 @@ form:
         parentCategory: "Insira a Categoria Pai"
         category: "Insira a Categoria"
 public:
+    author:
+        title: "Autor"
+        badge: "Sobre o autor"
+        description: "Sobre o autor do Zorstack"
+        aboutLabel: "Sobre"
+        skillsLabel: "Competências"
+        ctaTitle: "Continue a aprender"
+        ctaDescription: "Explore cursos e artigos para continuar a desenvolver as suas competências."
     home:
         welcomeTitle: "Bem-vindo ao Zorstack"
         welcomeSubtitle: "Descubra cursos, artigos perspicazes e conhecimentos especializados para acelerar a sua jornada de aprendizagem"
