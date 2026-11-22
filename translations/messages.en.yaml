@@ -129,6 +129,14 @@ form:
         parentCategory: "Insert the Parent Category"
         category: "Insert the Category"
 public:
+    author:
+        title: "Author"
+        badge: "About the author"
+        description: "About the Zorstack author"
+        aboutLabel: "About"
+        skillsLabel: "Skills"
+        ctaTitle: "Keep learning"
+        ctaDescription: "Explore courses and articles to continue developing your skills."
     home:
         welcomeTitle: "Welcome to Zorstack"
         welcomeSubtitle: "Discover premium courses, insightful articles, and expert knowledge to accelerate your learning journey"
