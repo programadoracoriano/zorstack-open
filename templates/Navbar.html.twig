@@ -18,6 +18,10 @@
             <a href="{{ path("public_learn") }}"
                class="rounded-md text-sm font-semibold text-stone-700 transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'common.learn'|trans({"default": "Learn"}) }}</a>
         </li>
+        <li>
+            <a href="{{ path("app_author") }}"
+               class="rounded-md text-sm font-semibold text-stone-700 transition-colors hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">{{ 'public.author.title'|trans({"default": "Author"}) }}</a>
+        </li>
         {% if app.user %}
             <li>
                 <a href="{{ path("user_settings") }}"
@@ -58,6 +62,10 @@
         <a href="{{ path("public_learn") }}"
            class="mobile-link rounded-md px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-cream hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none">
             {{ 'common.learn'|trans({"default": "Learn"}) }}
+        </a>
+        <a href="{{ path("app_author") }}"
+           class="mobile-link rounded-md px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-cream hover:text-rose-700 focus:ring-2 focus:ring-rose-700 focus:outline-none">
+            {{ 'public.author.title'|trans({"default": "Author"}) }}
         </a>
         <a href="{{ path("public_contact") }}"
            class="mobile-link mt-2 rounded-lg bg-rose-900 px-4 py-3 text-center text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">

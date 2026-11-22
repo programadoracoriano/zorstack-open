@@ -92,12 +92,18 @@ export default class extends Controller {
             file_picker_types: 'image',
             codesample_languages: [
                 { text: 'HTML/XML', value: 'markup' },
-                { text: 'JavaScript', value: 'javascript' },
-                { text: 'CSS', value: 'css' },
                 { text: 'PHP', value: 'php' },
+                { text: 'Python', value: 'python' },
+                { text: 'JavaScript', value: 'javascript' },
+                { text: 'TypeScript', value: 'typescript' },
+                { text: 'React (TSX)', value: 'tsx' },
+                { text: 'CSS', value: 'css' },
+                { text: 'Bash / Shell', value: 'bash' },
                 { text: 'SQL', value: 'sql' },
-                { text: 'Python', value: 'python' }
+                { text: 'YAML', value: 'yaml' },
+                { text: 'JSON', value: 'json' }
             ],
+            codesample_content_css: 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css',
             file_picker_callback: (callback, value, meta) => {
                 if (meta.filetype === 'image') {
                     const modal = this.element.querySelector('#gallery-modal');

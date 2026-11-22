@@ -158,7 +158,7 @@ class PostControllerTest extends ControllerUnitTestCase
         $post = new Post();
         $twig = $this->createMock(\Twig\Environment::class);
         $twig->expects(self::once())->method('render')
-            ->with('admin/post/preview.html.twig', ['post' => $post])
+            ->with('public/post/details.html.twig', ['post' => $post, 'isAdmin' => true])
             ->willReturn('<article></article>');
 
         $controller = $this->createController();

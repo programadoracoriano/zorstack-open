@@ -98,8 +98,9 @@ class PostController extends AbstractController
     #[IsGranted(AdminAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function postDetails(Post $post): Response
     {
-        return $this->render('admin/post/preview.html.twig', [
+        return $this->render('public/post/details.html.twig', [
             'post' => $post,
+            'isAdmin' => true
         ]);
     }
 

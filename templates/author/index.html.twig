@@ -1,0 +1,118 @@
+{% extends "base.html.twig" %}
+
+{% set authorName = "Gualter Perinho" %}
+{% set authorDescription = "Programador desde os meus 15 anos de idade, apaixonado por desenvolvimento web e tecnologias modernas." %}
+{% set authorSkills = ["Symfony", "Django", "Django Ninja", "Django Rest Framework", "React", "React Native", "Angular"] %}
+
+{% block body %}
+    <article class="min-h-screen bg-cream pb-12 sm:pb-16">
+        <header class="border-b border-cream-border bg-cream-card">
+            <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+                <p class="mb-3 text-xs font-bold tracking-[0.18em] text-rose-700 uppercase">
+                    {{ 'public.author.badge'|trans({"default": "About the author"}) }}
+                </p>
+                <h1 class="max-w-4xl text-4xl leading-tight font-extrabold tracking-tight text-stone-900 sm:text-5xl">
+                    {% if authorName %}
+                        {{ authorName }}
+                    {% else %}
+                        {{ 'public.author.title'|trans({"default": "Author"}) }}
+                    {% endif %}
+                </h1>
+            </div>
+        </header>
+
+        <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+                <aside>
+                    <div class="overflow-hidden rounded-xl border border-cream-border bg-cream-card shadow-sm">
+                        <div class="aspect-square bg-cream-subtle">
+                            {% if authorImage is defined and authorImage %}
+                                <img src="{{ authorImage }}"
+                                     alt="{{ authorName ?: ('public.author.title'|trans({"default": "Author"})) }}"
+                                     class="h-full w-full object-cover" />
+                            {% else %}
+                                <div class="flex h-full w-full items-center justify-center">
+                                    {{ ux_icon('tabler:user', {class: 'h-20 w-20 text-stone-400'}) }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="border-t border-cream-border p-5">
+                            {% if authorName %}
+                                <p class="text-lg font-bold text-stone-900">{{ authorName }}</p>
+                            {% endif %}
+                            <a href="{{ path("public_contact") }}"
+                               class="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                                {{ ux_icon('tabler:mail', {class: 'mr-2 h-4 w-4'}) }}
+                                {{ 'common.contact'|trans({"default": "Contact"}) }}
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="min-w-0 space-y-6">
+                    <section class="rounded-xl border border-cream-border bg-cream-card p-6 sm:p-8">
+                        <p class="text-xs font-bold tracking-[0.16em] text-rose-700 uppercase">
+                            {{ 'public.author.aboutLabel'|trans({"default": "About"}) }}
+                        </p>
+                        {% if authorDescription %}
+                            <p class="mt-4 text-base leading-8 text-stone-700">{{ authorDescription }}</p>
+                            <h5 class="mt-4 text-lg font-bold text-stone-900">Trabalho Atual</h5>
+                            <ul class="mt-2 list-disc list-inside">
+                                <li>
+                                    Full Stack Developer na <a class="text-rose-900 underline"
+                                                               href="https://creative.tetrapi.pt/">
+                                    Creative Solutions, Tetrapi, SA.
+                                    </a> - Desde Março de 2023
+                                </li>
+
+                            </ul>
+                            <p class="mt-4 text-base leading-8 text-stone-700">
+                                De momento, eu não aceito trabalhos externos.
+                                Se tiver interesse em trabalhos externos, entre em contacto com o e-mail <a href="mailto:creative@tetrapi.pt" class="text-rose-900 underline">creative@tetrapi.pt</a>
+                            </p>
+                        {% endif %}
+                    </section>
+
+                    <section class="rounded-xl border border-cream-border bg-cream-card p-6 sm:p-8">
+                        <p class="text-xs font-bold tracking-[0.16em] text-rose-700 uppercase">
+                            {{ 'public.author.skillsLabel'|trans({"default": "Skills"}) }}
+                        </p>
+                        {% if authorSkills|length > 0 %}
+                            <ul class="mt-4 flex flex-wrap gap-2"
+                                aria-label="{{ 'public.author.skillsLabel'|trans({"default": "Skills"}) }}">
+                                {% for skill in authorSkills %}
+                                    <li class="rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900">
+                                        {{ skill }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <section class="rounded-xl bg-rose-900 p-6 text-center text-cream sm:p-8">
+                <h2 class="text-2xl font-extrabold sm:text-3xl">
+                    {{ 'public.author.ctaTitle'|trans({"default": "Keep learning"}) }}
+                </h2>
+                <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-cream/80">
+                    {{ 'public.author.ctaDescription'|trans({
+                        "default": "Explore courses and articles to continue developing your skills."
+                    }) }}
+                </p>
+                <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a href="{{ path("public_learn") }}"
+                       class="inline-flex w-full items-center justify-center rounded-lg bg-cream-card px-5 py-3 text-sm font-bold text-rose-900 transition-colors hover:bg-cream focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none sm:w-auto">
+                        {{ 'common.learn'|trans({"default": "Learn"}) }}
+                    </a>
+                    <a href="{{ path("public_article_list") }}"
+                       class="inline-flex w-full items-center justify-center rounded-lg border border-cream/50 px-5 py-3 text-sm font-bold text-cream transition-colors hover:border-cream hover:bg-rose-700 focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none sm:w-auto">
+                        {{ 'common.articles'|trans({"default": "Articles"}) }}
+                    </a>
+                </div>
+            </section>
+        </div>
+    </article>
+{% endblock %}
