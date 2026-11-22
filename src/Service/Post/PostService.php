@@ -27,6 +27,9 @@ class PostService
 
         $post = $this->mapper->map($postInput, Post::class);
         $post->setAuthor($user);
+        if ($postInput->now) {
+            $post->setPublishedAt(new \DateTimeImmutable());
+        }
         if ($imageFile) {
             $post->setImageFile($imageFile);
         }
@@ -46,6 +49,9 @@ class PostService
     public function updatePost(Post $post, PostInput $input, ?UploadedFile $imageFile, User $user): Post
     {
         $this->mapper->map($input, $post);
+        if ($input->now) {
+            $post->setPublishedAt(new \DateTimeImmutable());
+        }
         $post->setAuthor($user);
         if ($imageFile) {
             $post->setImageFile($imageFile);

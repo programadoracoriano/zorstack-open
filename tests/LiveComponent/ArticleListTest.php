@@ -30,14 +30,14 @@ class ArticleListTest extends WebTestCase
             $this->createTestPost(
                 title: 'Article '.$runId.' '.$i,
                 slug: 'article-'.$runId.'-'.$i,
-                published: true,
+                published: new \DateTimeImmutable(),
             );
         }
 
         $this->createTestPost(
             title: 'Unpublished '.$runId,
             slug: 'unpublished-'.$runId,
-            published: false,
+            published: null,
         );
 
         $component = $this->createLiveComponent('Lists:ArticleList', ['page' => 2], $this->client);
@@ -64,7 +64,7 @@ class ArticleListTest extends WebTestCase
             $article = $this->createTestPost(
                 title: "Article {$i}",
                 slug: "article-{$i}",
-                published: true,
+                published: new \DateTimeImmutable(),
             );
         }
         $em->flush();

@@ -82,6 +82,7 @@ label:
         content: "Content"
         image: "Image"
         parentCategory: "Parent Category"
+        now: "Now"
     plural:
         user: "Users"
         post: "Posts"

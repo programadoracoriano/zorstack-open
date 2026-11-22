@@ -57,12 +57,20 @@
 
                                 {{ form_errors(form.imageFile) }}
                             </div>
-                            <div class="form-group">
-                                <div class="flex items-start gap-3">
-                                    {{ form_widget(form.published) }}
-                                    {{ form_label(form.published, 'label.singular.published'|trans) }}
+                            <div class="form-group group">
+                                {{ form_label(form.publishedAt, 'label.singular.published'|trans) }}
+                                {{ form_widget(form.publishedAt, {
+                                    attr: {
+                                        class: 'transition-opacity group-has-[input[type=checkbox]:checked]:pointer-events-none group-has-[input[type=checkbox]:checked]:opacity-50 group-has-[input[type=checkbox]:checked]:bg-stone-100'
+                                    }
+                                }) }}
+
+                                <div class="mt-2 flex items-center gap-2">
+                                    {{ form_widget(form.now, { attr: { class: '!h-4 !w-4 !inline-block shrink-0' } }) }}
+                                    {{ form_label(form.now, 'label.singular.now'|trans, { label_attr: { class: '!mb-0 !inline-block cursor-pointer' } }) }}
                                 </div>
-                                {{ form_errors(form.published) }}
+
+                                {{ form_errors(form.publishedAt) }}
                             </div>
                         </div>
                         <div class="lg:col-span-1">

@@ -23,7 +23,8 @@ class PublicPostController extends AbstractController
     #[Route('/article/{slug}', name: 'public_article_details', methods: ['GET'])]
     public function postDetails(#[MapEntity(mapping: ['slug' => 'slug'])] Post $post): Response
     {
-        if (!$post->isPublished()) {
+        $publishedAt = $post->getPublishedAt();
+        if ($publishedAt === null || $publishedAt > new \DateTimeImmutable()) {
             throw $this->createNotFoundException('This article is not available.');
         }
 
@@ -32,7 +33,9 @@ class PublicPostController extends AbstractController
         $next = null;
 
         if ($course) {
-            $lessons = $course->getPosts()->filter(static fn (Post $p) => $p->isPublished())->getValues();
+            $lessons = $course->getPosts()
+            ->filter(static fn (Post $p) => $p->getPublishedAt() !== null && $p->getPublishedAt() <= new \DateTimeImmutable())
+            ->getValues();
             foreach ($lessons as $index => $lesson) {
                 if ($lesson === $post) {
                     $previous = $lessons[$index - 1] ?? null;

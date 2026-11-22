@@ -49,8 +49,8 @@ class Post extends AbstractEntity
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?PostCategory $category = null;
 
-    #[ORM\Column]
-    private bool $published = false;
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    private ?\DateTimeImmutable $publishedAt = null;
 
     #[ORM\Column(name: 'meta_title', length: 255, nullable: true)]
     private ?string $metaTitle = null;
@@ -157,14 +157,14 @@ class Post extends AbstractEntity
         return $this;
     }
 
-    public function isPublished(): bool
+    public function getPublishedAt(): ?\DateTimeImmutable
     {
-        return $this->published;
+        return $this->publishedAt;
     }
 
-    public function setPublished(bool $published): static
+    public function setPublishedAt(?\DateTimeImmutable $publishedAt): static
     {
-        $this->published = $published;
+        $this->publishedAt = $publishedAt;
 
         return $this;
     }

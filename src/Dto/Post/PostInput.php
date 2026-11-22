@@ -36,7 +36,8 @@ class PostInput
     public string $slug = '';
     #[Assert\NotBlank(message: 'post.content.empty')]
     public string $body = '';
-    public bool $published = false;
+    public ?\DateTimeImmutable $publishedAt = null;
+    public bool $now = false;
     public ?string $metaTitle = null;
     public ?string $metaDescription = null;
 }
