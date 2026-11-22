@@ -46,7 +46,10 @@ class ArticleList
     public function getPosts(): SlidingPagination
     {
         $queryBuilder = $this->postRepository->createQueryBuilder('p')
-            ->where('p.published = true');
+        ->where('p.publishedAt IS NOT NULL')
+        ->andWhere('p.publishedAt <= :now')
+        ->setParameter('now', new \DateTimeImmutable())
+        ->orderBy('p.publishedAt', 'DESC');
 
         if ('' !== trim($this->search)) {
             $queryBuilder

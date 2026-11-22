@@ -28,8 +28,8 @@ class PostTest extends TestCase
         self::assertSame('Article body', $post->getBody());
         self::assertSame($post, $post->setSlug('article-slug'));
         self::assertSame('article-slug', $post->getSlug());
-        self::assertSame($post, $post->setPublished(true));
-        self::assertTrue($post->isPublished());
+        self::assertSame($post, $post->setPublishedAt(new \DateTimeImmutable()));
+        self::assertTrue($post->getPublishedAt() instanceof \DateTimeImmutable);
         self::assertSame($post, $post->setMetaTitle('Meta title'));
         self::assertSame('Meta title', $post->getMetaTitle());
         self::assertSame($post, $post->setMetaDescription('Meta description'));

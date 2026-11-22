@@ -21,7 +21,7 @@ trait DtoFactoryTrait
         $input->slug = $overrides['slug'] ?? 'valid-post-slug-'.$uid;
         $input->body = $overrides['body'] ?? 'Valid post content body that satisfies not blank constraints.';
 
-        $input->published = $overrides['published'] ?? false;
+        $input->publishedAt = $overrides['publishedAt'] ?? null;
         $input->category = array_key_exists('category', $overrides) ? $overrides['category'] : null;
         $input->imageFile = array_key_exists('imageFile', $overrides) ? $overrides['imageFile'] : null;
 
