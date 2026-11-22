@@ -99,7 +99,7 @@ trait TestFactoryTrait
         ?string $title = null,
         ?string $slug = null,
         ?PostCategory $category = null,
-        ?bool $published = false,
+        ?bool $published = true,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
     ): Course {
@@ -125,10 +125,15 @@ trait TestFactoryTrait
         ?string $body = null,
         ?User $author = null,
         ?Course $course = null,
-        bool $published = false,
+        ?\DateTimeImmutable $published = null,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
     ): Post {
+        $publishedAt = match (true) {
+            $published instanceof \DateTimeImmutable => $published,
+            $published === true => new \DateTimeImmutable(),
+            default => null,
+        };
         $em = $this->getEntityManager();
         $post = new Post();
         $uid = bin2hex(random_bytes(4));
@@ -139,7 +144,7 @@ trait TestFactoryTrait
         $post->setAuthor($author ?? $this->createTestUser());
         $post->setCourse($course ?? null);
         $post->setImageFile($image ?? null);
-        $post->setPublished($published);
+        $post->setPublishedAt($publishedAt);
         $post->setMetaTitle($metaTitle ?? 'Test Meta Title');
         $post->setMetaDescription($metaDescription ?? 'Test Meta Description');
         $em->persist($post);

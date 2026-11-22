@@ -83,6 +83,7 @@ label:
         content: "Conteúdo"
         image: "Imagem"
         parentCategory: "Categoria Pai"
+        now: "Agora"
     plural:
         user: "Utilizadores"
         post: "Artigos"
