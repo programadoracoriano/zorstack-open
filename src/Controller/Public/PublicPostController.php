@@ -50,6 +50,7 @@ class PublicPostController extends AbstractController
             'next' => $next,
             'metaTitle' => $metaTitle,
             'metaDescription' => $metaDescription,
+            'isAdmin' => false,
         ]);
     }
 }

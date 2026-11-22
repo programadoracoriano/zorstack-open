@@ -1,4 +1,15 @@
 {% extends "base.html.twig" %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+{% endblock %}
 {% set course = post.course ?? null %}
 {% block body %}
     {% set readingTime = max(1, ((post.body|striptags|split(' ')|length) / 200)|round(0, 'ceil')) %}
@@ -62,7 +73,7 @@
                          alt="{{ post.title }}"
                          class="mb-8 aspect-[16/9] w-full rounded-xl border border-cream-border object-cover shadow-sm" />
                 {% endif %}
-                <div class="post-content">{{ post.body|HtmlFilter("web_medium") }}</div>
+                <div class="post-content line-numbers">{{ post.body|HtmlFilter("web_medium") }}</div>
             </main>
 
             <aside class="lg:order-last">
@@ -92,7 +103,7 @@
                         {% if post.category %}
                             <div class="border-t border-cream-border px-5 py-4">
                                 <dt class="text-xs font-semibold text-stone-500 uppercase">
-                                    {{ 'public.post.category'|trans({"default": "Category"}) }}
+                                    {{ 'label.singular.category'|trans({"default": "Category"}) }}
                                 </dt>
                                 <dd class="mt-1 text-sm font-bold text-stone-900">
                                     {{ post.category.name }}
@@ -103,36 +114,37 @@
                 </div>
             </aside>
         </div>
+        {% if isAdmin === false %}
+            {% if previous or next %}
+                <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+                    <nav class="grid grid-cols-1 gap-4 border-t border-cream-border pt-8 sm:grid-cols-2"
+                         aria-label="{{ 'public.post.postNavigation'|trans({"default": "Post navigation"}) }}">
+                        {% if previous %}
+                            <a href="{{ path('public_article_details', {slug: previous.slug}) }}"
+                               class="group flex min-h-28 flex-col justify-center rounded-xl border border-cream-border bg-cream-card p-5 transition-all hover:border-rose-300 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                                <span class="inline-flex items-center text-xs font-bold tracking-wide text-stone-500 uppercase">
+                                    {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
+                                    {{ 'public.post.previousLesson'|trans({"default": "Previous lesson"}) }}
+                                </span>
+                                <span class="mt-2 font-bold leading-snug text-stone-900 group-hover:text-rose-700">{{ previous.title }}</span>
+                            </a>
+                        {% else %}
+                            <div aria-hidden="true"></div>
+                        {% endif %}
 
-        {% if previous or next %}
-            <div class="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-                <nav class="grid grid-cols-1 gap-4 border-t border-cream-border pt-8 sm:grid-cols-2"
-                     aria-label="{{ 'public.post.postNavigation'|trans({"default": "Post navigation"}) }}">
-                    {% if previous %}
-                        <a href="{{ path('public_article_details', {slug: previous.slug}) }}"
-                           class="group flex min-h-28 flex-col justify-center rounded-xl border border-cream-border bg-cream-card p-5 transition-all hover:border-rose-300 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
-                            <span class="inline-flex items-center text-xs font-bold tracking-wide text-stone-500 uppercase">
-                                {{ ux_icon('tabler:arrow-left', {class: 'mr-1.5 h-4 w-4'}) }}
-                                {{ 'public.post.previousLesson'|trans({"default": "Previous lesson"}) }}
-                            </span>
-                            <span class="mt-2 font-bold leading-snug text-stone-900 group-hover:text-rose-700">{{ previous.title }}</span>
-                        </a>
-                    {% else %}
-                        <div aria-hidden="true"></div>
-                    {% endif %}
-
-                    {% if next %}
-                        <a href="{{ path('public_article_details', {slug: next.slug}) }}"
-                           class="group flex min-h-28 flex-col justify-center rounded-xl bg-rose-900 p-5 text-right transition-all hover:bg-rose-700 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
-                            <span class="inline-flex items-center justify-end text-xs font-bold tracking-wide text-cream/80 uppercase">
-                                {{ 'public.post.nextLesson'|trans({"default": "Next lesson"}) }}
-                                {{ ux_icon('tabler:arrow-right', {class: 'ml-1.5 h-4 w-4'}) }}
-                            </span>
-                            <span class="mt-2 font-bold leading-snug text-cream">{{ next.title }}</span>
-                        </a>
-                    {% endif %}
-                </nav>
-            </div>
+                        {% if next %}
+                            <a href="{{ path('public_article_details', {slug: next.slug}) }}"
+                               class="group flex min-h-28 flex-col justify-center rounded-xl bg-rose-900 p-5 text-right transition-all hover:bg-rose-700 hover:shadow-md focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+                                <span class="inline-flex items-center justify-end text-xs font-bold tracking-wide text-cream/80 uppercase">
+                                    {{ 'public.post.nextLesson'|trans({"default": "Next lesson"}) }}
+                                    {{ ux_icon('tabler:arrow-right', {class: 'ml-1.5 h-4 w-4'}) }}
+                                </span>
+                                <span class="mt-2 font-bold leading-snug text-cream">{{ next.title }}</span>
+                            </a>
+                        {% endif %}
+                    </nav>
+                </div>
+            {% endif %}
         {% endif %}
 
         <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
@@ -147,4 +159,23 @@
             </a>
         </div>
     </article>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+    {# Linguagens (markup-templating tem de vir antes do php) #}
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    {# Plugins: Toolbar + Idioma + Botão Copiar #}
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/show-language/prism-show-language.min.js"></script>
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
 {% endblock %}
