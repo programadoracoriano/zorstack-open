@@ -50,6 +50,14 @@
         <meta name="frankenphp-hot-reload:url"
               content="{{ frankenphp_hot_reload }}" />
     {% endif %}
+    {% if app.environment == "prod" %}
+        <script async
+                src="https://analytics.zorstack.dev/js/pa-xufLKPLRNrUITCCiif7wc.js"></script>
+        <script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+        </script>
+    {% endif %}
 </head>
 <body class="bg-cream text-stone-900">
     <header class="border-b border-cream-border bg-cream-card">
