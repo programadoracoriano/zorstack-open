@@ -96,6 +96,7 @@ label:
         totalPosts: "Total de Artigos"
         recentPosts: "Artigos Recentes"
         allCategory: "Todas as Categorias"
+        allArticle: "Todos os Artigos"
 button:
     createArticle: "Criar Artigo"
     createCourse: "Criar Curso"

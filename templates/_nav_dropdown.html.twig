@@ -1,0 +1,28 @@
+<div x-show="open"
+     x-cloak
+     @click.outside="open = false"
+     x-transition:enter="transition ease-out duration-150"
+     x-transition:enter-start="opacity-0 translate-y-1"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:leave="transition ease-in duration-100"
+     x-transition:leave-start="opacity-100 translate-y-0"
+     x-transition:leave-end="opacity-0 translate-y-1"
+     role="menu"
+     class="absolute left-0 z-50 mt-3 w-72 rounded-xl border border-cream-border bg-cream-card p-3 shadow-lg">
+    <div class="mb-2 border-b border-cream-border pb-2">
+        <a href="{{ path("public_article_list_all") }}"
+           role="menuitem"
+           class="block rounded-lg px-3 py-2 text-sm font-bold text-rose-800 transition-colors hover:bg-cream">
+            {{ 'label.plural.allArticle'|trans({"default": "All Articles"}) }}
+        </a>
+    </div>
+
+    <div class="space-y-3">
+        {% for category in catNav.parentCategories %}
+            <div>
+                <a href="{{ path("public_article_list_parent_category", {parentCategory: category.slug}) }}"
+                   class="px-3 text-xs font-extrabold tracking-wider text-stone-500 uppercase">{{ category.name }}</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>

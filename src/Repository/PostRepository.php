@@ -6,6 +6,7 @@ use App\Entity\Post;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Types\UuidType;
+use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Post>
@@ -34,28 +35,76 @@ class PostRepository extends ServiceEntityRepository
 
         return $result;
     }
-    //    /**
-    //     * @return Post[] Returns an array of Post objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findPublishedBySlugWithCategory(string $slug): ?Post
+    {
+        /** @var ?Post $post */
+        $post = $this->createQueryBuilder('p')
+            ->leftJoin('p.category', 'c')
+            ->addSelect('c')
+            ->leftJoin('c.parent', 'parent')
+            ->addSelect('parent')
+            ->where('p.slug = :slug')
+            ->andWhere('p.publishedAt IS NOT NULL')
+            ->andWhere('p.publishedAt <= :now')
+            ->setParameter('slug', $slug)
+            ->setParameter('now', new \DateTimeImmutable())
+            ->getQuery()
+            ->getOneOrNullResult();
 
-    //    public function findOneBySomeField($value): ?Post
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $post;
+    }
+
+    public function createPublishedFilterQueryBuilder(
+        ?string $parentCategory = null,
+        ?string $childCategory = null,
+        string $search = ''
+    ): QueryBuilder {
+        $qb = $this->createQueryBuilder('p')
+            ->leftJoin('p.category', 'c')
+            ->addSelect('c')
+            ->leftJoin('c.parent', 'parent')
+            ->addSelect('parent')
+            ->where('p.publishedAt IS NOT NULL')
+            ->andWhere('p.publishedAt <= :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('p.publishedAt', 'DESC');
+
+        if ($childCategory !== null) {
+            $qb->andWhere('c.slug = :child')
+               ->andWhere('parent.slug = :parent')
+               ->setParameter('child', $childCategory)
+               ->setParameter('parent', $parentCategory);
+        } elseif ($parentCategory !== null) {
+            $qb->andWhere('c.slug = :parent OR parent.slug = :parent')
+               ->setParameter('parent', $parentCategory);
+        }
+
+        if ($search !== '') {
+            $qb->andWhere($qb->expr()->orX(
+                'LOWER(p.title) LIKE LOWER(:search)',
+                'LOWER(p.body) LIKE LOWER(:search)'
+            ))
+            ->setParameter('search', '%' . $search . '%');
+        }
+
+        return $qb;
+    }
+    public function findPublishedBySearch(?string $search): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->where('p.publishedAt IS NOT NULL')
+            ->andWhere('p.publishedAt <= :now')
+            ->setParameter('now', new \DateTimeImmutable());
+
+        if ($search !== '') {
+            $qb->andWhere($qb->expr()->orX(
+                'LOWER(p.title) LIKE LOWER(:search)',
+                'LOWER(p.body) LIKE LOWER(:search)'
+            ))
+            ->setParameter('search', '%' . $search . '%');
+        }
+
+        return $qb;
+
+    }
 }

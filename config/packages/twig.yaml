@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    globals:
+        catNav: '@App\Twig\AppRuntime'
 when@test:
     twig:
         strict_variables: true

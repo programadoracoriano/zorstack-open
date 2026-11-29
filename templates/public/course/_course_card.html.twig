@@ -1,4 +1,4 @@
-{% set lessonCount = course.posts|filter(p => p.published)|length %}
+{% set lessonCount = course.posts|filter(p => p.publishedAt)|length %}
 <div data-course-card
      class="group flex h-full flex-col overflow-hidden rounded-xl border border-cream-border bg-cream-card shadow-md shadow-cream-subtle transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
     <a href="{{
