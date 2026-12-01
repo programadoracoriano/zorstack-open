@@ -73,7 +73,16 @@ class PublicPostController extends AbstractController
             max(1, $page),
             10,
         );
-
+        $searchActionUrl = match (true) {
+            $parentCategory !== null && $childCategory !== null => $this->generateUrl('public_article_list_child_category', [
+                'parentCategory' => $parentCategory,
+                'childCategory' => $childCategory,
+            ]),
+            $parentCategory !== null => $this->generateUrl('public_article_list_parent_category', [
+                'parentCategory' => $parentCategory,
+            ]),
+            default => $this->generateUrl('public_article_list_all'),
+        };
         return $this->render('public/post/list.html.twig', [
             'metaTitle' => $this->translator->trans('public.articles.metaTitle', [], 'messages') . ' - Zorstack',
             'metaDescription' => $this->translator->trans('public.articles.metaDescription', [], 'messages') . ' - Zorstack',
@@ -82,6 +91,7 @@ class PublicPostController extends AbstractController
             'childCategory' => $childCategory,
             'search' => $search,
             'childCategories' => $childCategories,
+            'searchActionUrl' => $searchActionUrl,
         ]);
     }
 

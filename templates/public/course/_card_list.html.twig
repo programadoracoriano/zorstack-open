@@ -1,0 +1,29 @@
+<div>
+    <div class="mb-6">
+        {{ include('public/common/_search_category_filter.html.twig',
+            {
+                parentCategory: parentCategory,
+                childCategory: childCategory, search: search,
+                parentCategoryUrl: "public_learn_list_parent_category",
+                childCategoryUrl: "public_learn_list_child_category",
+                childCategorySelectedLabel: courses[0].category.name ?? null,
+                parentCategorySelectedLabel: courses[0].category.name ?? null,
+            }, with_context = true) }}
+    </div>
+    {% if courses|length > 0 %}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {% for course in courses %}
+                {{ include('public/course/_course_card.html.twig', {course: course}) }}
+            {% endfor %}
+        </div>
+        <div class="mt-10 flex justify-center">
+            {{ knp_pagination_render(courses, 'components/pagination/public_course_pagination.html.twig') }}
+        </div>
+    {% else %}
+        {{ include('public/common/_no_content.html.twig', {
+            noContentTitle: 'public.learn.noCourses'|trans({"default": "No courses available"}),
+            noContentDescription: 'public.learn.noCoursesDescription'|trans({"default": "Check back soon for new courses!"})},
+            with_context = false)
+        }}
+    {% endif %}
+</div>

@@ -1,0 +1,38 @@
+
+<div class="group flex h-full flex-col overflow-hidden rounded-xl border border-cream-border bg-cream-card shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+    <div class="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-cream-subtle">
+        {% if post.imageName %}
+            <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('home_card') }}"
+                 alt="{{ post.title }}"
+                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+        {% else %}
+            <div class="flex h-full w-full items-center justify-center">
+                {{ ux_icon('tabler:file-text', {class: 'h-12 w-12 text-stone-400'}) }}
+            </div>
+        {% endif %}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        </div>
+    </div>
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+        {% if post.category %}
+            <span class="mb-3 inline-flex w-fit items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-900">
+                {{ post.category.name }}
+            </span>
+        {% endif %}
+        <h2 class="line-clamp-2 text-xl leading-snug font-extrabold text-stone-900">{{ post.title }}</h2>
+        {% if post.metaDescription %}
+            <p class="mt-3 mb-5 line-clamp-3 flex-grow text-sm leading-relaxed text-stone-600">
+                {{ post.metaDescription }}
+            </p>
+        {% endif %}
+        <div class="mt-auto mb-5 flex items-center border-t border-cream-border pt-4 text-xs font-medium text-stone-500">
+            {{ ux_icon('tabler:calendar', {class: 'mr-2 h-4 w-4 text-stone-500'}) }}
+            {{ post.createdAt|date("M d, Y") }}
+        </div>
+        <a href="{{ path('public_article_details', {slug: post.slug}) }}"
+           class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-4 py-3 text-sm font-bold text-cream transition-colors duration-200 hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none">
+            {{ 'public.articles.readMore'|trans({"default": "Read Article"}) }}
+            {{ ux_icon('tabler:arrow-right', {class: 'ml-2 h-4 w-4'}) }}
+        </a>
+    </div>
+</div>

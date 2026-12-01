@@ -42,16 +42,16 @@
 
         <ul class="max-h-60 space-y-0.5 overflow-y-auto">
             {% for category in categories %}
-                {% set itemUrl = parentCategory|default(null)
-                    ? path('public_article_list_child_category', {
-                            parentCategory: parentCategory,
-                            childCategory: category.slug
-                        })
-                    : path('public_article_list_parent_category', {
-                            parentCategory: category.slug
-                        }) %}
+                {% set routeParams = parentCategory|default(null)
+                    ? {
+                        parentCategory: parentCategory,
+                        childCategory: category.slug
+                    }
+                    : {
+                        parentCategory: category.slug
+                    } %}
                 <li>
-                    <a href="{{ itemUrl }}"
+                    <a href="{{ path(routeName, routeParams) }}"
                        role="menuitem"
                        class="block rounded-lg px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-cream hover:text-rose-700">
                         {{ category.name }}
