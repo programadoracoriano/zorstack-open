@@ -94,6 +94,7 @@ label:
         totalPosts: "Total Posts"
         recentPosts: "Recent Posts"
         allCategory: "All Categories"
+        allArticle: "All Articles"
 button:
     submit: "Submit"
     cancel: "Cancel"

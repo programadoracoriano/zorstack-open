@@ -1,5 +1,6 @@
 parameters:
     level: 10
+    tmpDir: var/cache/phpstan
     excludePaths:
        - */src/Kernel.php
        - */public/index.php

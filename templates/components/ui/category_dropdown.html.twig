@@ -1,0 +1,11 @@
+{% set catType = "parent" %}
+<button type="button">Categories</button>
+<div>
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{{ catType == 'parent' ? path('public_article_list', {'parentCategory': category.slug}) : path('public_article_list', {'childCategory': category.slug}) }}">{{ category.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

@@ -15,8 +15,8 @@
             </div>
         </header>
 
-        <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            <twig:Lists:CourseList />
+        <div class="card-list-wrapper">
+            {{ include('public/course/_card_list.html.twig', { courses: courses, parentCategory: parentCategory, childCategory: childCategory, childCategories: childCategories, search: search, searchActionUrl: searchActionUrl }, with_context = false) }}
         </div>
     </section>
 {% endblock %}

@@ -1,0 +1,32 @@
+
+<div>
+    <div class="mb-6">
+        {{
+            include("public/common/_search_category_filter.html.twig", {
+                parentCategory: parentCategory,
+                childCategory: childCategory,
+                childCategories: childCategories,
+                searchActionUrl: searchActionUrl,
+                parentCategoryUrl: "public_article_list_parent_category",
+                childCategoryUrl: "public_article_list_child_category",
+                childCategorySelectedLabel: posts[0].category.name ?? null,
+                parentCategorySelectedLabel: posts[0].category.name ?? null,
+            }, with_context: false)
+        }}
+    </div>
+    {% if posts|length > 0 %}
+        <div class="public-content-grid">
+            {% for post in posts %}
+                {{ include("public/common/_article_card.html.twig", { post: post }, with_context: false) }}
+            {% endfor %}
+        </div>
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(posts, 'components/pagination/public_article_pagination.html.twig') }}
+        </div>
+    {% else %}
+        {{ include("public/common/_no_content.html.twig", {
+            noContentTitle: 'public.articles.noArticles'|trans({"default": "No articles found"}),
+            noContentDescription: 'public.articles.noArticlesDescription'|trans({"default": "Try adjusting your filters or check back soon for new content"})
+        }, with_context: false) }}
+    {% endif %}
+</div>
