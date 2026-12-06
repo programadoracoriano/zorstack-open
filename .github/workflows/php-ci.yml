@@ -10,20 +10,6 @@ permissions:
 
 env:
   APP_ENV: 'test'
-  APP_DEBUG: '0'
-  APP_SECRET: 'test-secret'
-  DEFAULT_URI: 'http://localhost'
-  DB_HOST: '127.0.0.1'
-  DB_PORT: '3306'
-  MYSQL_DATABASE: 'zorstack'
-  MYSQL_USER: 'zorstack'
-  MYSQL_PASSWORD: 'zorstack'
-  MESSENGER_TRANSPORT_DSN: 'doctrine://default?auto_setup=0'
-  MAILER_DSN: 'null://null'
-  ADMIN_API_CREATE_USER_ENABLED: 'false'
-  ADMIN_TOTP_MANDATORY: 'false'
-  TURNSTILE_KEY: '1x00000000000000000000AA'
-  TURNSTILE_SECRET: '1x0000000000000000000000000000000AA'
 
 concurrency:
   group: php-ci-${{ github.ref }}
@@ -38,10 +24,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up PHP 8.4
+      - name: Set up PHP 8.5
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: ctype, gd, iconv, intl, pdo_mysql, zip
           coverage: none
           tools: composer:v2
@@ -54,9 +40,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.directory }}
-          key: ${{ runner.os }}-php-8.4-composer-${{ hashFiles('composer.lock') }}
+          key: ${{ runner.os }}-php-8.5-composer-${{ hashFiles('composer.lock') }}
           restore-keys: |
-            ${{ runner.os }}-php-8.4-composer-
+            ${{ runner.os }}-php-8.5-composer-
 
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
