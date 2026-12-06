@@ -1,5 +1,12 @@
 # Zorstack
 
+## GitHub Actions
+
+The [PHP CI workflow](.github/workflows/php-ci.yml) runs on pushes and pull
+requests. It checks PHPStan, PHP-CS-Fixer, the Symfony container and Doctrine
+mappings. A separate job runs the Doctrine migrations against MySQL 8.0 and
+executes PHPUnit with PHP 8.5, matching the development Docker image.
+
 ## GitLab CI
 
 The pipeline uses the project-local `zorstack-checks` GitLab CI/CD component at

@@ -16,7 +16,7 @@
         </header>
 
         <div class="card-list-wrapper">
-            {{ include('public/course/_card_list.html.twig', { courses: courses, parentCategory: parentCategory, childCategory: childCategory, childCategories: childCategories, search: search, searchActionUrl: searchActionUrl }, with_context = false) }}
+            {{ include('public/course/_card_list.html.twig', { courses: courses, parentCategory: parentCategory, childCategory: childCategory, childCategories: childCategories, search: search, searchActionUrl: searchActionUrl }, with_context: false) }}
         </div>
     </section>
 {% endblock %}

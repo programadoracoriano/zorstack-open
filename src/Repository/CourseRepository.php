@@ -50,6 +50,7 @@ class CourseRepository extends ServiceEntityRepository
 
         return $qb;
     }
+
     //    /**
     //     * @return Course[] Returns an array of Course objects
     //     */

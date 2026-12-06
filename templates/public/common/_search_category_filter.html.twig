@@ -28,7 +28,7 @@
             showAllLink: true,
             selectedLabel: parentCategorySelectedLabel,
             routeName: parentCategoryUrl
-        }, with_context = false) }}
+        }, with_context: false) }}
     </div>
     {% if parentCategory is defined and parentCategory and childCategories|length > 0 %}
         <div>
@@ -37,7 +37,7 @@
                 showAllLink: true,
                 selectedLabel: childCategorySelectedLabel,
                 routeName: childCategoryUrl,
-            }, with_context = false) }}
+            }, with_context: false) }}
         </div>
     {% endif %}
 </div>

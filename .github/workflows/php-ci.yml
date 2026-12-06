@@ -1,0 +1,127 @@
+name: PHP CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_ENV: 'test'
+  APP_DEBUG: '0'
+  APP_SECRET: 'test-secret'
+  DEFAULT_URI: 'http://localhost'
+  DB_HOST: '127.0.0.1'
+  DB_PORT: '3306'
+  MYSQL_DATABASE: 'zorstack'
+  MYSQL_USER: 'zorstack'
+  MYSQL_PASSWORD: 'zorstack'
+  MESSENGER_TRANSPORT_DSN: 'doctrine://default?auto_setup=0'
+  MAILER_DSN: 'null://null'
+  ADMIN_API_CREATE_USER_ENABLED: 'false'
+  ADMIN_TOTP_MANDATORY: 'false'
+  TURNSTILE_KEY: '1x00000000000000000000AA'
+  TURNSTILE_SECRET: '1x0000000000000000000000000000000AA'
+
+concurrency:
+  group: php-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: PHP quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, gd, iconv, intl, pdo_mysql, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.directory }}
+          key: ${{ runner.os }}-php-8.4-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-8.4-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=256M --no-progress
+
+      - name: Check PHP coding style
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no
+
+      - name: Lint Symfony container
+        run: php bin/console lint:container
+
+      - name: Validate Doctrine mappings
+        run: php bin/console doctrine:schema:validate --skip-sync
+
+  tests:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: zorstack_test
+          MYSQL_USER: zorstack
+          MYSQL_PASSWORD: zorstack
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --user=zorstack --password=zorstack"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ctype, gd, iconv, intl, pdo_mysql, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.directory }}
+          key: ${{ runner.os }}-php-8.5-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-8.5-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+
+      - name: Migrate test database
+        run: php bin/console doctrine:migrations:migrate --env=test --no-interaction
+
+      - name: Run PHPUnit
+        run: php bin/phpunit

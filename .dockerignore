@@ -1,3 +1,28 @@
-vendor/
-var/
-.git/
+# Version Control and IDE Settings
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Dependencies
+/vendor
+/node_modules
+
+# Cache, Logs and other files
+/var/*
+!/var/.gitkeep
+/public/build
+/public/bundles
+
+# Env and Secret files
+.env.local
+.env.*.local
+*.pem
+
+# Docs and docker files
+README.md
+LICENSE
+Dockerfile*
+docker-compose*
+.dockerignore
