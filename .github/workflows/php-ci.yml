@@ -110,7 +110,7 @@ jobs:
             ${{ runner.os }}-php-8.5-composer-
 
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+        run: composer install --prefer-dist --no-interaction --no-progress
 
       - name: Build Tailwind CSS
         run: php bin/console tailwind:build --env=test
