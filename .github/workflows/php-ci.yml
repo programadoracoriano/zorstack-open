@@ -112,6 +112,9 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
 
+      - name: Build Tailwind CSS
+        run: php bin/console tailwind:build --env=test
+
       - name: Compile assets
         run: php bin/console asset-map:compile --env=test
 
