@@ -69,6 +69,15 @@ jobs:
       MYSQL_DATABASE: 'zorstack'
       MYSQL_USER: 'zorstack'
       MYSQL_PASSWORD: 'zorstack'
+    steps:
+      - name: Compile assets
+        run: php bin/console asset-map:compile --env=test
+    env:
+      DB_HOST: '127.0.0.1'
+      DB_PORT: '3306'
+      MYSQL_DATABASE: 'zorstack'
+      MYSQL_USER: 'zorstack'
+      MYSQL_PASSWORD: 'zorstack'
 
     services:
       mysql:
