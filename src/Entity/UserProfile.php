@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use App\Repository\UserProfileRepository;
 use Doctrine\ORM\Mapping as ORM;
-use App\Entity\AbstractEntity;
 
 #[ORM\Entity(repositoryClass: UserProfileRepository::class)]
 class UserProfile extends AbstractEntity

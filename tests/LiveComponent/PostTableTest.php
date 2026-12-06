@@ -6,8 +6,8 @@ use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 
 class PostTableTest extends WebTestCase
 {
@@ -199,7 +199,7 @@ class PostTableTest extends WebTestCase
         $this->client->catchExceptions(true);
         $table->call('move', [
             'postId' => (string) $post->getId(),
-            'direction' => 'up'
+            'direction' => 'up',
         ]);
         self::assertSame(404, $table->response()->getStatusCode());
 

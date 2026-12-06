@@ -2,8 +2,8 @@
 
 namespace App\Tests\Helper;
 
-use App\Dto\Post\PostInput;
 use App\Dto\Course\CourseInput;
+use App\Dto\Post\PostInput;
 use App\Enum\CourseLevelEnum;
 
 trait DtoFactoryTrait

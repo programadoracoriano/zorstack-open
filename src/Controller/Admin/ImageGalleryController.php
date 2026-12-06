@@ -2,15 +2,15 @@
 
 namespace App\Controller\Admin;
 
-use App\Security\Voter\AdminAuthVoter;
 use App\Entity\ImageGallery;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
+use App\Security\Voter\AdminAuthVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 
 class ImageGalleryController extends AbstractController
@@ -24,7 +24,7 @@ class ImageGalleryController extends AbstractController
         foreach ($images as $image) {
             $data[] = [
                 'url' => $uploaderHelper->asset($image, 'imageFile'),
-                'name' => $image->getImageName()
+                'name' => $image->getImageName(),
             ];
         }
 
@@ -53,7 +53,7 @@ class ImageGalleryController extends AbstractController
         $publicPath = $uploaderHelper->asset($image, 'imageFile');
 
         return new JsonResponse([
-            'location' => $publicPath
+            'location' => $publicPath,
         ]);
     }
 }

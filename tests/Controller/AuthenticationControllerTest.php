@@ -2,11 +2,10 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\User\AuthenticationController;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class AuthenticationControllerTest extends WebTestCase
 {
@@ -23,10 +22,10 @@ class AuthenticationControllerTest extends WebTestCase
         $this->loginUrl = '/login';
         $this->signupUrl = '/signup';
     }
-    
+
     public function testLoginPageSuccessRender(): void
     {
-        $expectedText = $this->trans("auth.login.badge");
+        $expectedText = $this->trans('auth.login.badge');
         $response = $this->client->request('GET', $this->loginUrl);
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString($expectedText, $response->html());

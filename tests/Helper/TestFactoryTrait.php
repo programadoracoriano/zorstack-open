@@ -2,16 +2,16 @@
 
 namespace App\Tests\Helper;
 
-use App\Entity\User;
 use App\Entity\Course;
-use App\Entity\PostCategory;
 use App\Entity\Post;
+use App\Entity\PostCategory;
+use App\Entity\User;
 use App\Entity\UserProfile;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
  * @require-extends KernelTestCase

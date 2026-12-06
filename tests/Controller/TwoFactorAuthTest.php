@@ -6,10 +6,9 @@ use App\Entity\User;
 use App\Service\Security\TotpService;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class TwoFactorAuthTest extends WebTestCase
 {

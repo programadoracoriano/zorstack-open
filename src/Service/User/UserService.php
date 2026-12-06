@@ -2,12 +2,12 @@
 
 namespace App\Service\User;
 
+use App\Dto\User\UserCreateInput;
+use App\Dto\User\UserEditInput;
 use App\Entity\User;
 use App\Entity\UserProfile;
-use App\Dto\User\UserEditInput;
-use App\Dto\User\UserCreateInput;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserService

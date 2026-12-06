@@ -4,9 +4,8 @@ namespace App\Tests\Controller;
 
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class PublicArticleControllerTest extends WebTestCase
 {

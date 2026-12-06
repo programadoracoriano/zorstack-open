@@ -2,10 +2,10 @@
 
 namespace App\Controller\Admin;
 
-use App\Security\Voter\AdminAuthVoter;
-use App\Repository\UserProfileRepository;
-use App\Repository\PostRepository;
 use App\Repository\CourseRepository;
+use App\Repository\PostRepository;
+use App\Repository\UserProfileRepository;
+use App\Security\Voter\AdminAuthVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

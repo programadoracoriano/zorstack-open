@@ -5,9 +5,9 @@ namespace App\Tests\Controller;
 use App\Controller\Admin\PostCategoryController;
 use App\Dto\Post\PostCategoryInput;
 use App\Entity\PostCategory;
+use App\Form\Post\PostCategoryType;
 use App\Repository\PostCategoryRepository;
 use App\Service\Post\PostCategoryService;
-use App\Form\Post\PostCategoryType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -60,7 +60,7 @@ class PostCategoryControllerTest extends ControllerUnitTestCase
         $formView = new FormView();
         $form = $this->createMock(FormInterface::class);
         $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::atLeastOnce())->method("isSubmitted")->willReturn(false);
+        $form->expects(self::atLeastOnce())->method('isSubmitted')->willReturn(false);
         $form->expects(self::once())->method('createView')->willReturn($formView);
 
         $formFactory = $this->createMock(FormFactoryInterface::class);

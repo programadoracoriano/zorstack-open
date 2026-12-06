@@ -2,11 +2,11 @@
 
 namespace App\Dto\Course;
 
-use App\Entity\PostCategory;
 use App\Entity\Course;
+use App\Entity\PostCategory;
 use App\Enum\CourseLevelEnum;
-use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[UniqueEntity(
     entityClass: Course::class,

@@ -2,8 +2,8 @@
 
 namespace App\EventListener;
 
-use App\Repository\PostRepository;
 use App\Repository\CourseRepository;
+use App\Repository\PostRepository;
 use Presta\SitemapBundle\Event\SitemapPopulateEvent;
 use Presta\SitemapBundle\Sitemap\Url\UrlConcrete;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;

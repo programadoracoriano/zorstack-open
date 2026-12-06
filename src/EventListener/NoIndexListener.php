@@ -15,7 +15,7 @@ final readonly class NoIndexListener
         '/signup',
         '/reset-password',
         '/account',
-        '/no-permission'
+        '/no-permission',
     ];
 
     public function __invoke(ResponseEvent $event): void
