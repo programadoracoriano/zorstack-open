@@ -13,10 +13,10 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class PostControllerTest extends ControllerUnitTestCase
 {
@@ -42,7 +42,7 @@ class PostControllerTest extends ControllerUnitTestCase
         $formView = new FormView();
         $form = $this->createMock(FormInterface::class);
         $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::atLeastOnce())->method("isSubmitted")->willReturn(false);
+        $form->expects(self::atLeastOnce())->method('isSubmitted')->willReturn(false);
         $form->expects(self::once())->method('createView')->willReturn($formView);
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())->method('create')->with(PostType::class, $postInput)->willReturn($form);

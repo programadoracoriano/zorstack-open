@@ -2,19 +2,19 @@
 
 namespace App\Controller\Admin;
 
-use App\Service\Course\CourseService;
 use App\Dto\Course\CourseInput;
 use App\Entity\Course;
 use App\Form\Course\CourseType;
 use App\Repository\CourseRepository;
 use App\Security\Voter\AdminAuthVoter;
+use App\Service\Course\CourseService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class CoursesController extends AbstractController
@@ -61,7 +61,7 @@ final class CoursesController extends AbstractController
         return $this->render('admin/course/create_edit.html.twig', [
             'controller_name' => 'CoursesController',
             'form' => $form,
-            'isCreate' => true
+            'isCreate' => true,
         ]);
     }
 
@@ -84,7 +84,7 @@ final class CoursesController extends AbstractController
             'controller_name' => 'CoursesController',
             'form' => $form,
             'course' => $course,
-            'isCreate' => false
+            'isCreate' => false,
         ], new Response(status:$status));
     }
 
@@ -94,7 +94,7 @@ final class CoursesController extends AbstractController
     {
         return $this->render('admin/course/detail.html.twig', [
             'controller_name' => 'CoursesController',
-            'course' => $course
+            'course' => $course,
         ]);
     }
 

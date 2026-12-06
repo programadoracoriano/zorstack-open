@@ -94,7 +94,7 @@ class UserTableTest extends WebTestCase
         $table = $this->createLiveComponent('Tables:UserTable', ['page' => 2, ], $this->client)
             ->actingAs($admin);
         $table->emit('userSearchUpdated', [
-            'query' => 'John Doe'
+            'query' => 'John Doe',
         ]);
         self::assertSame(1, $table->component()->page);
         self::assertSame('John Doe', $table->component()->query);

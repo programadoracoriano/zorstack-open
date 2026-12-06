@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
-use App\Repository\CourseRepository;
 use App\Enum\CourseLevelEnum;
+use App\Repository\CourseRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;

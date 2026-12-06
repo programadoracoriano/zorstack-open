@@ -8,13 +8,13 @@ use App\Form\Post\PostType;
 use App\Security\Voter\AdminAuthVoter;
 use App\Service\Post\PostService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PostController extends AbstractController
 {
@@ -59,7 +59,7 @@ class PostController extends AbstractController
         return $this->render('admin/post/create_edit.html.twig', [
             'controller_name' => 'PostController',
             'form' => $form,
-            'isCreate' => true
+            'isCreate' => true,
         ], new Response(status:$status));
     }
 
@@ -90,7 +90,7 @@ class PostController extends AbstractController
             'controller_name' => 'PostController',
             'form' => $form,
             'post' => $post,
-            'isCreate' => false
+            'isCreate' => false,
         ], new Response(status: $status));
     }
 
@@ -100,7 +100,7 @@ class PostController extends AbstractController
     {
         return $this->render('public/post/details.html.twig', [
             'post' => $post,
-            'isAdmin' => true
+            'isAdmin' => true,
         ]);
     }
 

@@ -7,14 +7,13 @@ namespace App\Controller\Public;
 use App\Entity\Post;
 use App\Entity\PostCategory;
 use App\Repository\PostRepository;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Contracts\Translation\TranslatorInterface;
-use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PublicPostController extends AbstractController
 {
@@ -108,9 +107,7 @@ class PublicPostController extends AbstractController
         $next = null;
 
         if ($course) {
-            $lessons = $course->getPosts()
-            ->filter(static fn (Post $p) => $p->getPublishedAt() !== null && $p->getPublishedAt() <= new \DateTimeImmutable())
-            ->getValues();
+            $lessons = $this->postRepository->findPublishedByCourse($course);
             foreach ($lessons as $index => $lesson) {
                 if ($lesson === $post) {
                     $previous = $lessons[$index - 1] ?? null;

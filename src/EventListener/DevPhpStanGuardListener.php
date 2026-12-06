@@ -2,12 +2,12 @@
 
 namespace App\EventListener;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\When;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Process\Process;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 #[When(env: 'dev')]
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 100)]

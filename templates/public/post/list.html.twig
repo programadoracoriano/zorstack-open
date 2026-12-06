@@ -22,7 +22,7 @@
         </header>
 
         <div class="card-list-wrapper">
-            {{ include("public/post/_card_list.html.twig", {posts: posts, parentCategory: parentCategory, childCategory: childCategory, childCategories: childCategories, search: search, searchActionUrl: searchActionUrl}, with_context = false) }}
+            {{ include("public/post/_card_list.html.twig", {posts: posts, parentCategory: parentCategory, childCategory: childCategory, childCategories: childCategories, search: search, searchActionUrl: searchActionUrl}, with_context: false) }}
         </div>
     </section>
 {% endblock %}

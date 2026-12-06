@@ -2,8 +2,8 @@
 
 namespace App\Dto\User;
 
-use App\Enum\UserRoleEnum;
 use App\Entity\User;
+use App\Enum\UserRoleEnum;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 

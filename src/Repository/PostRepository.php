@@ -2,11 +2,12 @@
 
 namespace App\Repository;
 
+use App\Entity\Course;
 use App\Entity\Post;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Types\UuidType;
-use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Post>
@@ -52,6 +53,26 @@ class PostRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
 
         return $post;
+    }
+
+    /**
+     * @return list<Post>
+     */
+    public function findPublishedByCourse(Course $course): array
+    {
+        $query = $this->createQueryBuilder('p')
+            ->andWhere('p.course = :course')
+            ->andWhere('p.publishedAt IS NOT NULL')
+            ->andWhere('p.publishedAt <= :now')
+            ->setParameter('course', $course->getId(), UuidType::NAME)
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('p.position', 'ASC')
+            ->addOrderBy('p.id', 'ASC')
+            ->getQuery();
+        /** @var list<Post> $posts */
+        $posts = $query->getResult();
+
+        return $posts;
     }
 
     public function createPublishedFilterQueryBuilder(

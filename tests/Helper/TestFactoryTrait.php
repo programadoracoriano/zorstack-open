@@ -2,16 +2,16 @@
 
 namespace App\Tests\Helper;
 
-use App\Entity\User;
 use App\Entity\Course;
-use App\Entity\PostCategory;
 use App\Entity\Post;
+use App\Entity\PostCategory;
+use App\Entity\User;
 use App\Entity\UserProfile;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
  * @require-extends KernelTestCase
@@ -102,6 +102,7 @@ trait TestFactoryTrait
         ?bool $published = true,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
+        bool $flush = true,
     ): Course {
         $uid = bin2hex(random_bytes(4));
         $em = $this->getEntityManager();
@@ -113,7 +114,9 @@ trait TestFactoryTrait
         $course->setMetaTitle($metaTitle ?? 'Test Meta Title');
         $course->setMetaDescription($metaDescription ?? 'Test Meta Description');
         $em->persist($course);
-        $em->flush();
+        if ($flush) {
+            $em->flush();
+        }
         return $course;
     }
 
@@ -128,6 +131,7 @@ trait TestFactoryTrait
         ?\DateTimeImmutable $published = null,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
+        bool $flush = true,
     ): Post {
         $publishedAt = match (true) {
             $published instanceof \DateTimeImmutable => $published,
@@ -148,7 +152,9 @@ trait TestFactoryTrait
         $post->setMetaTitle($metaTitle ?? 'Test Meta Title');
         $post->setMetaDescription($metaDescription ?? 'Test Meta Description');
         $em->persist($post);
-        $em->flush();
+        if ($flush) {
+            $em->flush();
+        }
         return $post;
     }
 

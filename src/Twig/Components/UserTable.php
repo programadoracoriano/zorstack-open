@@ -7,12 +7,12 @@ use App\Repository\UserProfileRepository;
 use App\Security\Voter\UserAuthVoter;
 use Knp\Bundle\PaginatorBundle\Pagination\SlidingPagination;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Extension\AbstractExtension;
 
 #[AsLiveComponent('Tables:UserTable', template: 'components/tables/user_table.html.twig')]

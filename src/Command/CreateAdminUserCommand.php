@@ -52,7 +52,7 @@ class CreateAdminUserCommand extends Command
             $email = $emailArg;
         } else {
             $question = new Question('Enter admin email: ');
-            $question->setValidator(fn($value) => !empty($value) ? $value : throw new \RuntimeException('Email cannot be empty'));
+            $question->setValidator(fn ($value) => !empty($value) ? $value : throw new \RuntimeException('Email cannot be empty'));
             /** @var QuestionHelper $questionHelper */
             $questionHelper = $this->getHelper('question');
             $emailResponse = $questionHelper->ask($input, $output, $question);
@@ -75,7 +75,7 @@ class CreateAdminUserCommand extends Command
             $firstName = $firstNameArg;
         } else {
             $question = new Question('Enter first name: ');
-            $question->setValidator(fn($value) => !empty($value) ? $value : throw new \RuntimeException('First name cannot be empty'));
+            $question->setValidator(fn ($value) => !empty($value) ? $value : throw new \RuntimeException('First name cannot be empty'));
             /** @var QuestionHelper $questionHelper */
             $questionHelper = $this->getHelper('question');
             $firstNameResponse = $questionHelper->ask($input, $output, $question);
@@ -91,7 +91,7 @@ class CreateAdminUserCommand extends Command
             $lastName = $lastNameArg;
         } else {
             $question = new Question('Enter last name: ');
-            $question->setValidator(fn($value) => !empty($value) ? $value : throw new \RuntimeException('Last name cannot be empty'));
+            $question->setValidator(fn ($value) => !empty($value) ? $value : throw new \RuntimeException('Last name cannot be empty'));
             /** @var QuestionHelper $questionHelper */
             $questionHelper = $this->getHelper('question');
             $lastNameResponse = $questionHelper->ask($input, $output, $question);
@@ -107,7 +107,7 @@ class CreateAdminUserCommand extends Command
             $username = $usernameArg;
         } else {
             $question = new Question('Enter username: ');
-            $question->setValidator(fn($value) => !empty($value) ? $value : throw new \RuntimeException('Username cannot be empty'));
+            $question->setValidator(fn ($value) => !empty($value) ? $value : throw new \RuntimeException('Username cannot be empty'));
             /** @var QuestionHelper $questionHelper */
             $questionHelper = $this->getHelper('question');
             $usernameResponse = $questionHelper->ask($input, $output, $question);
@@ -124,7 +124,7 @@ class CreateAdminUserCommand extends Command
         } else {
             $question = new Question('Enter password: ');
             $question->setHidden(true);
-            $question->setValidator(fn($value) => !empty($value) ? $value : throw new \RuntimeException('Password cannot be empty'));
+            $question->setValidator(fn ($value) => !empty($value) ? $value : throw new \RuntimeException('Password cannot be empty'));
             /** @var QuestionHelper $questionHelper */
             $questionHelper = $this->getHelper('question');
             $passwordResponse = $questionHelper->ask($input, $output, $question);
@@ -154,7 +154,7 @@ class CreateAdminUserCommand extends Command
             $this->entityManager->persist($userProfile);
             $this->entityManager->flush();
 
-            $io->success("Admin user created successfully!");
+            $io->success('Admin user created successfully!');
             $io->table(
                 ['Field', 'Value'],
                 [
@@ -168,7 +168,7 @@ class CreateAdminUserCommand extends Command
 
             return Command::SUCCESS;
         } catch (\Exception $e) {
-            $io->error("Failed to create admin user: " . $e->getMessage());
+            $io->error('Failed to create admin user: ' . $e->getMessage());
             return Command::FAILURE;
         }
     }

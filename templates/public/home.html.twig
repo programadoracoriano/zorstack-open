@@ -21,7 +21,7 @@
                     }) }}
                 </p>
                 <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ path("public_learn") }}"
+                    <a href="{{ path("public_learn_list_all") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 focus:outline-none sm:w-auto">
                         {{ ux_icon('tabler:book', {class: 'mr-2 h-5 w-5'}) }}
                         {{ 'public.home.exploreCourses'|trans({"default": "Explore Courses"}) }}
@@ -70,7 +70,7 @@
                             {{ 'public.home.expandYourSkills'|trans({"default": "Expand your skills with our newest learning paths"}) }}
                         </p>
                     </div>
-                    <a href="{{ path("public_learn") }}"
+                    <a href="{{ path("public_learn_list_all") }}"
                        class="hidden shrink-0 items-center rounded-lg border border-cream-border bg-cream-card px-5 py-3 text-sm font-bold text-rose-700 transition-colors hover:border-rose-300 hover:text-rose-900 sm:inline-flex">
                         {{ 'public.home.viewAll'|trans({"default": "View All"}) }}
                         {{ ux_icon('tabler:arrow-right', {class: 'ml-2 h-4 w-4'}) }}
@@ -83,7 +83,7 @@
                             {{ include('public/course/_course_card.html.twig', {course: course}) }}
                         {% endfor %}
                     </div>
-                    <a href="{{ path("public_learn") }}"
+                    <a href="{{ path("public_learn_list_all") }}"
                        class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-rose-900 px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-rose-700 sm:hidden">
                         {{ 'public.home.viewAllCourses'|trans({"default": "View All Courses"}) }}
                     </a>
@@ -182,7 +182,7 @@
                     {{ 'public.home.ctaDescription'|trans({"default": "Explore our courses and articles to expand your knowledge"}) }}
                 </p>
                 <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ path("public_learn") }}"
+                    <a href="{{ path("public_learn_list_all") }}"
                        class="inline-flex w-full items-center justify-center rounded-lg bg-cream-card px-6 py-3 text-sm font-bold text-rose-900 transition-colors hover:bg-cream focus:ring-2 focus:ring-cream focus:ring-offset-2 focus:ring-offset-rose-900 focus:outline-none sm:w-auto">
                         {{ 'public.home.startLearning'|trans({"default": "Start Learning Today"}) }}
                     </a>

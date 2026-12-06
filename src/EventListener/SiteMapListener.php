@@ -2,8 +2,8 @@
 
 namespace App\EventListener;
 
-use App\Repository\PostRepository;
 use App\Repository\CourseRepository;
+use App\Repository\PostRepository;
 use Presta\SitemapBundle\Event\SitemapPopulateEvent;
 use Presta\SitemapBundle\Sitemap\Url\UrlConcrete;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -70,7 +70,7 @@ final readonly class SiteMapListener
         foreach ($rows as $row) {
             $urls->addUrl(
                 new UrlConcrete(
-                    $this->urlGenerator->generate('public_course_details', ['slug' => $row['slug']], UrlGeneratorInterface::ABSOLUTE_URL),
+                    $this->urlGenerator->generate('public_learn_details', ['slug' => $row['slug']], UrlGeneratorInterface::ABSOLUTE_URL),
                     $row['updatedAt'],
                     UrlConcrete::CHANGEFREQ_MONTHLY,
                     0.9

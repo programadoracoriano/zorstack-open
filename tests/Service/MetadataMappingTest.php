@@ -2,14 +2,11 @@
 
 namespace App\Tests\Service;
 
-use App\Dto\Post\PostInput;
 use App\Entity\Course;
 use App\Service\Post\PostService;
-use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\DtoFactoryTrait;
+use App\Tests\Helper\TestFactoryTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
-use App\Dto\Course\CourseInput;
 
 class MetadataMappingTest extends KernelTestCase
 {

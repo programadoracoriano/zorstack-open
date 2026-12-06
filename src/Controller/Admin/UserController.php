@@ -2,25 +2,25 @@
 
 namespace App\Controller\Admin;
 
-use App\Service\User\UserService;
-use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Dto\User\UserEditInput;
 use App\Dto\User\UserCreateInput;
+use App\Dto\User\UserEditInput;
+use App\Entity\User;
+use App\Entity\UserProfile;
+use App\Enum\UserRoleEnum;
 use App\Form\User\UserCreateType;
 use App\Form\User\UserEditType;
-use App\Entity\UserProfile;
-use App\Entity\User;
-use App\Enum\UserRoleEnum;
+use App\Repository\PostRepository;
 use App\Security\Voter\AdminAuthVoter;
+use App\Service\User\UserService;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
-use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use Symfony\Component\Form\FormError;
-use App\Repository\PostRepository;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserController extends AbstractController
 {
