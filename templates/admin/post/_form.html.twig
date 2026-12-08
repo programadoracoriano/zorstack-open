@@ -10,7 +10,7 @@
                 <h1 class="text-cream text-2xl font-bold sm:text-3xl">{{ isCreate ? 'button.createNewArticle'|trans : 'admin.posts.editArticle'|trans }}</h1>
                 <p class="text-cream mt-1 text-sm">{{ isCreate ? 'admin.posts.createDescription'|trans : 'admin.posts.editDescription'|trans }}</p>
             </div>
-            <div class="px-6 py-8 sm:px-8 sm:py-10">
+            <div class="px-6 py-8 sm:px-8 sm:py-10" data-test="form-wrapper">
                 {{ form_start(form, {attr: {enctype: 'multipart/form-data', novalidate: 'novalidate', class: 'space-y-8' }}) }}
                     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
                         <div class="space-y-6 lg:col-span-2">

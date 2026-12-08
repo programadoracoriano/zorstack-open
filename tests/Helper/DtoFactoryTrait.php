@@ -30,6 +30,25 @@ trait DtoFactoryTrait
 
         return $input;
     }
+    /**
+    * @param array<string, mixed> $overrides
+    * @return array<string, mixed>
+    */
+    protected function createPostFormData(array $overrides = []): array
+    {
+        $input = $this->createPostInput($overrides);
+
+        return array_filter([
+            'post[title]' => $input->title,
+            'post[slug]' => $input->slug,
+            'post[body]' => $input->body,
+            'post[publishedAt]' => $input->publishedAt?->format('Y-m-d\TH:i'),
+            'post[category]' => $input->category?->getId(),
+            'post[imageFile][file]' => $input->imageFile,
+            'post[metaTitle]' => $input->metaTitle,
+            'post[metaDescription]' => $input->metaDescription,
+        ], static fn (mixed $value): bool => null !== $value);
+    }
 
     protected function createCourseInput(array $overrides = []): CourseInput
     {

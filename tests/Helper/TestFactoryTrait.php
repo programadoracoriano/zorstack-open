@@ -27,7 +27,13 @@ trait TestFactoryTrait
     {
         return self::getContainer()->get(ObjectMapperInterface::class);
     }
+    protected function loginAsAdmin(): User
+    {
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $this->client->loginUser($user);
 
+        return $user;
+    }
     protected function createTestUploadedImage(
         string $originalName = 'test-image.jpg',
         string $mimeType = 'image/jpeg'
@@ -157,5 +163,5 @@ trait TestFactoryTrait
         }
         return $post;
     }
-
+    
 }

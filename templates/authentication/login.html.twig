@@ -23,7 +23,8 @@
                   class="rounded-xl border border-cream-border bg-cream-card p-6 shadow-md sm:p-8"
                   aria-label="{{ 'auth.login.title'|trans }}">
                 {% if error %}
-                    <div class="mb-6 flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
+                    <div data-test="login-error"
+                         class="mb-6 flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
                          role="alert">
                         {{ ux_icon('tabler:alert-circle', {class: 'mt-0.5 h-5 w-5 shrink-0 text-rose-700'}) }}
                         <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>

@@ -61,7 +61,12 @@ cmd_createdb() { console doctrine:database:create; }
 cmd_cleardb() { console doctrine:database:drop --force; }
 cmd_migrate() { console doctrine:migrations:migrate; }
 cmd_migratetestdb() { console doctrine:migrations:migrate --env=test --no-interaction; }
-cmd_phpunit() { run vendor/bin/phpunit "$@"; }
+cmd_phpunit() {
+    info "\n>> Clearing test cache..."
+    console cache:clear --env=test
+    info "\n>> Running PHPUnit..."
+    run vendor/bin/phpunit "$@"; 
+}
 
 cmd_twiglint() {
     local paths=("${@:-templates}")
@@ -88,8 +93,10 @@ cmd_clear() {
 }
 
 cmd_test() {
+    
     info "=== Beginning verifications ==="
-
+    info "\n>> Clearing Cache..."
+    cmd_clear
     info "\n>> Executing PHPStan (Level 9)..."
     run vendor/bin/phpstan analyse --memory-limit=256M
 

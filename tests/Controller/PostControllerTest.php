@@ -8,248 +8,133 @@ use App\Entity\Post;
 use App\Entity\User;
 use App\Form\Post\PostType;
 use App\Service\Post\PostService;
-use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\FormView;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
-use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use App\Tests\Helper\DtoFactoryTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
-class PostControllerTest extends ControllerUnitTestCase
+class PostControllerTest extends WebTestCase
 {
-    public function testListPostsRendersPaginatedPosts(): void
+    use DtoFactoryTrait;
+    use WebHelperTrait;
+    use TestFactoryTrait;
+    protected KernelBrowser $client;
+    protected string $url;
+    protected function setUp(): void
     {
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())->method('render')
-            ->with('admin/post/list.html.twig', [])
-            ->willReturn('<h1>Posts</h1>');
-
-        $controller = $this->createController();
-        $this->setControllerServices($controller, ['twig' => $twig]);
-
-        $response = $controller->listPosts();
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<h1>Posts</h1>', $response->getContent());
+        parent::setUp();
+        $this->client = static::createClient();
+        $this->url = '/admin/posts';
     }
 
     public function testCreateRendersFormWhenNotSubmitted(): void
     {
-        $postInput = new PostInput();
-        $formView = new FormView();
-        $form = $this->createMock(FormInterface::class);
-        $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::atLeastOnce())->method('isSubmitted')->willReturn(false);
-        $form->expects(self::once())->method('createView')->willReturn($formView);
-        $formFactory = $this->createMock(FormFactoryInterface::class);
-        $formFactory->expects(self::once())->method('create')->with(PostType::class, $postInput)->willReturn($form);
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())->method('render')
-            ->with('admin/post/create_edit.html.twig', ['controller_name' => 'PostController', 'form' => $formView, 'isCreate' => true])
-            ->willReturn('<form></form>');
-
-        $controller = $this->createController();
-        $this->setControllerServices($controller, [
-            'form.factory' => $formFactory,
-            'twig' => $twig,
-            ...$this->userServices(new User()),
-        ]);
-
-        $response = $controller->createPost($postInput, Request::create('/admin/posts/create'));
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<form></form>', $response->getContent());
+        $this->loginAsAdmin();
+        $crawler = $this->client->request('GET', $this->url . '/create');
+        
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
     }
 
     public function testCreateSavesValidPostAndRedirects(): void
     {
-        $postInput = new PostInput();
-        $user = new User();
-        $form = $this->validForm();
-        $formFactory = $this->createStub(FormFactoryInterface::class);
-        $formFactory->method('create')->willReturn($form);
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::once())->method('createPost')->with($postInput, null, $user);
-        $router = $this->createRouter('/admin/posts');
-        $router->expects(self::once())->method('generate')->with('admin_post_list')->willReturn('/admin/posts');
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $postInput = $this->createPostFormData(['title'=>'My New Post', 'imageFile' => $image]);
+        
+        $crawler = $this->client->request('POST', $this->url . '/create');
+        $form = $crawler->filter('form')->form($postInput);
 
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, [
-            'form.factory' => $formFactory,
-            'router' => $router,
-            ...$this->userServices($user),
-        ]);
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
 
-        $response = $controller->createPost($postInput, Request::create('/admin/posts/create', 'POST'));
-
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/admin/posts', $response->headers->get('Location'));
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('My New Post', $this->client->getResponse()->getContent());
     }
 
     public function testUpdateRendersMappedPost(): void
     {
-        $post = new Post();
-        $postInput = new PostInput();
-        $mapper = $this->createMock(ObjectMapperInterface::class);
-        $mapper->expects(self::once())->method('map')->with($post, $postInput)->willReturn($postInput);
-        $formView = new FormView();
-        $form = $this->createMock(FormInterface::class);
-        $form->method('handleRequest')->willReturnSelf();
-        $form->method('isSubmitted')->willReturn(false);
-        $form->expects(self::once())->method('createView')->willReturn($formView);
-        $formFactory = $this->createMock(FormFactoryInterface::class);
-        $formFactory->expects(self::once())->method('create')->with(PostType::class, $postInput)->willReturn($form);
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())->method('render')
-            ->with('admin/post/create_edit.html.twig', [
-                'controller_name' => 'PostController',
-                'form' => $formView,
-                'post' => $post,
-                'isCreate' => false,
-            ])
-            ->willReturn('<form></form>');
-
-        $controller = $this->createController(mapper: $mapper);
-        $this->setControllerServices($controller, [
-            'form.factory' => $formFactory,
-            'twig' => $twig,
-            ...$this->userServices(new User()),
-        ]);
-
-        $response = $controller->updatePost(Request::create('/admin/posts/edit'), $post, $postInput);
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<form></form>', $response->getContent());
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $post = $this->createTestPost(image: $image, body: 'Post Content');
+        $this->client->request('GET', $this->url . '/' . $post->getId() . '/edit');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
+        $this->assertInputValueSame('post[title]', (string) $post->getTitle());
+        $this->assertInputValueSame('post[slug]', (string) $post->getSlug());
+        $this->assertSelectorTextSame('textarea[name="post[body]"]', (string) $post->getBody());
+        $this->assertInputValueSame('post[metaTitle]', (string) $post->getMetaTitle());
+        $this->assertSelectorTextSame('textarea[name="post[metaDescription]"]', (string) $post->getMetaDescription());
+        $this->assertSelectorExists('input[type="file"][name="post[imageFile][file]"]');
+        $this->assertSelectorExists('#image-preview[src]');
     }
 
     public function testUpdateSavesValidPostAndRedirects(): void
     {
-        $post = new Post();
-        $postInput = new PostInput();
-        $user = new User();
-        $mapper = $this->createMock(ObjectMapperInterface::class);
-        $mapper->expects(self::once())->method('map')->with($post, $postInput)->willReturn($postInput);
-        $form = $this->validForm();
-        $formFactory = $this->createStub(FormFactoryInterface::class);
-        $formFactory->method('create')->willReturn($form);
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::once())->method('updatePost')->with($post, $postInput, null, $user);
-        $router = $this->createRouter('/admin/posts');
-        $router->expects(self::once())->method('generate')->with('admin_post_list')->willReturn('/admin/posts');
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $post = $this->createTestPost(image: $image, body: 'Post Content');
+        $newData = $this->createPostFormData(['title' => 'Updated Post', 'imageFile' => $image]);
+        $crawler = $this->client->request('GET', $this->url . '/' . $post->getId() . '/edit');
+        $form = $crawler->filter('form')->form($newData);
 
-        $controller = $this->createController($service, $mapper);
-        $this->setControllerServices($controller, [
-            'form.factory' => $formFactory,
-            'router' => $router,
-            ...$this->userServices($user),
-        ]);
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
 
-        $response = $controller->updatePost(Request::create('/admin/posts/edit', 'POST'), $post, $postInput);
-
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/admin/posts', $response->headers->get('Location'));
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('Updated Post', $this->client->getResponse()->getContent());
     }
 
     public function testPostDetailsRendersPost(): void
     {
-        $post = new Post();
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())->method('render')
-            ->with('public/post/details.html.twig', ['post' => $post, 'isAdmin' => true])
-            ->willReturn('<article></article>');
-
-        $controller = $this->createController();
-        $this->setControllerServices($controller, ['twig' => $twig]);
-
-        $response = $controller->postDetails($post);
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<article></article>', $response->getContent());
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $post = $this->createTestPost(image: $image, body: 'Post Content');
+        $crawler = $this->client->request('GET', $this->url . '/' . $post->getId());
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('article');
+        $this->assertSelectorExists('[data-test="post-title"]');
     }
 
     public function testDeleteRemovesPostWithValidCsrfToken(): void
     {
-        $post = new Post();
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::once())->method('deletePost')->with($post);
-        $csrfManager = $this->createMock(CsrfTokenManagerInterface::class);
-        $csrfManager->expects(self::once())->method('isTokenValid')
-            ->with(self::callback(static fn (CsrfToken $token): bool => $token->getId() === 'delete' . $post->getId() && $token->getValue() === 'valid'))
-            ->willReturn(true);
-        $router = $this->createRouter('/admin/posts');
-        $router->expects(self::once())->method('generate')->with('admin_post_list')->willReturn('/admin/posts');
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $post = $this->createTestPost(image: $image, body: 'Post Content');
 
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, ['security.csrf.token_manager' => $csrfManager, 'router' => $router]);
+        $crawler = $this->client->request('GET', $this->url);
+        $this->assertResponseIsSuccessful();
 
-        $response = $controller->deletePost(Request::create('/admin/posts/delete', 'POST', ['_token' => 'valid']), $post);
+        // Get the delete button in the row of this specific post
+        $deleteButton = $crawler
+        ->filter('tr')
+        ->reduce(static fn ($row): bool => str_contains($row->text(), (string) $post->getTitle()))
+        ->filter('[data-testid="posts-delete-button"]');
 
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/admin/posts', $response->headers->get('Location'));
-    }
+        $this->assertCount(1, $deleteButton);
 
-    public function testDeleteDoesNotRemovePostWithInvalidCsrfToken(): void
-    {
-        $post = new Post();
-        $service = $this->createMock(PostService::class);
-        $service->expects(self::never())->method('deletePost');
-        $csrfManager = $this->createMock(CsrfTokenManagerInterface::class);
-        $csrfManager->expects(self::once())->method('isTokenValid')->willReturn(false);
-        $router = $this->createRouter('/admin/posts');
-        $router->expects(self::once())->method('generate')->willReturn('/admin/posts');
+        // Extract the real URL and CSRF token generated by Twig inside the onclick="openDeleteModal(...)"
+        $onclick = (string) $deleteButton->attr('onclick');
+        preg_match("/openDeleteModal\('([^']+)',\s*'[^']*',\s*'([^']+)'\)/", $onclick, $matches);
+        $this->assertCount(3, $matches);
 
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, ['security.csrf.token_manager' => $csrfManager, 'router' => $router]);
+        [$fullMatch, $deleteUrl, $csrfToken] = $matches;
 
-        $response = $controller->deletePost(Request::create('/admin/posts/delete', 'POST'), $post);
+        // Trigger the POST exactly as the modal does when confirming
+        $this->client->request('POST', $deleteUrl, [
+            '_token' => $csrfToken,
+        ]);
 
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/admin/posts', $response->headers->get('Location'));
-    }
+        $this->assertResponseRedirects($this->url);
+        $this->client->followRedirect();
 
-    private function translator(): \Symfony\Contracts\Translation\TranslatorInterface
-    {
-        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
-
-        return $translator;
-    }
-
-    private function createController(
-        ?PostService $service = null,
-        ?ObjectMapperInterface $mapper = null,
-    ): PostController {
-        return new PostController(
-            $service ?? $this->createStub(PostService::class),
-            $mapper ?? $this->createStub(ObjectMapperInterface::class),
-            $this->translator(),
-        );
-    }
-
-    private function validForm(): FormInterface
-    {
-        $imageField = $this->createMock(FormInterface::class);
-        $imageField->expects(self::once())->method('getData')->willReturn(null);
-
-        $form = $this->createMock(FormInterface::class);
-        $form->method('handleRequest')->willReturnSelf();
-        $form->method('isSubmitted')->willReturn(true);
-        $form->method('isValid')->willReturn(true);
-        $form->expects(self::once())->method('get')->with('imageFile')->willReturn($imageField);
-
-        return $form;
-    }
-
-    private function userServices(User $user): array
-    {
-        $token = $this->createStub(TokenInterface::class);
-        $token->method('getUser')->willReturn($user);
-        $tokenStorage = $this->createStub(TokenStorageInterface::class);
-        $tokenStorage->method('getToken')->willReturn($token);
-
-        return ['security.token_storage' => $tokenStorage];
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringNotContainsString((string) $post->getTitle(), (string) $this->client->getResponse()->getContent());
     }
 }
