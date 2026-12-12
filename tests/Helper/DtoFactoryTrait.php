@@ -3,9 +3,12 @@
 namespace App\Tests\Helper;
 
 use App\Dto\Course\CourseInput;
-use App\Dto\Post\PostInput;
 use App\Dto\Post\PostCategoryInput;
+use App\Dto\Post\PostInput;
+use App\Dto\User\UserCreateInput;
+use App\Dto\User\UserEditInput;
 use App\Enum\CourseLevelEnum;
+use App\Enum\UserRoleEnum;
 
 trait DtoFactoryTrait
 {
@@ -98,5 +101,72 @@ trait DtoFactoryTrait
             'post_category[name]' => $input->name,
             'post_category[slug]' => $input->slug,
         ], static fn (mixed $value): bool => null !== $value);
+    }
+
+    protected function createUserCreateInput(array $overrides = []): UserCreateInput
+    {
+        $uid = bin2hex(random_bytes(4));
+
+        $input = new UserCreateInput();
+
+        $input->email = $overrides['email'] ?? 'valid-user-'.$uid.'@example.com';
+        $input->password = $overrides['password'] ?? 'password123';
+        $input->firstName = $overrides['firstName'] ?? 'Valid First Name '.$uid;
+        $input->lastName = $overrides['lastName'] ?? 'Valid Last Name '.$uid;
+        $input->username = $overrides['username'] ?? 'valid-username-'.$uid;
+        $input->role = $overrides['role'] ?? UserRoleEnum::EDITOR;
+
+        return $input;
+    }
+
+    protected function createUserCreateFormData(array $overrides = []): array
+    {
+        $input = $this->createUserCreateInput($overrides);
+
+        return array_filter([
+            'user_create[email]' => $input->email,
+            'user_create[password][first]' => $input->password,
+            'user_create[password][second]' => $input->password,
+            'user_create[firstName]' => $input->firstName,
+            'user_create[lastName]' => $input->lastName,
+            'user_create[username]' => $input->username,
+            'user_create[role]' => $this->userRoleFormValue($input->role),
+        ], static fn (mixed $value): bool => null !== $value);
+    }
+
+    protected function createUserEditInput(array $overrides = []): UserEditInput
+    {
+        $uid = bin2hex(random_bytes(4));
+
+        $input = new UserEditInput();
+
+        $input->firstName = $overrides['firstName'] ?? 'Valid First Name '.$uid;
+        $input->lastName = $overrides['lastName'] ?? 'Valid Last Name '.$uid;
+        $input->username = $overrides['username'] ?? 'valid-username-'.$uid;
+        $input->role = $overrides['role'] ?? UserRoleEnum::EDITOR;
+
+        return $input;
+    }
+    protected function createUserEditFormData(array $overrides = []): array
+    {
+        $input = $this->createUserEditInput($overrides);
+
+        return array_filter([
+            'user_edit[firstName]' => $input->firstName,
+            'user_edit[lastName]' => $input->lastName,
+            'user_edit[username]' => $input->username,
+            'user_edit[role]' => $this->userRoleFormValue($input->role),
+        ], static fn (mixed $value): bool => null !== $value);
+    }
+
+    private function userRoleFormValue(?UserRoleEnum $role): ?string
+    {
+        return match ($role) {
+            UserRoleEnum::ADMIN => '0',
+            UserRoleEnum::USER => '1',
+            UserRoleEnum::EDITOR => '2',
+            UserRoleEnum::STAFF => '3',
+            null => null,
+        };
     }
 }
