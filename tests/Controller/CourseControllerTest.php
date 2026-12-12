@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Tests\Controller;
+
+use App\Controller\Admin\CourseController;
+use App\Dto\Course\CourseInput;
+use App\Entity\Course;
+use App\Entity\User;
+use App\Form\Course\CourseType;
+use App\Enum\CourseLevelEnum;
+use App\Service\Course\CourseService;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use App\Tests\Helper\DtoFactoryTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+
+class CourseControllerTest extends WebTestCase
+{
+    use DtoFactoryTrait;
+    use WebHelperTrait;
+    use TestFactoryTrait;
+    protected KernelBrowser $client;
+    protected string $url;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->client = static::createClient();
+        $this->url = '/admin/courses';
+    }
+
+    public function testCreateCourseRendersFormWhenNotSubmitted(): void
+    {
+        $this->loginAsAdmin();
+        $crawler = $this->client->request('GET', $this->url . '/create');
+        
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
+    }
+
+    public function testCreateSavesValidCourseAndRedirects(): void
+    {
+        $this->loginAsAdmin();
+        $postInput = $this->createCourseFormData(['title'=>'My New Course']);
+        
+        $crawler = $this->client->request('POST', $this->url . '/create');
+        $form = $crawler->filter('form')->form($postInput);
+
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
+
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('My New Course', $this->client->getResponse()->getContent());
+    }
+
+    public function testUpdateRendersMappedCourse(): void
+    {
+        $this->loginAsAdmin();
+        $course = $this->createTestCourse(title: 'Course Content', level: CourseLevelEnum::BEGINNER);
+        $this->client->catchExceptions(false);
+        $crawler = $this->client->request('GET', $this->url . '/' . $course->getId() . '/edit');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
+        $this->assertInputValueSame('course[title]', (string) $course->getTitle());
+        $this->assertInputValueSame('course[slug]', (string) $course->getSlug());
+        $selectedValue = $crawler->filter('select[name="course[level]"] option[selected]')->attr('value');
+        $this->assertSame((string) $course->getLevel()->value, $selectedValue);
+        $this->assertInputValueSame('course[metaTitle]', (string) $course->getMetaTitle());
+        $this->assertSelectorTextSame('textarea[name="course[metaDescription]"]', (string) $course->getMetaDescription());
+    }
+
+    public function testUpdateSavesValidCourseAndRedirects(): void
+    {
+        $this->loginAsAdmin();
+        $course = $this->createTestCourse(title: 'Course Content', level: CourseLevelEnum::BEGINNER);
+        $newData = $this->createCourseFormData(['title' => 'Updated Course']);
+        $crawler = $this->client->request('GET', $this->url . '/' . $course->getId() . '/edit');
+        $form = $crawler->filter('form')->form($newData);
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
+        
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('Updated Course', $this->client->getResponse()->getContent());
+    }
+
+    public function testCourseDetailsRenders(): void
+    {
+        $this->loginAsAdmin();
+        $course = $this->createTestCourse(title: 'Course Content', level: CourseLevelEnum::BEGINNER);
+        $image = $this->createTestUploadedImage();
+        $post = $this->createTestPost(image: $image, body: 'Post Content', course: $course);
+        $crawler = $this->client->request('GET', $this->url . '/' . $course->getId());
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="post-title"]');
+        $this->assertSelectorTextContains('[data-test="course-title"]', 'Course Content');
+    }
+
+    public function testDeleteRemovesCourseWithValidCsrfToken(): void
+    {
+        $this->loginAsAdmin();
+        $course = $this->createTestCourse(title: 'Course Content', level: CourseLevelEnum::BEGINNER);
+
+        $crawler = $this->client->request('GET', $this->url);
+        $this->assertResponseIsSuccessful();
+
+        // Get the delete button in the row of this specific course
+        $deleteButton = $crawler
+        ->filter('tr')
+        ->reduce(static fn ($row): bool => str_contains($row->text(), (string) $course->getTitle()))
+        ->filter('[data-test="course-delete-button"]');
+
+        $this->assertCount(1, $deleteButton);
+
+        // Extract the real URL and CSRF token generated by Twig inside the onclick="openDeleteModal(...)"
+        $onclick = (string) $deleteButton->attr('onclick');
+        preg_match("/openDeleteModal\('([^']+)',\s*'[^']*',\s*'([^']+)'\)/", $onclick, $matches);
+        $this->assertCount(3, $matches);
+
+        [$fullMatch, $deleteUrl, $csrfToken] = $matches;
+
+        // Trigger the POST exactly as the modal does when confirming
+        $this->client->request('POST', $deleteUrl, [
+            '_token' => $csrfToken,
+        ]);
+
+        $this->assertResponseRedirects($this->url);
+        $this->client->followRedirect();
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringNotContainsString((string) $course->getTitle(), (string) $this->client->getResponse()->getContent());
+    }
+}

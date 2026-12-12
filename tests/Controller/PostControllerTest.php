@@ -60,11 +60,13 @@ class PostControllerTest extends WebTestCase
         $this->loginAsAdmin();
         $image = $this->createTestUploadedImage();
         $post = $this->createTestPost(image: $image, body: 'Post Content');
-        $this->client->request('GET', $this->url . '/' . $post->getId() . '/edit');
+        $crawler = $this->client->request('GET', $this->url . '/' . $post->getId() . '/edit');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-test="form-wrapper"]');
         $this->assertInputValueSame('post[title]', (string) $post->getTitle());
         $this->assertInputValueSame('post[slug]', (string) $post->getSlug());
+        $selectedValue = $crawler->filter('select[name="post[category]"] option[selected]')->attr('value');
+        $this->assertSame((string) $post->getCategory()->getId(), $selectedValue);
         $this->assertSelectorTextSame('textarea[name="post[body]"]', (string) $post->getBody());
         $this->assertInputValueSame('post[metaTitle]', (string) $post->getMetaTitle());
         $this->assertSelectorTextSame('textarea[name="post[metaDescription]"]', (string) $post->getMetaDescription());

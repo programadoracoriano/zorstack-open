@@ -12,7 +12,7 @@
                 <div class="inline-flex flex-row items-center justify-end space-x-2">
                     <twig:buttons:action_icon url="{{ path('admin_course_details', { id: course.id }) }}" icon="eye" variant="view" />
                     <twig:buttons:action_icon url="{{ path('admin_courses_edit', { id: course.id }) }}" icon="edit" variant="edit" />
-                    <twig:buttons:action_icon onclick="openDeleteModal('{{ path('admin_courses_delete', { id: course.id }) }}', '{{ course.title|e("js") }}', '{{ csrf_token('delete' ~ course.id) }}')" icon="trash" variant="delete" />
+                    <twig:buttons:action_icon data-test="course-delete-button" onclick="openDeleteModal('{{ path('admin_courses_delete', { id: course.id }) }}', '{{ course.title|e("js") }}', '{{ csrf_token('delete' ~ course.id) }}')" icon="trash" variant="delete" />
                 </div>
             </td>
         </tr>

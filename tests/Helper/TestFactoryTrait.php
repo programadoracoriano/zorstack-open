@@ -3,6 +3,7 @@
 namespace App\Tests\Helper;
 
 use App\Entity\Course;
+use App\Enum\CourseLevelEnum;
 use App\Entity\Post;
 use App\Entity\PostCategory;
 use App\Entity\User;
@@ -105,6 +106,7 @@ trait TestFactoryTrait
         ?string $title = null,
         ?string $slug = null,
         ?PostCategory $category = null,
+        ?CourseLevelEnum $level = null,
         ?bool $published = true,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
@@ -116,6 +118,7 @@ trait TestFactoryTrait
         $course->setTitle($title ?? 'Test Course '.$uid);
         $course->setSlug($slug ?? 'test-course-'.$uid);
         $course->setCategory($category ?? $this->createTestPostCategory());
+        $course->setLevel($level ?? CourseLevelEnum::BEGINNER);
         $course->setPublished($published);
         $course->setMetaTitle($metaTitle ?? 'Test Meta Title');
         $course->setMetaDescription($metaDescription ?? 'Test Meta Description');

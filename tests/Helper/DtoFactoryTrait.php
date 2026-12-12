@@ -64,4 +64,17 @@ trait DtoFactoryTrait
 
         return $input;
     }
+
+    protected function createCourseFormData(array $overrides = []): array
+    {
+        $input = $this->createCourseInput($overrides);
+
+        return array_filter([
+            'course[title]' => $input->title,
+            'course[slug]' => $input->slug,
+            'course[level]' => $input->level?->value,
+            'course[metaTitle]' => $input->metaTitle,
+            'course[metaDescription]' => $input->metaDescription,
+        ], static fn (mixed $value): bool => null !== $value);
+    }
 }
