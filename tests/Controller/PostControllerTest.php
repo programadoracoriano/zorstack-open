@@ -2,11 +2,11 @@
 
 namespace App\Tests\Controller;
 
+use App\Tests\Helper\DtoFactoryTrait;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use App\Tests\Helper\DtoFactoryTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class PostControllerTest extends WebTestCase
 {
@@ -26,7 +26,7 @@ class PostControllerTest extends WebTestCase
     {
         $this->loginAsAdmin();
         $crawler = $this->client->request('GET', $this->url . '/create');
-        
+
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-test="form-wrapper"]');
     }
@@ -35,8 +35,8 @@ class PostControllerTest extends WebTestCase
     {
         $this->loginAsAdmin();
         $image = $this->createTestUploadedImage();
-        $postInput = $this->createPostFormData(['title'=>'My New Post', 'imageFile' => $image]);
-        
+        $postInput = $this->createPostFormData(['title' => 'My New Post', 'imageFile' => $image]);
+
         $crawler = $this->client->request('POST', $this->url . '/create');
         $form = $crawler->filter('form')->form($postInput);
 

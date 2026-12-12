@@ -2,13 +2,12 @@
 
 namespace App\Tests\Controller;
 
-
 use App\Enum\CourseLevelEnum;
+use App\Tests\Helper\DtoFactoryTrait;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use App\Tests\Helper\DtoFactoryTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class CourseControllerTest extends WebTestCase
 {
@@ -28,7 +27,7 @@ class CourseControllerTest extends WebTestCase
     {
         $this->loginAsAdmin();
         $crawler = $this->client->request('GET', $this->url . '/create');
-        
+
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-test="form-wrapper"]');
     }
@@ -36,8 +35,8 @@ class CourseControllerTest extends WebTestCase
     public function testCreateSavesValidCourseAndRedirects(): void
     {
         $this->loginAsAdmin();
-        $postInput = $this->createCourseFormData(['title'=>'My New Course']);
-        
+        $postInput = $this->createCourseFormData(['title' => 'My New Course']);
+
         $crawler = $this->client->request('POST', $this->url . '/create');
         $form = $crawler->filter('form')->form($postInput);
 
@@ -75,7 +74,7 @@ class CourseControllerTest extends WebTestCase
         $form = $crawler->filter('form')->form($newData);
         $this->client->submit($form);
         $this->assertResponseRedirects($this->url);
-        
+
         $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-test="flash-success"]');

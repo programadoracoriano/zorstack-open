@@ -2,11 +2,11 @@
 
 namespace App\Tests\Controller;
 
+use App\Tests\Helper\DtoFactoryTrait;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use App\Tests\Helper\DtoFactoryTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class DashboardControllerTest extends WebTestCase
 {

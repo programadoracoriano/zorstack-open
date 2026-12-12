@@ -3,12 +3,12 @@
 namespace App\Tests\Helper;
 
 use App\Entity\Course;
-use App\Enum\CourseLevelEnum;
+use App\Entity\ImageGallery;
 use App\Entity\Post;
 use App\Entity\PostCategory;
 use App\Entity\User;
 use App\Entity\UserProfile;
-use App\Entity\ImageGallery;
+use App\Enum\CourseLevelEnum;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -179,5 +179,5 @@ trait TestFactoryTrait
         }
         return $post;
     }
-    
+
 }

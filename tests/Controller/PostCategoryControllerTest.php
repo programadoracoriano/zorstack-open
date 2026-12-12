@@ -2,12 +2,11 @@
 
 namespace App\Tests\Controller;
 
-
+use App\Tests\Helper\DtoFactoryTrait;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use App\Tests\Helper\DtoFactoryTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class PostCategoryControllerTest extends WebTestCase
 {
@@ -27,7 +26,7 @@ class PostCategoryControllerTest extends WebTestCase
     {
         $this->loginAsAdmin();
         $crawler = $this->client->request('GET', $this->url . '/create');
-        
+
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-test="form-wrapper"]');
     }
@@ -35,8 +34,8 @@ class PostCategoryControllerTest extends WebTestCase
     public function testCreateSavesValidPostCategoryAndRedirects(): void
     {
         $this->loginAsAdmin();
-        $categoryInput = $this->createPostCategoryFormData(['name'=>'My New Category']);
-        
+        $categoryInput = $this->createPostCategoryFormData(['name' => 'My New Category']);
+
         $crawler = $this->client->request('POST', $this->url . '/create');
         $form = $crawler->filter('form')->form($categoryInput);
 

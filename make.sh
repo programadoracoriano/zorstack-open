@@ -77,6 +77,7 @@ cmd_twiglint() {
 # djlint runs first: twig-cs-fixer is configured to agree with its output.
 cmd_format() {
     local paths=("${@:-templates}")
+    run vendor/bin/php-cs-fixer fix
     run djlint --reformat --quiet "${paths[@]}"
     run vendor/bin/twig-cs-fixer lint --fix "${paths[@]}"
 }

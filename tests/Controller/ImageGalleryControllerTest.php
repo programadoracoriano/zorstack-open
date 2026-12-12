@@ -2,19 +2,11 @@
 
 namespace App\Tests\Controller;
 
+use App\Tests\Helper\DtoFactoryTrait;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
-use App\Tests\Helper\DtoFactoryTrait;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use App\Controller\Admin\ImageGalleryController;
-use App\Entity\ImageGallery;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\EntityRepository;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\HttpFoundation\Request;
-use Vich\UploaderBundle\Storage\StorageInterface;
-use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class ImageGalleryControllerTest extends WebTestCase
 {
@@ -54,7 +46,7 @@ class ImageGalleryControllerTest extends WebTestCase
     {
         $this->loginAsAdmin();
         $this->client->request('POST', $this->url);
-        
+
         $response = $this->client->getResponse();
 
         $this->assertSame(400, $response->getStatusCode());
