@@ -7,7 +7,7 @@
 ]">
     {% for post in posts %}
         <tr>
-            <td class="font-semibold text-stone-700">{{ post.title }}</td>
+            <td data-test="post-title" class="font-semibold text-stone-700">{{ post.title }}</td>
             <td class="text-stone-700">{{ post.createdAt|date("d/m/Y H:i") }}</td>
             <td class="px-6 py-4 text-right">
                 <div class="inline-flex flex-row items-center justify-end space-x-2">

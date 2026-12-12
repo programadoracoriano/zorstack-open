@@ -3,10 +3,12 @@
 namespace App\Tests\Helper;
 
 use App\Entity\Course;
+use App\Entity\ImageGallery;
 use App\Entity\Post;
 use App\Entity\PostCategory;
 use App\Entity\User;
 use App\Entity\UserProfile;
+use App\Enum\CourseLevelEnum;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -27,7 +29,13 @@ trait TestFactoryTrait
     {
         return self::getContainer()->get(ObjectMapperInterface::class);
     }
+    protected function loginAsAdmin(): User
+    {
+        $user = $this->createTestUser(roles: ['ROLE_ADMIN']);
+        $this->client->loginUser($user);
 
+        return $user;
+    }
     protected function createTestUploadedImage(
         string $originalName = 'test-image.jpg',
         string $mimeType = 'image/jpeg'
@@ -47,6 +55,18 @@ trait TestFactoryTrait
             error: null,
             test: true
         );
+    }
+
+    protected function createTestImageGallery(?UploadedFile $file = null): ImageGallery
+    {
+        $em = $this->getEntityManager();
+        $imageGallery = new ImageGallery();
+        if ($file) {
+            $imageGallery->setImageFile($file);
+        }
+        $em->persist($imageGallery);
+        $em->flush();
+        return $imageGallery;
     }
 
     protected function createTestUser(
@@ -99,6 +119,7 @@ trait TestFactoryTrait
         ?string $title = null,
         ?string $slug = null,
         ?PostCategory $category = null,
+        ?CourseLevelEnum $level = null,
         ?bool $published = true,
         ?string $metaTitle = null,
         ?string $metaDescription = null,
@@ -110,6 +131,7 @@ trait TestFactoryTrait
         $course->setTitle($title ?? 'Test Course '.$uid);
         $course->setSlug($slug ?? 'test-course-'.$uid);
         $course->setCategory($category ?? $this->createTestPostCategory());
+        $course->setLevel($level ?? CourseLevelEnum::BEGINNER);
         $course->setPublished($published);
         $course->setMetaTitle($metaTitle ?? 'Test Meta Title');
         $course->setMetaDescription($metaDescription ?? 'Test Meta Description');

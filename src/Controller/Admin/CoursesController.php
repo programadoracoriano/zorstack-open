@@ -88,7 +88,7 @@ final class CoursesController extends AbstractController
         ], new Response(status:$status));
     }
 
-    #[Route('/admin/course/{id}/details', name: 'admin_course_details', methods: ['POST', 'GET'])]
+    #[Route('/admin/courses/{id}', name: 'admin_course_details', methods: ['POST', 'GET'])]
     #[IsGranted(AdminAuthVoter::VIEW, message: 'admin.common.noPermissions')]
     public function postCourseDetails(Request $request, Course $course): Response
     {

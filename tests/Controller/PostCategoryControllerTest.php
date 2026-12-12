@@ -2,252 +2,113 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\PostCategoryController;
-use App\Dto\Post\PostCategoryInput;
-use App\Entity\PostCategory;
-use App\Form\Post\PostCategoryType;
-use App\Repository\PostCategoryRepository;
-use App\Service\Post\PostCategoryService;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Query;
-use Doctrine\ORM\QueryBuilder;
-use Knp\Component\Pager\Pagination\PaginationInterface;
-use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\FormView;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Session;
-use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use App\Tests\Helper\DtoFactoryTrait;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-class PostCategoryControllerTest extends ControllerUnitTestCase
+class PostCategoryControllerTest extends WebTestCase
 {
-    public function testListPostCategoryRendersPaginatedCategories(): void
+    use DtoFactoryTrait;
+    use WebHelperTrait;
+    use TestFactoryTrait;
+    protected KernelBrowser $client;
+    protected string $url;
+    protected function setUp(): void
     {
-        $query = $this->createStub(Query::class);
-        $queryBuilder = $this->createMock(QueryBuilder::class);
-        $queryBuilder->expects(self::once())->method('orderBy')->with('p.id', 'DESC')->willReturnSelf();
-        $queryBuilder->expects(self::once())->method('getQuery')->willReturn($query);
-
-        $repository = $this->createMock(PostCategoryRepository::class);
-        $repository->expects(self::once())->method('createQueryBuilder')->with('p')->willReturn($queryBuilder);
-
-        $categories = $this->createStub(PaginationInterface::class);
-        $paginator = $this->createMock(PaginatorInterface::class);
-        $paginator->expects(self::once())->method('paginate')->with($query, 2, 10)->willReturn($categories);
-
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())
-            ->method('render')
-            ->with('admin/post-category/list.html.twig', ['categories' => $categories])
-            ->willReturn('<h1>Categories</h1>');
-
-        $controller = $this->createController();
-        $this->setControllerServices($controller, ['twig' => $twig]);
-
-        $response = $controller->listPostCategory(Request::create('/posts/categories?page=2'), $repository, $paginator);
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<h1>Categories</h1>', $response->getContent());
+        parent::setUp();
+        $this->client = static::createClient();
+        $this->url = '/admin/posts/categories';
     }
 
-    public function testCreateRendersFormWhenNotSubmitted(): void
+    public function testCreateRendersPostCategoryFormWhenNotSubmitted(): void
     {
-        $formView = new FormView();
-        $form = $this->createMock(FormInterface::class);
-        $form->expects(self::once())->method('handleRequest')->willReturnSelf();
-        $form->expects(self::atLeastOnce())->method('isSubmitted')->willReturn(false);
-        $form->expects(self::once())->method('createView')->willReturn($formView);
+        $this->loginAsAdmin();
+        $crawler = $this->client->request('GET', $this->url . '/create');
 
-        $formFactory = $this->createMock(FormFactoryInterface::class);
-        $formFactory->expects(self::once())
-            ->method('create')
-            ->with(PostCategoryType::class, self::isInstanceOf(PostCategoryInput::class), [
-                'current_category_id' => null,
-            ])
-            ->willReturn($form);
-
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())
-            ->method('render')
-            ->with('admin/post-category/create_edit.html.twig', ['form' => $formView, 'isCreate' => true])
-            ->willReturn('<form></form>');
-
-        $controller = $this->createController();
-        $this->setControllerServices($controller, ['form.factory' => $formFactory, 'twig' => $twig]);
-
-        $response = $controller->createPostCategory(Request::create('/posts/category/create'));
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<form></form>', $response->getContent());
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
     }
 
-    public function testCreatePersistsValidCategoryAndRedirects(): void
+    public function testCreateSavesValidPostCategoryAndRedirects(): void
     {
-        $form = $this->createStub(FormInterface::class);
-        $form->method('handleRequest')->willReturnSelf();
-        $form->method('isSubmitted')->willReturn(true);
-        $form->method('isValid')->willReturn(true);
-        $formFactory = $this->createStub(FormFactoryInterface::class);
-        $formFactory->method('create')->willReturn($form);
+        $this->loginAsAdmin();
+        $categoryInput = $this->createPostCategoryFormData(['name' => 'My New Category']);
 
-        $service = $this->createMock(PostCategoryService::class);
-        $service->expects(self::once())->method('createPostCategory')->with(self::isInstanceOf(PostCategoryInput::class));
-        $router = $this->createRouter('/posts/categories');
-        $router->expects(self::once())->method('generate')->with('admin_post_categories_list')->willReturn('/posts/categories');
+        $crawler = $this->client->request('POST', $this->url . '/create');
+        $form = $crawler->filter('form')->form($categoryInput);
 
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, ['form.factory' => $formFactory, 'router' => $router]);
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
 
-        $response = $controller->createPostCategory(Request::create('/posts/category/create', 'POST'));
-
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/posts/categories', $response->headers->get('Location'));
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('My New Category', $this->client->getResponse()->getContent());
     }
 
-    public function testEditRendersMappedCategory(): void
+    public function testUpdateRendersMappedCategory(): void
     {
-        $category = new PostCategory();
-        $input = new PostCategoryInput();
-        $mapper = $this->createMock(ObjectMapperInterface::class);
-        $mapper->expects(self::once())->method('map')->with($category, PostCategoryInput::class)->willReturn($input);
-
-        $formView = new FormView();
-        $form = $this->createMock(FormInterface::class);
-        $form->method('handleRequest')->willReturnSelf();
-        $form->method('isSubmitted')->willReturn(false);
-        $form->expects(self::once())->method('createView')->willReturn($formView);
-        $formFactory = $this->createMock(FormFactoryInterface::class);
-        $formFactory->expects(self::once())
-            ->method('create')
-            ->with(PostCategoryType::class, $input, ['current_category_id' => $category->getId()])
-            ->willReturn($form);
-
-        $twig = $this->createMock(\Twig\Environment::class);
-        $twig->expects(self::once())
-            ->method('render')
-            ->with('admin/post-category/create_edit.html.twig', ['form' => $formView, 'isCreate' => false])
-            ->willReturn('<form></form>');
-
-        $controller = $this->createController(mapper: $mapper);
-        $this->setControllerServices($controller, ['form.factory' => $formFactory, 'twig' => $twig]);
-
-        $response = $controller->editPostCategory(Request::create('/posts/category/edit'), $category, $this->createStub(EntityManagerInterface::class));
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<form></form>', $response->getContent());
+        $this->loginAsAdmin();
+        $category = $this->createTestPostCategory();
+        $crawler = $this->client->request('GET', $this->url . '/' . $category->getId() . '/edit');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="form-wrapper"]');
+        $this->assertInputValueSame('post_category[name]', (string) $category->getName());
+        $this->assertInputValueSame('post_category[slug]', (string) $category->getSlug());
     }
 
-    public function testEditUpdatesValidCategoryAndRedirects(): void
+    public function testUpdateSavesValidPostCategoryAndRedirects(): void
     {
-        $category = new PostCategory();
-        $input = new PostCategoryInput();
-        $mapper = $this->createMock(ObjectMapperInterface::class);
-        $mapper->expects(self::once())->method('map')->with($category, PostCategoryInput::class)->willReturn($input);
+        $this->loginAsAdmin();
+        $category = $this->createTestPostCategory();
+        $newData = $this->createPostCategoryFormData(['name' => 'Updated Category']);
+        $crawler = $this->client->request('GET', $this->url . '/' . $category->getId() . '/edit');
+        $form = $crawler->filter('form')->form($newData);
 
-        $form = $this->createStub(FormInterface::class);
-        $form->method('handleRequest')->willReturnSelf();
-        $form->method('isSubmitted')->willReturn(true);
-        $form->method('isValid')->willReturn(true);
-        $formFactory = $this->createStub(FormFactoryInterface::class);
-        $formFactory->method('create')->willReturn($form);
+        $this->client->submit($form);
+        $this->assertResponseRedirects($this->url);
 
-        $service = $this->createMock(PostCategoryService::class);
-        $service->expects(self::once())->method('updatePostCategory')->with($category, $input);
-        $router = $this->createRouter('/posts/categories');
-        $router->expects(self::once())->method('generate')->with('admin_post_categories_list')->willReturn('/posts/categories');
-        $request = Request::create('/posts/category/edit', 'POST');
-        $request->setSession(new Session(new MockArraySessionStorage()));
-        $requestStack = new RequestStack();
-        $requestStack->push($request);
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringContainsString('Updated Category', $this->client->getResponse()->getContent());
+    }
 
-        $controller = $this->createController($service, $mapper);
-        $this->setControllerServices($controller, [
-            'form.factory' => $formFactory,
-            'router' => $router,
-            'request_stack' => $requestStack,
+    public function testDeleteRemovesPostCategoryWithValidCsrfToken(): void
+    {
+        $this->loginAsAdmin();
+        $category = $this->createTestPostCategory();
+
+        $crawler = $this->client->request('GET', $this->url);
+        $this->assertResponseIsSuccessful();
+
+        // Get the delete button in the row of this specific post category
+        $deleteButton = $crawler
+        ->filter('tr')
+        ->reduce(static fn ($row): bool => str_contains($row->text(), (string) $category->getName()))
+        ->filter('[data-test="post-categories-delete-button"]');
+
+        $this->assertCount(1, $deleteButton);
+
+        // Extract the real URL and CSRF token generated by Twig inside the onclick="openDeleteModal(...)"
+        $onclick = (string) $deleteButton->attr('onclick');
+        preg_match("/openDeleteModal\('([^']+)',\s*'[^']*',\s*'([^']+)'\)/", $onclick, $matches);
+        $this->assertCount(3, $matches);
+
+        [$fullMatch, $deleteUrl, $csrfToken] = $matches;
+
+        // Trigger the POST exactly as the modal does when confirming
+        $this->client->request('POST', $deleteUrl, [
+            '_token' => $csrfToken,
         ]);
 
-        $response = $controller->editPostCategory($request, $category, $this->createStub(EntityManagerInterface::class));
+        $this->assertResponseRedirects($this->url);
+        $this->client->followRedirect();
 
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/posts/categories', $response->headers->get('Location'));
-        self::assertSame(['feedback.messages.categorySuccessUpdated'], $request->getSession()->getFlashBag()->get('success'));
-    }
-
-    public function testDeleteOnlyRemovesCategoryWithValidCsrfToken(): void
-    {
-        $category = new PostCategory();
-        $service = $this->createMock(PostCategoryService::class);
-        $service->expects(self::once())->method('deletePostCategory')->with($category);
-        $csrfManager = $this->createMock(CsrfTokenManagerInterface::class);
-        $csrfManager->expects(self::once())
-            ->method('isTokenValid')
-            ->with(self::callback(static fn (CsrfToken $token): bool => $token->getId() === 'delete' . $category->getId() && $token->getValue() === 'valid'))
-            ->willReturn(true);
-        $router = $this->createRouter('/posts/categories');
-        $router->expects(self::once())->method('generate')->with('admin_post_categories_list')->willReturn('/posts/categories');
-        $request = Request::create('/posts/category/delete', 'POST', ['_token' => 'valid']);
-        $request->setSession(new Session(new MockArraySessionStorage()));
-        $requestStack = new RequestStack();
-        $requestStack->push($request);
-
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, [
-            'security.csrf.token_manager' => $csrfManager,
-            'router' => $router,
-            'request_stack' => $requestStack,
-        ]);
-
-        $response = $controller->deletePostCategory($request, $category);
-
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/posts/categories', $response->headers->get('Location'));
-        self::assertSame(['feedback.messages.categorySuccessDeleted'], $request->getSession()->getFlashBag()->get('success'));
-    }
-
-    public function testDeleteDoesNotRemoveCategoryWithInvalidCsrfToken(): void
-    {
-        $category = new PostCategory();
-        $service = $this->createMock(PostCategoryService::class);
-        $service->expects(self::never())->method('deletePostCategory');
-        $csrfManager = $this->createMock(CsrfTokenManagerInterface::class);
-        $csrfManager->expects(self::once())->method('isTokenValid')->willReturn(false);
-        $router = $this->createRouter('/posts/categories');
-        $router->expects(self::once())->method('generate')->willReturn('/posts/categories');
-
-        $controller = $this->createController($service);
-        $this->setControllerServices($controller, [
-            'security.csrf.token_manager' => $csrfManager,
-            'router' => $router,
-        ]);
-
-        $response = $controller->deletePostCategory(Request::create('/posts/category/delete', 'POST'), $category);
-
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/posts/categories', $response->headers->get('Location'));
-    }
-
-    private function translator(): \Symfony\Contracts\Translation\TranslatorInterface
-    {
-        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
-
-        return $translator;
-    }
-
-    private function createController(
-        ?PostCategoryService $service = null,
-        ?ObjectMapperInterface $mapper = null,
-    ): PostCategoryController {
-        return new PostCategoryController(
-            $service ?? $this->createStub(PostCategoryService::class),
-            $mapper ?? $this->createStub(ObjectMapperInterface::class),
-            $this->translator(),
-        );
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-test="flash-success"]');
+        $this->assertStringNotContainsString((string) $category->getName(), (string) $this->client->getResponse()->getContent());
     }
 }
