@@ -2,23 +2,41 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\DashboardController;
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use App\Tests\Helper\DtoFactoryTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
-class DashboardControllerTest extends ControllerUnitTestCase
+class DashboardControllerTest extends WebTestCase
 {
+    use DtoFactoryTrait;
+    use WebHelperTrait;
+    use TestFactoryTrait;
+    protected KernelBrowser $client;
+    protected string $url;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->client = static::createClient();
+        $this->url = '/admin';
+    }
     public function testIndexRendersDashboard(): void
     {
-        $twig = $this->createTwig('<h1>Dashboard</h1>');
-        $twig->expects(self::once())
-            ->method('render')
-            ->with('admin/dashboard.html.twig', ['usersCount' => 0, 'postsCount' => 0, 'coursesCount' => 0]);
+        $this->loginAsAdmin();
+        $course = $this->createTestCourse();
+        $post = $this->createTestPost();
+        $user = $this->createTestUser();
 
-        $controller = new DashboardController();
-        $this->setControllerServices($controller, ['twig' => $twig]);
+        $crawler = $this->client->request('GET', $this->url);
 
-        $response = $controller->index($this->createStub(\App\Repository\UserProfileRepository::class), $this->createStub(\App\Repository\PostRepository::class), $this->createStub(\App\Repository\CourseRepository::class));
+        $expectectString = $this->trans('admin.dashboard.welcome');
 
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('<h1>Dashboard</h1>', $response->getContent());
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('h1');
+        $this->assertSelectorTextSame('h1', $expectectString);
+        $this->assertSelectorExists('[data-test="courses-count"]');
+        $this->assertSelectorExists('[data-test="posts-count"]');
+        $this->assertSelectorExists('[data-test="users-count"]');
     }
 }

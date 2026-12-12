@@ -30,7 +30,8 @@ class ImageGalleryController extends AbstractController
 
         return new JsonResponse($data);
     }
-    #[Route('/api/gallery/image/upload', name: 'app_image_upload', methods: ['POST'])]
+    
+    #[Route('/api/gallery/image', name: 'app_image_upload', methods: ['POST'])]
     #[IsGranted(AdminAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function upload(
         Request $request,

@@ -8,6 +8,7 @@ use App\Entity\Post;
 use App\Entity\PostCategory;
 use App\Entity\User;
 use App\Entity\UserProfile;
+use App\Entity\ImageGallery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -54,6 +55,18 @@ trait TestFactoryTrait
             error: null,
             test: true
         );
+    }
+
+    protected function createTestImageGallery(?UploadedFile $file = null): ImageGallery
+    {
+        $em = $this->getEntityManager();
+        $imageGallery = new ImageGallery();
+        if ($file) {
+            $imageGallery->setImageFile($file);
+        }
+        $em->persist($imageGallery);
+        $em->flush();
+        return $imageGallery;
     }
 
     protected function createTestUser(

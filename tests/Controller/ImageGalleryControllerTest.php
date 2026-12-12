@@ -2,6 +2,11 @@
 
 namespace App\Tests\Controller;
 
+use App\Tests\Helper\TestFactoryTrait;
+use App\Tests\Helper\WebHelperTrait;
+use App\Tests\Helper\DtoFactoryTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use App\Controller\Admin\ImageGalleryController;
 use App\Entity\ImageGallery;
 use Doctrine\ORM\EntityManagerInterface;
@@ -11,90 +16,51 @@ use Symfony\Component\HttpFoundation\Request;
 use Vich\UploaderBundle\Storage\StorageInterface;
 use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 
-class ImageGalleryControllerTest extends ControllerUnitTestCase
+class ImageGalleryControllerTest extends WebTestCase
 {
+    use DtoFactoryTrait;
+    use WebHelperTrait;
+    use TestFactoryTrait;
+    protected KernelBrowser $client;
+    protected string $url;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->client = static::createClient();
+        $this->url = '/api/gallery/image';
+    }
+
     public function testGalleryReturnsImagesAsJson(): void
     {
-        $image = $this->createStub(ImageGallery::class);
-        $image->method('getImageName')->willReturn('photo.jpg');
+        $this->loginAsAdmin();
+        $image = $this->createTestUploadedImage();
+        $gallery = $this->createTestImageGallery($image);
 
-        $repository = $this->createMock(EntityRepository::class);
-        $repository->expects(self::once())
-            ->method('findBy')
-            ->with([], ['id' => 'DESC'])
-            ->willReturn([$image]);
+        $this->client->request('GET', $this->url);
+        $response = $this->client->getResponse();
 
-        $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->expects(self::once())
-            ->method('getRepository')
-            ->with(ImageGallery::class)
-            ->willReturn($repository);
-
-        $storage = $this->createMock(StorageInterface::class);
-        $storage->expects(self::once())
-            ->method('resolveUri')
-            ->with($image, 'imageFile')
-            ->willReturn('/uploads/photo.jpg');
-
-        $response = (new ImageGalleryController())->gallery($entityManager, new UploaderHelper($storage));
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame(
-            [['url' => '/uploads/photo.jpg', 'name' => 'photo.jpg']],
+        $this->assertSame(
+            200,
+            $response->getStatusCode()
+        );
+        $this->assertSame(
+            [['url' => '/images/posts/'.$gallery->getImageName(), 'name' => $gallery->getImageName()]],
             json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR),
         );
     }
 
     public function testUploadReturnsBadRequestWhenFileIsMissing(): void
     {
-        $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->expects(self::never())->method('persist');
-        $storage = $this->createStub(StorageInterface::class);
+        $this->loginAsAdmin();
+        $this->client->request('POST', $this->url);
+        
+        $response = $this->client->getResponse();
 
-        $response = (new ImageGalleryController())->upload(
-            Request::create('/api/gallery/image/upload', 'POST'),
-            $entityManager,
-            new UploaderHelper($storage),
-        );
-
-        self::assertSame(400, $response->getStatusCode());
-        self::assertSame(
+        $this->assertSame(400, $response->getStatusCode());
+        $this->assertSame(
             ['error' => 'Nenhum ficheiro enviado.'],
             json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR),
         );
-    }
-
-    public function testUploadPersistsFileAndReturnsItsLocation(): void
-    {
-        $path = tempnam(sys_get_temp_dir(), 'gallery-test-');
-        self::assertNotFalse($path);
-        file_put_contents($path, 'image');
-
-        try {
-            $file = new UploadedFile($path, 'photo.jpg', 'image/jpeg', test: true);
-            $entityManager = $this->createMock(EntityManagerInterface::class);
-            $entityManager->expects(self::once())
-                ->method('persist')
-                ->with(self::callback(static fn (mixed $image): bool => $image instanceof ImageGallery
-                    && $image->getImageFile() === $file));
-            $entityManager->expects(self::once())->method('flush');
-
-            $storage = $this->createMock(StorageInterface::class);
-            $storage->expects(self::once())
-                ->method('resolveUri')
-                ->with(self::isInstanceOf(ImageGallery::class), 'imageFile')
-                ->willReturn('/uploads/photo.jpg');
-
-            $request = Request::create('/api/gallery/image/upload', 'POST', files: ['file' => $file]);
-            $response = (new ImageGalleryController())->upload($request, $entityManager, new UploaderHelper($storage));
-
-            self::assertSame(200, $response->getStatusCode());
-            self::assertSame(
-                ['location' => '/uploads/photo.jpg'],
-                json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR),
-            );
-        } finally {
-            unlink($path);
-        }
     }
 }

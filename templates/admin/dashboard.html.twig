@@ -14,7 +14,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold tracking-wide text-gray-600 uppercase">{{ 'admin.dashboard.totalUsers'|trans }}</p>
-                        <p class="mt-2 text-5xl font-bold text-blue-950">{{ usersCount }}</p>
+                        <p data-test="users-count" class="mt-2 text-5xl font-bold text-blue-950">{{ usersCount }}</p>
                         <p class="mt-2 text-xs text-gray-500">{{ 'admin.dashboard.systemUsers'|trans }}</p>
                     </div>
                     <div class="text-6xl text-blue-200">👥</div>
@@ -41,7 +41,8 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold tracking-wide text-gray-600 uppercase">{{ 'admin.dashboard.totalPosts'|trans }}</p>
-                        <p class="mt-2 text-5xl font-bold text-green-950">{{ postsCount }}</p>
+                        <p data-test="posts-count"
+                           class="mt-2 text-5xl font-bold text-green-950">{{ postsCount }}</p>
                         <p class="mt-2 text-xs text-gray-500">{{ 'admin.dashboard.publishedContent'|trans }}</p>
                     </div>
                     <div class="text-6xl text-green-200">📝</div>
@@ -68,7 +69,8 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold tracking-wide text-gray-600 uppercase">{{ 'admin.dashboard.totalCourses'|trans }}</p>
-                        <p class="mt-2 text-5xl font-bold text-purple-950">{{ coursesCount }}</p>
+                        <p data-test="courses-count"
+                           class="mt-2 text-5xl font-bold text-purple-950">{{ coursesCount }}</p>
                         <p class="mt-2 text-xs text-gray-500">{{ 'admin.dashboard.trainingPrograms'|trans }}</p>
                     </div>
                     <div class="text-6xl text-purple-200">🎓</div>
