@@ -2,13 +2,8 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\CourseController;
-use App\Dto\Course\CourseInput;
-use App\Entity\Course;
-use App\Entity\User;
-use App\Form\Course\CourseType;
+
 use App\Enum\CourseLevelEnum;
-use App\Service\Course\CourseService;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
 use App\Tests\Helper\DtoFactoryTrait;

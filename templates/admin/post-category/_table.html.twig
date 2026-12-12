@@ -13,7 +13,7 @@
             <td class="text-right">
                 <div class="inline-flex flex-row items-center justify-end space-x-2">
                     <twig:buttons:action_icon url="{{ path('admin_post_categories_edit', { id: category.id }) }}" icon="edit" variant="edit" />
-                    <twig:buttons:action_icon onclick="openDeleteModal('{{ path('admin_post_categories_delete', { id: category.id }) }}', '{{ category.name|e("js") }}', '{{ csrf_token('delete' ~ category.id) }}')" icon="trash" variant="delete" />
+                    <twig:buttons:action_icon data-test="post-categories-delete-button" onclick="openDeleteModal('{{ path('admin_post_categories_delete', { id: category.id }) }}', '{{ category.name|e("js") }}', '{{ csrf_token('delete' ~ category.id) }}')" icon="trash" variant="delete" />
                 </div>
             </td>
         </tr>

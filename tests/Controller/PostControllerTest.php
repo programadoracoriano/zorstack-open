@@ -2,12 +2,6 @@
 
 namespace App\Tests\Controller;
 
-use App\Controller\Admin\PostController;
-use App\Dto\Post\PostInput;
-use App\Entity\Post;
-use App\Entity\User;
-use App\Form\Post\PostType;
-use App\Service\Post\PostService;
 use App\Tests\Helper\TestFactoryTrait;
 use App\Tests\Helper\WebHelperTrait;
 use App\Tests\Helper\DtoFactoryTrait;

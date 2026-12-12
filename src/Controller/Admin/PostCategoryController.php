@@ -43,7 +43,7 @@ class PostCategoryController extends AbstractController
         ]);
     }
 
-    #[Route('/admin/posts/category/create', name: 'admin_post_categories_create', methods: ['GET', 'POST'])]
+    #[Route('/admin/posts/categories/create', name: 'admin_post_categories_create', methods: ['GET', 'POST'])]
     #[IsGranted(AdminAuthVoter::CREATE, message: 'admin.common.noPermissions')]
     public function createPostCategory(Request $request): Response
     {
@@ -71,7 +71,7 @@ class PostCategoryController extends AbstractController
         ], new Response(status:$status));
     }
 
-    #[Route('/admin/posts/category/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
+    #[Route('/admin/posts/categories/{id}/edit', name: 'admin_post_categories_edit', methods: ['GET', 'POST'])]
     #[IsGranted(AdminAuthVoter::EDIT, message: 'admin.common.noPermissions')]
     public function editPostCategory(Request $request, PostCategory $postCategory): Response
     {
@@ -98,7 +98,7 @@ class PostCategoryController extends AbstractController
         ], new Response(status: $status));
     }
 
-    #[Route('/admin/posts/category/{id}/delete', name: 'admin_post_categories_delete', methods: ['POST'])]
+    #[Route('/admin/posts/categories/{id}/delete', name: 'admin_post_categories_delete', methods: ['POST'])]
     #[IsGranted(AdminAuthVoter::DELETE, message: 'admin.common.noPermissions')]
     public function deletePostCategory(Request $request, PostCategory $postCategory): Response
     {

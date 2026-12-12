@@ -4,6 +4,7 @@ namespace App\Tests\Helper;
 
 use App\Dto\Course\CourseInput;
 use App\Dto\Post\PostInput;
+use App\Dto\Post\PostCategoryInput;
 use App\Enum\CourseLevelEnum;
 
 trait DtoFactoryTrait
@@ -75,6 +76,27 @@ trait DtoFactoryTrait
             'course[level]' => $input->level?->value,
             'course[metaTitle]' => $input->metaTitle,
             'course[metaDescription]' => $input->metaDescription,
+        ], static fn (mixed $value): bool => null !== $value);
+    }
+
+    protected function createPostCategoryInput(array $overrides = []): PostCategoryInput
+    {
+        $uid = bin2hex(random_bytes(4));
+
+        $input = new PostCategoryInput();
+
+        $input->name = $overrides['name'] ?? 'Valid Post Category Title '.$uid;
+        $input->slug = $overrides['slug'] ?? 'valid-post-category-slug-'.$uid;
+        return $input;
+    }
+
+    protected function createPostCategoryFormData(array $overrides = []): array
+    {
+        $input = $this->createPostCategoryInput($overrides);
+
+        return array_filter([
+            'post_category[name]' => $input->name,
+            'post_category[slug]' => $input->slug,
         ], static fn (mixed $value): bool => null !== $value);
     }
 }
